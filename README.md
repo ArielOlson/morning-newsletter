@@ -1,5 +1,21 @@
 # The Morning Edit 💛
 
+## Home server migration (November 29, 2026)
+
+Ariel has authorized moving production to her always-on home server. The requested schedule is **05:30 for the full daily edition, 12:00 for a targeted update, and 17:00 for another targeted update**, in **America/New_York**, including daylight-saving changes. These are start times; the old before-05:00 deadline and fifteen-minute target do not apply to the new server schedule. Updates use `gpt-6-luna` with high reasoning and preserve the morning recommendations, photograph, layout and all historical editions.
+
+**Production ownership follows the verified private readiness and activation records.** Keep the existing laptop fallback until the server independently passes runtime, both Gmail accounts, every configured calendar, the authorized preference-source policy, encrypted state/history, publication and live verification checks. Installed software or a successful model reply alone does not prove readiness. Do not mark readiness complete or enable the production timer while required access is missing. After verified cutover, pause both old laptop automations through the app so they cannot publish concurrently.
+
+Follow [server-production.md](docs/server-production.md) for server setup and targeted updates. The earlier Codex Cloud migration remains paused; this is a separate user-owned server. All content, privacy, encryption, durable choices, source coverage and publication checks remain mandatory.
+
+## Temporary saved-preferences mode (November 30, 2026)
+
+Ariel explicitly authorized skipping live Lifestyle chat review for now so the home-server workflow can run without a desktop or browser session. Use the existing evidence-backed private preferences and freshly read encrypted durable user state. This overrides older instructions requiring live Lifestyle discovery/message review for every run while the authorized policy in ignored `config/preference-review.local.json` is active (`version: 1`, `mode: "saved-preferences"`, and the actual `authorizedAt`). An absent policy defaults to live review; invalid authorization must fail closed. It applies to the full morning edition, targeted updates and any research preparation using that policy; all other content, mail, calendar, privacy and publication guards remain required.
+
+Preserve the saved facts, chat inventory, source evidence, successful review checkpoints and their original dates. Do not advance a preference's `checkedAt`, record `chatReview` as completed, erase a recorded coverage gap, or describe saved preferences as a fresh chat scan. Reading the saved profile now does not reverify its historical facts. New preferences mentioned only in other chats will not be discovered in this mode. Continue reading current durable hearts, completions, exclusions, reminders and package stages before selection and publication; never reset or replace that state.
+
+Keep the Lifestyle browser/viewer stopped and disabled, with browser MCP omitted from scheduled jobs. The staged Linux desktop-app package remains inactive; no Linux GUI installation is needed for this mode. Preserve existing private setup for possible future use, but do not resume live-chat setup or silently change this policy. Re-enabling live review requires explicit authorization and complete current coverage verification. The override does not itself certify server cutover or publication success.
+
 ## Required durable user state
 
 Ariel requires ALL saved user changes to synchronize across devices and survive clearing browser data. This includes reminders, completion/undo marks, hearts, package Received/Return/Sent Back/Refunded stages and future features. Once due, reminders remain in every daily edition until explicitly completed; an end date does not dismiss them. Browser storage may cache or hold credentials, but is never the sole source of truth for a completed feature.
@@ -102,7 +118,7 @@ Saved discoveries synchronize through private GitHub state after connection and 
 
 The live site is **https://www.arielolson.com/morning-newsletter/**, deployed from **https://github.com/ArielOlson/morning-newsletter**.
 
-Local Mac production is primary, as requested on November 24. Evening preparation is scheduled for **8:10 p.m.** and morning production for **4:10 a.m. America/New_York**, adjusting for daylight saving and aiming to finish before 5 a.m. It scans the connected calendar and shipping emails, refreshes weather and finance feeds, prepares twenty verified NYC picks and season-aware personal ideas, builds, and pushes the finished edition to GitHub. See `docs/daily-refresh.md` for the runbook. The Mac must be awake, online, with Codex running and GitHub authenticated. This is a daily best-effort schedule, not continuous live tracking.
+The laptop fallback retains its November 24 schedule until verified server cutover: evening preparation at **8:10 p.m.** and morning production at **4:10 a.m. America/New_York**. The requested server schedule is **05:30**, **12:00** and **17:00 America/New_York**; see the migration and preference-policy sections above. It scans the connected calendar and shipping emails, refreshes weather and finance feeds, prepares twenty verified NYC picks and season-aware personal ideas, builds, and pushes the finished edition to GitHub. See `docs/daily-refresh.md` for the runbook. The laptop fallback needs the Mac awake, online, with Codex running and GitHub authenticated. After verified cutover, the server owns those runtime requirements and the personal Mac is no longer needed. This is scheduled publication, not continuous live tracking.
 
 After preparing an edition:
 
@@ -171,14 +187,14 @@ Received packages, completed reminders/ideas, saved hearts and opened links sync
 
 Follow [the efficient daily workflow](docs/efficient-refresh.md) for resumable stages, paced Gmail scans, research preflight, actual review checkpoints, timings and publication. The connector-backed agent still performs scans and editorial review; these scripts do not gain independent Gmail, calendar or chat access.
 
-The evening preparation task now runs at **8:10 p.m. New York time**, preparing tomorrow's recommendations, reserves and photography. The **4:10 a.m.** morning task targets under 15 minutes using that checked preparation while freshly scanning personal data, weather and finance. Both are local tasks; the Mac needs to be awake, online and running Codex. The target is measured across the whole morning run and can be exceeded by access failures, throttling or deployment delays. No content quotas or privacy checks were reduced. See the two-phase workflow in `docs/efficient-refresh.md`.
+The retained laptop fallback can use the two-phase preparation workflow in `docs/efficient-refresh.md`. Its timing target is historical; the new server schedule has no fifteen-minute limit or separate evening-preparation job. Preparation still retains its actual source times and expires normally. The temporary saved-preferences policy changes only the chat-review requirement.
 
-## Local production is primary (November 24, 2026)
+## Laptop fallback until verified server cutover
 
-Ariel asked to return to the normal local setup. Local Mac production is primary: preserve evening preparation at 20:10 and morning production at 04:10 in America/New_York, adjusting for daylight saving. The Mac must be awake, online and running Codex, with the required connections available. Aim for complete, live-verified publication before 05:00; sleep, access failures and deployment delays can prevent it. Do not promise operation while the Mac sleeps or with its lid closed, or guarantee the deadline.
+The November 24 local setup remains the fallback until the November 29 server migration is verified. Retain evening preparation at 20:10 and morning production at 04:10 in America/New_York only until cutover, then pause both laptop automations. The Mac must be awake, online and running Codex, with the required connections available. Aim for complete, live-verified publication before 05:00; sleep, access failures and deployment delays can prevent it. Do not promise operation while the Mac sleeps or with its lid closed, or guarantee the deadline.
 
 The cloud migration approved on November 19 is now paused and was never activated. Do not resume migration, start new cloud tasks or activate cloud schedules without a later explicit request from Ariel. Preserve the existing cloud setup, credentials and repositories as inactive reference; do not delete or rotate them. Website hosting, encrypted operational backups and durable user state remain on GitHub, with all existing privacy and publication checks. Read docs/cloud-production.md for the retained historical setup and verification requirements.
 
 ## Newsletter preference sources
 
-The daily workflow reviews every chat in Ariel’s Lifestyle project, discovering new additions each run. It retains only explicit user-confirmed facts relevant to the newsletter, with private source evidence. Chat discovery and complete message review are separate checks; unavailable coverage is reported. This scope applies to the primary local workflow. Cloud migration is paused; any later migration requires Ariel's explicit request and complete unattended publication verification before activation.
+The authorized November 30 mode uses the existing private, evidence-backed preferences together with current durable newsletter choices. It does not review Lifestyle chats or discover new additions, and it retains original preference/evidence dates. Live review remains suspended until Ariel explicitly requests it again and access is verified. The earlier Codex Cloud migration stays paused; home-server cutover still requires independent publication verification.

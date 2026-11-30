@@ -1,8 +1,16 @@
 # Efficient daily refresh
 
+## Home server migration (November 29, 2026)
+
+Ariel has authorized moving production to her always-on home server. The requested schedule is **05:30 for the full daily edition, 12:00 for a targeted update, and 17:00 for another targeted update**, in **America/New_York**, including daylight-saving changes. These are start times; the old before-05:00 deadline and fifteen-minute target do not apply to the new server schedule. Updates use the verified smaller model and preserve the morning recommendations, photograph, layout and all historical editions.
+
+**Cutover is pending verification.** Keep the existing laptop fallback until the server independently passes runtime, both Gmail accounts, every configured calendar, complete active/archived Lifestyle discovery and message review, encrypted state/history, publication and live verification checks. Installed software or a successful model reply alone does not prove readiness. Do not mark readiness complete or enable the production timer while required access is missing. After verified cutover, pause both old laptop automations through the app so they cannot publish concurrently.
+
+Follow [server-production.md](server-production.md) for server setup and targeted updates. The earlier Codex Cloud migration remains paused; this is a separate user-owned server. All content, privacy, encryption, durable choices, source coverage and publication checks remain mandatory.
+
 AGENTS.md contains the current requirements. This runbook changes execution, not coverage, privacy, editorial standards or publication gates. The daily agent still needs authorized connector tools, web research and visual inspection; Node scripts do not independently access Gmail, Calendar or chats. Keep all progress/evidence in ignored `.cache/` or private `config/*.local.json`. Never put credentials, raw messages, personal wishes or screenshots in source commits.
 
-## Current execution: local Mac (November 24, 2026)
+## Laptop fallback until verified server cutover (November 24 setup)
 
 Ariel requested the normal local setup. Local Mac production is primary: keep evening preparation at **20:10** and morning production at **04:10 America/New_York**, adjusting for daylight saving. The Mac must be awake, online and running Codex with the required connections. Aim for complete, live-verified publication before **05:00**; sleep, access failures, throttling and deployment delays can prevent it. Do not promise operation while the Mac sleeps or with its lid closed, or guarantee the deadline.
 
@@ -98,3 +106,8 @@ Numbered source conflict copies such as `scripts/example 2.mjs` are excluded fro
 ## macOS generated-output location
 
 On this Mac, Documents synchronization recreated hundreds of numbered copies inside `dist`, including encrypted archive copies, during a build. Builds now retain the conventional `dist` path as a local link to `~/Library/Caches/ArielMorningEdit/build-dist-*`, with temporary public staging in the same local cache. The entire previous output is preserved alongside it as `*-previous` during the one-time migration. All canonical current/archive payloads are authenticated and loaded before the move and written unchanged when content is unchanged. This does not move source research or user state, change hosting, or delete historical source assets. The publisher resolves the output link and copies ordinary files to its Git checkout; it never commits the local link. Subsequent builds reuse the same output location and avoid synchronized conflict copies.
+
+
+## Lifestyle coverage receipt
+
+Before recording `chatReview`, produce the complete current private inventory and per-chat receipts described in [daily-refresh.md](daily-refresh.md#recorded-lifestyle-coverage-for-every-runner). This applies to both the laptop fallback and server. Old marker-only checkpoints are intentionally rejected. Review the actual new user messages and preserve original source times; the validator checks completeness and timing but cannot perform that review.

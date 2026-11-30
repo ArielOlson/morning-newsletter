@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {verifyPlaintextAbsent} from '../scripts/live-privacy-check.mjs';
+import {verifyPlaintextAbsent, canonicalPlaintextPaths} from '../scripts/live-privacy-check.mjs';
 
 test('one delayed retry revisits only failed canonical checks',async()=>{
  const calls=[],waits=[];let time=0;
@@ -27,4 +27,14 @@ test('network timeout retries once and successful checks never carry across invo
  await verifyPlaintextAbsent(['a'],request,{sleep:async()=>{}});assert.equal(calls,2);
  await verifyPlaintextAbsent(['a'],request);assert.equal(calls,3);
  await assert.rejects(verifyPlaintextAbsent(['a'],async()=>{throw new TypeError('network');},{sleep:async()=>{}}),/network/);
+});
+
+
+test('canonical privacy checks include the archive index and every historical plaintext edition',async()=>{
+ const paths=canonicalPlaintextPaths([{day:'2026-11-28'},{day:'2026-11-29'}]);
+ assert.deepEqual(paths,['data/brief.json','data/archive.json','data/editions/2026-11-28.json','data/editions/2026-11-29.json']);
+ const result=await verifyPlaintextAbsent(paths,async()=>new Response('',{status:404}));
+ assert.equal(result.checked,4);
+ await assert.rejects(verifyPlaintextAbsent(paths,async path=>new Response('',{status:path==='data/archive.json'?200:404})),/real 404/);
+ assert.throws(()=>canonicalPlaintextPaths([{day:'../private'}]));
 });

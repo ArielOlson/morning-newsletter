@@ -11,6 +11,7 @@ export const contextPaths = [
   'config/calendar-snapshot.local.json', 'config/deliveries.local.json',
   'config/events.local.json', 'config/ideas.local.json',
   'config/interests.local.json', 'config/finance.local.json',
+  'config/preference-review.local.json',
   '.cache/gmail-queue.local.json', '.cache/publish-state.json',
   '.cache/live-verification/result.local.json', 'public/data/brief.json'
 ];

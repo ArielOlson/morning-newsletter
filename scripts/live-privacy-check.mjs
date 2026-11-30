@@ -27,3 +27,14 @@ export async function verifyPlaintextAbsent(paths,request,{sleep=ms=>new Promise
  for(const task of pending){const delay=task.after-now();if(delay>0)await sleep(delay);await check(task.path,true);}
  return {checked:new Set(paths).size,retried:pending.length};
 }
+
+
+export function canonicalPlaintextPaths(editions) {
+ assert.ok(Array.isArray(editions), 'The complete archive inventory is required');
+ const paths = ['data/brief.json', 'data/archive.json'];
+ for (const entry of editions) {
+  assert.match(entry?.day || '', /^\d{4}-\d{2}-\d{2}$/);
+  paths.push(`data/editions/${entry.day}.json`);
+ }
+ return [...new Set(paths)];
+}

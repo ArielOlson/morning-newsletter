@@ -35,3 +35,12 @@ Build through `pnpm build` only. It excludes plaintext `public/data/` from Vite,
 Packages have three sections: Incoming (Received or Return), Returns (Sent Back), and Refunds (Refunded). Confirmed choices move packages immediately and persist into later editions on connected devices. Received and Refunded hide finished packages; Show received & refunded provides undo. Returns remain until Sent Back; refunds remain until Refunded. These buttons record Ariel’s choices only; they do not initiate a merchant return, send mail, or confirm a bank refund.
 
 The private GitHub state retains a minimal encrypted package snapshot with each choice, so returns and pending refunds survive after the email feed stops including the parcel. Preserve carrier/tracking identities and legacy received marks. Never infer a manual choice from an email status. Archive views retain the current choice for parcels present in that edition, without adding newer parcels to old editions. Storage is encrypted with the newsletter password and cleared from page memory on lock. Confirmed GitHub choices survive clearing browser data; reconnect the device to restore them. Legacy browser-only choices require import from their original browser. Password migrations must include this saved package ledger.
+
+
+## User-owned production server
+
+The November 29 server migration keeps the same public encryption boundary. The server's working directory contains private connection bindings, decrypted working snapshots and the existing encryption password, accessible only to its owner. Transfer only necessary inputs through authenticated SSH; do not copy the laptop's GitHub/Codex login tokens or browser sessions. Authenticate those services on the server itself.
+
+The server browser profile, cookies, viewer credentials and private output stay outside Git and operational backups. The browser and viewer bind only to loopback; an authenticated SSH tunnel may be used for one-time sign-in. Never expose them, the development server, or plaintext editions to a public listener. Keep browser sandboxing and operating-system security enabled.
+
+Scheduled agents do not save raw mail or full model/tool transcripts. Bounded private status journals contain only slot identifiers, actual times, outcomes and safe error codes. Readiness evidence records actual coverage and verification without replacing the original source timestamps. New server operation does not change durable user choices or the password.

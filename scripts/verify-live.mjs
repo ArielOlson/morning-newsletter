@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {canonicalPlaintextPaths} from './live-privacy-check.mjs';
 import {readFile} from 'node:fs/promises';
 import {requestLive} from './live-request.mjs';
 import {decrypt} from '../src/crypto.mjs';
@@ -83,7 +84,7 @@ for (const src of photos) {
     } finally { if (!response.bodyUsed) await response.body?.cancel(); }
   });
 }
-const plaintext = ['data/brief.json', ...localIndex.editions.map(e => `data/editions/${e.day}.json`)];
+const plaintext = canonicalPlaintextPaths(localIndex.editions);
 for (const path of plaintext) add('privacy', path, 'canonical-404', async () => {
   const response = await request(path, {cacheBust: false});
   try { assert.equal(response.status, 404, 'Plaintext must return a real 404'); }

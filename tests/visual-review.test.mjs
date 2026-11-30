@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,writeFile,readFile,rm,cp,symlink} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {dayInZone} from '../scripts/lib.mjs';
+
+for(const kind of ['daily','incremental'])test(`${kind} visual acknowledgement changes when same-path photo or other built asset changes`,async t=>{
+ const source=fileURLToPath(new URL('..',import.meta.url)),root=await mkdtemp(join(tmpdir(),'morning-visual-review-'));
+ t.after(()=>rm(root,{recursive:true,force:true}));
+ for(const name of ['scripts','src'])await cp(join(source,name),join(root,name),{recursive:true});
+ await symlink(join(source,'node_modules'),join(root,'node_modules'),'dir');
+ const day=dayInZone(new Date(),'America/New_York'),checkpoint=kind==='daily'?`.cache/daily/${day}`:`.cache/incremental/${day}/noon`;
+ for(const name of ['public/data','dist/assets',checkpoint])await mkdir(join(root,name),{recursive:true});
+ await writeFile(join(root,'package.json'),'{"type":"module"}');
+ const photography={mode:'atmosphere',photos:[{src:'assets/scene.jpg',width:1200,height:800,checkedAt:'2020-01-01T00:00:00Z'}]};
+ const brief=JSON.stringify({day,photography});
+ await writeFile(join(root,'public/data/brief.json'),brief);
+ await writeFile(join(root,'dist/index.html'),'<img src="assets/scene.jpg">');
+ await writeFile(join(root,'dist/assets/scene.jpg'),'original-photo-bytes');
+ if(kind==='incremental')await writeFile(join(root,checkpoint,'run.local.json'),JSON.stringify({day,slot:'noon',state:'prepared',startedAt:new Date().toISOString()}));
+ const env={...process.env};delete env.MORNING_SERVER_RUN_TOKEN;delete env.MORNING_SERVER_SLOT_SCHEDULED_AT;
+ const args=kind==='daily'?['scripts/daily-runner.mjs','reviewed','headerPhoneAndDesktop']:['scripts/incremental-update-cli.mjs','reviewed','headerPhoneAndDesktop','--slot','noon'];
+ const reviewFile=join(root,checkpoint,kind==='daily'?'editorial.local.json':'reviews.local.json');
+ const acknowledge=async()=>{await promisify(execFile)(process.execPath,args,{cwd:root,env,timeout:30000});return JSON.parse(await readFile(reviewFile,'utf8')).headerPhoneAndDesktop.input;};
+ const original=await acknowledge();assert.equal(await acknowledge(),original);
+ await writeFile(join(root,'dist/assets/scene.jpg'),'replacement-photo-bytes-at-same-url');
+ const replacedPhoto=await acknowledge();assert.notEqual(replacedPhoto,original);
+ await writeFile(join(root,'dist/assets/styles.css'),'img { width: 100%; height: auto; }');
+ assert.notEqual(await acknowledge(),replacedPhoto);
+ assert.equal(await readFile(join(root,'public/data/brief.json'),'utf8'),brief);
+ assert.equal(await readFile(join(root,'dist/index.html'),'utf8'),'<img src="assets/scene.jpg">');
+});

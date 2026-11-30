@@ -1,9 +1,13 @@
+import {assertServerPublicationLock, serverProcessIdentity, SERVER_TOKEN_ENV} from './server-runner.mjs';
+import {assertServerSourceFreshness} from './server-freshness.mjs';
+import {readPreferenceReviewPolicy, preferenceReviewKey, preferenceReviewFingerprint, savedPreferenceProfileFingerprint, assertCurrentPreferenceReview, recordSavedPreferenceReview} from './preference-review.mjs';
+import {applyServerScheduleTiming} from './server-schedule.mjs';
 import {publicationDeadline, deadlineResult} from './publication-deadline.mjs';
 import {loadPreparation, digest} from './prepared-research.mjs';
 import {waitForPages} from './pages-deployment.mjs';
-import {spawn} from 'node:child_process';
+import {runWorkflowCommand} from './workflow-command.mjs';
 import {fileURLToPath} from 'node:url';
-import {open, unlink, readdir} from 'node:fs/promises';
+import {open, unlink, readdir, mkdir} from 'node:fs/promises';
 import {dayInZone} from './lib.mjs';
 import {assertPackageScan} from './package-scan.mjs';
 import {assertRecommendations} from './recommendation-check.mjs';
@@ -15,29 +19,32 @@ const day = dayInZone(new Date(), 'America/New_York'), directory = `.cache/daily
 const args = process.argv.slice(2).filter(x => x !== '--'), command = args[0] || 'status';
 if(args.includes('--prepared'))process.env.MORNING_PREPARED='1';
 const usingPreparation = process.env.MORNING_PREPARED === '1';
-const execute = (program, arguments_, capture = false) => new Promise((resolve, reject) => {
-  const child = spawn(program, arguments_, {stdio: capture ? ['ignore','pipe','pipe'] : ['ignore','inherit','inherit'], timeout: program==='gh'?30000:180000}); let output = '';
-  if (capture) { child.stdout.on('data', b => output += b); child.stderr.resume(); }
-  child.on('error', reject); child.on('close', code => code === 0 ? resolve(output) : reject(Error(`${program} failed; progress retained`)));
-});
-const reviewKeys=['calendarAttempts','chatReview','financeReview','recommendationFacts','headerPhoneAndDesktop'];
+const serverExecution = Boolean(process.env[SERVER_TOKEN_ENV]);
+const execute = (program, arguments_, capture = false) => runWorkflowCommand(program, arguments_, {capture});
+const reviewKeys=['calendarAttempts','chatReview','preferencesReview','financeReview','recommendationFacts','headerPhoneAndDesktop'];
+const currentPreferenceReviewKey=async()=>preferenceReviewKey(await readPreferenceReviewPolicy(process.cwd()));
+async function preferenceRunStart(){return serverExecution?process.env.MORNING_SERVER_SLOT_SCHEDULED_AT:(await readJSON(path,{})).morningStartedAt;}
 async function reviewFingerprint(key){
- if(key==='chatReview')return day;
+ if(key==='chatReview')return day + await fingerprintPaths(['config/interests.local.json','config/connections.local.json','config/preference-review.local.json']);
+ if(key==='preferencesReview')return preferenceReviewFingerprint(await readPreferenceReviewPolicy(process.cwd()))+savedPreferenceProfileFingerprint(await readJSON('config/interests.local.json'));
  if(key==='calendarAttempts')return fingerprintPaths(['config/connections.local.json','config/calendar.local.json']);
  if(key==='financeReview')return fingerprintPaths(['config/finance.local.json']);
  if(key==='recommendationFacts')return fingerprintPaths(['config/nyc-events.json','config/ideas.local.json']);
  const brief=await readJSON('public/data/brief.json');
- return hash(JSON.stringify(brief.photography)+await fingerprintPaths(['dist/index.html']));
+ return hash(JSON.stringify(brief.photography)+await fingerprintPaths(['dist']));
 }
 async function checkReviews(keys){
+ if(keys.some(key=>['chatReview','preferencesReview'].includes(key)))await assertCurrentPreferenceReview(process.cwd(),{startedAt:await preferenceRunStart()});
  const editorial=await readJSON(directory+'/editorial.local.json',{});
  for(const key of keys){
   const value=editorial[key],time=Date.parse(value?.checkedAt);
+  if(serverExecution && ['chatReview','preferencesReview','financeReview','headerPhoneAndDesktop'].includes(key) && time<Date.parse(process.env.MORNING_SERVER_SLOT_SCHEDULED_AT))throw Error('Repeat the actual review after this server slot begins');
   if(!Number.isFinite(time)||time>Date.now()||dayInZone(new Date(time),'America/New_York')!==day||value?.complete!==true||value.input!==await reviewFingerprint(key))throw Error(`Finish and record ${key} for these inputs`);
  }
 }
 async function preflight() {
   const connections = await readJSON('config/connections.local.json');
+  if(serverExecution)await assertServerSourceFreshness(process.cwd(),{day,kind:'full',scheduledAt:process.env.MORNING_SERVER_SLOT_SCHEDULED_AT});
   const packages = await readJSON('config/deliveries.local.json');
   assertPackageScan(packages, connections.gmail.map(a => a.account));
   if (Date.parse(packages.checkedAt)>Date.now() || dayInZone(new Date(packages.checkedAt), 'America/New_York') !== day) throw Error('Complete today’s package scan before preparing the edition');
@@ -51,29 +58,42 @@ async function preflight() {
     if(!scan || dayInZone(new Date(scan.checkedAt),'America/New_York')!==day)needsCalendarAttemptRecord=true;
   }
   if(needsCalendarAttemptRecord)await checkReviews(['calendarAttempts']);
-  await checkReviews(['chatReview','financeReview', ...(usingPreparation ? [] : ['recommendationFacts'])]);
+  await checkReviews([await currentPreferenceReviewKey(),'financeReview', ...(usingPreparation ? [] : ['recommendationFacts'])]);
   return usingPreparation ? await loadPreparation(day) : null;
 }
 let lock;
 try {
+  if (['start','reviewed','prepare','release'].includes(command)) {
+    await assertServerPublicationLock(process.cwd());
+    await mkdir('.cache', {recursive:true,mode:0o700});
+    lock = await open('.cache/daily-run.lock', 'wx', 0o600); await lock.writeFile(JSON.stringify(await serverProcessIdentity()));
+    await assertServerPublicationLock(process.cwd());
+  }
   if(command==='start'){
     const run=await readJSON(path,{version:1,day,stages:{}});
     run.morningStartedAt ||= new Date().toISOString();
     delete run.targetMinutes;
-    run.publicationDeadlineAt=publicationDeadline().deadlineAt;
+    if (serverExecution) applyServerScheduleTiming(run, process.env.MORNING_SERVER_SLOT_SCHEDULED_AT);
+    else run.publicationDeadlineAt=publicationDeadline().deadlineAt;
     await atomicJSON(path,run);
     console.log(JSON.stringify({day,startedAt:run.morningStartedAt,publicationDeadlineAt:run.publicationDeadlineAt}));
   }else if(command==='reviewed'){
     const key=args[1];if(!reviewKeys.includes(key))throw Error('Unknown editorial review stage');
+    let preferenceReceipt;
+    if(['chatReview','preferencesReview'].includes(key)){
+      if(key!==await currentPreferenceReviewKey())throw Error('Use the review required by the current preference policy');
+      const startedAt=await preferenceRunStart();
+      if(key==='preferencesReview')preferenceReceipt=await recordSavedPreferenceReview(process.cwd(),{startedAt});
+      else await assertCurrentPreferenceReview(process.cwd(),{startedAt});
+    }
     const editorial=await readJSON(directory+'/editorial.local.json',{});
-    editorial[key]={complete:true,checkedAt:new Date().toISOString(),input:await reviewFingerprint(key)};
-    await atomicJSON(directory+'/editorial.local.json',editorial);console.log('Recorded your completed review for the current inputs.');
+    editorial[key]={...(preferenceReceipt||{}),complete:true,checkedAt:preferenceReceipt?.checkedAt||new Date().toISOString(),input:await reviewFingerprint(key)};
+    await atomicJSON(directory+'/editorial.local.json',editorial);console.log(key==='preferencesReview'?'Recorded use of existing saved preferences; original evidence dates are unchanged.':'Recorded your completed review for the current inputs.');
   }else if (command === 'status') {
     console.log(JSON.stringify(await readJSON(path, {day, next: 'Scan connectors using package:queue; prepare research:plan and private editorial review, then daily prepare/release.'}), null, 2));
   } else {
     if (!['prepare','release'].includes(command)) throw Error('Use daily status, prepare or release');
     await atomicJSON(directory + '/.directory.local.json', {day});
-    lock = await open('.cache/daily-run.lock', 'wx', 0o600);await lock.writeFile(JSON.stringify({pid:process.pid,startedAt:new Date().toISOString()}));
     const preparation = await preflight();
     const source = await fingerprintPaths(['src','scripts','tests','package.json','pnpm-lock.yaml','index.html','vite.config.js']);
     const historyFiles=(await readdir('dist/data/editions')).filter(x=>x.endsWith('.enc.json')&&!x.startsWith(day)).map(x=>'dist/data/editions/'+x);
@@ -104,8 +124,11 @@ try {
       await stage('verify', hash(publication.commit + await fingerprintPaths(['dist'])), () => execute('pnpm',['verify:live']), {maxAge: 15 * 60000});
       const completed=await readJSON(path,{});
       completed.morningCompletedAt=new Date().toISOString();
-      completed.publicationDeadlineAt ||= publicationDeadline().deadlineAt;
-      Object.assign(completed,deadlineResult(completed.publicationDeadlineAt,completed.morningCompletedAt));
+      if (serverExecution) applyServerScheduleTiming(completed, process.env.MORNING_SERVER_SLOT_SCHEDULED_AT);
+      else {
+        completed.publicationDeadlineAt ||= publicationDeadline().deadlineAt;
+        Object.assign(completed,deadlineResult(completed.publicationDeadlineAt,completed.morningCompletedAt));
+      }
       if(completed.morningStartedAt)completed.morningElapsedSeconds=(Date.now()-Date.parse(completed.morningStartedAt))/1000;
       await atomicJSON(path,completed);
     }

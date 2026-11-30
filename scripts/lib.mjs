@@ -194,8 +194,12 @@ export function deliverySnapshot(snapshot,now=new Date()){
   return {state:age>26?'stale':'fresh',checkedAt:snapshot.checkedAt,shipments,scope:snapshot.scope||'Connected email accounts'};
 }
 export function calendarSnapshot(snapshot,input,day,now=new Date(),lookAheadDays=14){
-  const item=snapshot?.calendars?.find(x=>x.input===input),age=(now-new Date(item?.checkedAt))/3600000;
-  if(!item||!Number.isFinite(age)||age<0||age>26||item.windowStart>day||item.windowEnd<addDays(day,lookAheadDays)||!Array.isArray(item.events))return null;
+  const validDay=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&DateTime.fromISO(value,{zone:'America/New_York'}).isValid;
+  if(!validDay(day)||!Number.isInteger(lookAheadDays)||lookAheadDays<1||!Array.isArray(snapshot?.calendars))return null;
+  const item=snapshot.calendars.find(x=>x?.input===input),age=(now-new Date(item?.checkedAt))/3600000;
+  // Missing bounds are not evidence of coverage: comparisons with undefined
+  // otherwise pass and could make an incomplete connected scan look fresh.
+  if(!item||!validDay(item.windowStart)||!validDay(item.windowEnd)||item.windowEnd<=item.windowStart||item.complete===false||item.nextPageToken||item.error||item.errors?.length||!Number.isFinite(age)||age<0||age>26||item.windowStart>day||item.windowEnd<addDays(day,lookAheadDays)||!Array.isArray(item.events))return null;
   return {events:item.events.filter(x=>x.startDate<addDays(day,lookAheadDays)&&(x.allDay?x.endDate>day:x.endDate>=day)),checkedAt:item.checkedAt};
 }
 

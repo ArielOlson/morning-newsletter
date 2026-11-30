@@ -1,3 +1,4 @@
+import {assertServerPublicationLock, serverProcessIdentity} from './server-runner.mjs';
 import {activePackageReferences} from './active-package-references.mjs';
 import {readRecommendationState} from './recommendation-state.mjs';
 import {resolve} from 'node:path';
@@ -16,7 +17,9 @@ const accounts = connections.gmail.map(a => a.account);
 await atomicJSON(`.cache/daily/${day}/.directory.local.json`, {day});
 const lockPath = path + '.lock'; let lock;
 try {
-  lock = await open(lockPath, 'wx', 0o600);await lock.writeFile(JSON.stringify({pid:process.pid,startedAt:new Date().toISOString()}));
+  await assertServerPublicationLock(process.cwd());
+  lock = await open(lockPath, 'wx', 0o600);await lock.writeFile(JSON.stringify(await serverProcessIdentity()));
+  await assertServerPublicationLock(process.cwd());
   let queue = await readJSON(path, null);
   if (queue && queue.day !== day && queue.inFlight && !['record','abandon'].includes(command)) throw Error('Resolve the prior scan’s claimed request before starting a new day');
   if(command==='new-scan' && queue && !queue.completedAt)throw Error('Finish the active scan before starting another; do not bypass its retry limit');

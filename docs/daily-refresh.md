@@ -1,5 +1,13 @@
 # Daily connected refresh
 
+## Home server migration (November 29, 2026)
+
+Ariel has authorized moving production to her always-on home server. The requested schedule is **05:30 for the full daily edition, 12:00 for a targeted update, and 17:00 for another targeted update**, in **America/New_York**, including daylight-saving changes. These are start times; the old before-05:00 deadline and fifteen-minute target do not apply to the new server schedule. Updates use the verified smaller model and preserve the morning recommendations, photograph, layout and all historical editions.
+
+**Cutover is pending verification.** Keep the existing laptop fallback until the server independently passes runtime, both Gmail accounts, every configured calendar, complete active/archived Lifestyle discovery and message review, encrypted state/history, publication and live verification checks. Installed software or a successful model reply alone does not prove readiness. Do not mark readiness complete or enable the production timer while required access is missing. After verified cutover, pause both old laptop automations through the app so they cannot publish concurrently.
+
+Follow [server-production.md](server-production.md) for server setup and targeted updates. The earlier Codex Cloud migration remains paused; this is a separate user-owned server. All content, privacy, encryption, durable choices, source coverage and publication checks remain mandatory.
+
 ## Required durable user state
 
 Ariel requires ALL saved user changes to synchronize across devices and survive clearing browser data. This includes reminders, completion/undo marks, hearts, package Received/Return/Sent Back/Refunded stages and future features. Once due, reminders remain in every daily edition until explicitly completed; an end date does not dismiss them. Browser storage may cache or hold credentials, but is never the sole source of truth for a completed feature.
@@ -9,7 +17,7 @@ Use the encrypted state file in private `ArielOlson/morning-newsletter-state`, t
 
 This is the runbook for the local Codex morning heartbeat at 4:10 a.m. America/New_York, supported by evening preparation at 8:10 p.m. Use current New York dates (Luxon is installed). Keep runs quiet on routine success. Ariel has authorized daily GitHub pushes and publication to the configured website. Do not send email, change mail labels, or edit calendar events.
 
-## Current execution: local Mac (November 24, 2026)
+## Laptop fallback until verified server cutover (November 24 setup)
 
 Ariel requested the normal local setup. Local Mac production is primary: keep evening preparation at **20:10** and morning production at **04:10 America/New_York**, adjusting for daylight saving. The Mac must be awake, online and running Codex with the required connections. Aim for complete, live-verified publication before **05:00**; sleep, access failures, throttling and deployment delays can prevent it. Do not promise operation while the Mac sleeps or with its lid closed, or guarantee the deadline.
 
@@ -106,3 +114,10 @@ Follow docs/efficient-refresh.md. Prepare tomorrow's 20 events and 20 ideas plus
 Morning work includes full broad Gmail searches in both accounts, every active order/tracking reference, all configured calendars, weather, current finance and new relevant chat messages. Reuse previously reviewed immutable message IDs; do not reuse evening search pages as a fresh morning scan. Extra reference searches may omit only packages explicitly Received or Refunded according to the current private durable state, using the existing alias/undo matcher. Delivered email status is not a finished choice. Preserve the full shipment baseline and saved active returns/refunds. Reread state at scan finalization and append any newly active references before allowing completion. No state writes or account coverage reductions.
 
 Use `pnpm daily start`, `pnpm research:prepare check`, then `pnpm daily prepare --prepared` and `pnpm daily release --prepared`, after the documented actual reviews. Original-photo inspection can happen in the evening; inspect the actual morning phone/desktop rendering before release. Fresh calendar/mail/news/weather timestamps, quota/cooldown validation, private-state reread, exact Pages commit success and full live verification remain mandatory. Record the full morning elapsed time; do not claim the target measured until an actual daily run completes.
+
+
+## Recorded Lifestyle coverage for every runner
+
+Both the laptop fallback and server now validate structured coverage before accepting `chatReview`; a completion flag alone is insufficient. Follow the private receipt schema in [server-lifestyle-browser.md](server-lifestyle-browser.md#required-review-and-coverage-proof) and `scripts/lifestyle-coverage.mjs`, whether discovery uses the connected chat tools or visible browser UI. Record the actual complete active and archived inventory, its real pagination or scroll steps, and a fresh per-chat review for exactly the current project members. Empty archived results also need a completed observed inventory step.
+
+Discovery and all review times must be within the current run; old source-message dates can remain old when unchanged history is genuinely rechecked. Use real message IDs when available, or an explicitly labeled hash of the actual visible last reviewed user message for browser-only checkpoints. Never invent a cursor, message ID, source date or review. The daily runner fingerprints the current connection inventory and private interest profile; changed inputs require review again. Keep all receipts and useful evidence private.

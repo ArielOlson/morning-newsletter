@@ -24,7 +24,8 @@
     "research:plan": "node scripts/research-plan.mjs",
     "research:check": "node scripts/research-plan.mjs --check-links",
     "research:prepare": "node scripts/prepare-research-cli.mjs",
-    "cloud:context": "node scripts/cloud-context-cli.mjs"
+    "cloud:context": "node scripts/cloud-context-cli.mjs",
+    "daily:update": "node scripts/incremental-update-cli.mjs"
   },
   "dependencies": {
     "three": "^0.180.0",

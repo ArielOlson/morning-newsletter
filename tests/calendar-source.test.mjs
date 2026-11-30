@@ -28,3 +28,18 @@ test('snapshot bounds match the configured feed window and mixed offsets sort ch
  const earlier={...event,id:'early',title:'Earlier',start:'2026-10-01T20:00:00Z',end:'2026-10-01T21:00:00Z'};
  assert.deepEqual(mergeCalendarPlans([event,earlier]).map(x=>x.id),['early','work-event']);
 });
+
+test('connected snapshots require genuine complete exclusive date windows',()=>{
+ const input='calendar-input',day='2026-11-30',now=new Date('2026-11-30T17:02:00Z');
+ const scan={input,checkedAt:'2026-11-30T17:01:00Z',windowStart:day,windowEnd:'2026-12-15',events:[]};
+ assert.ok(calendarSnapshot({calendars:[scan]},input,day,now,15));
+ for(const change of [{windowStart:undefined},{windowEnd:undefined},{windowStart:'2026-11-31'},{windowEnd:'2026-02-30'},{windowStart:20261130},{windowEnd:'2026-12-15T00:00:00Z'},{windowEnd:'2026-12-14'},{complete:false},{nextPageToken:'more'},{error:'failed'},{errors:['failed']}]){
+  assert.equal(calendarSnapshot({calendars:[{...scan,...change}]},input,day,now,15),null);
+ }
+});
+
+test('a missing connected window cannot suppress the ordinary public-feed fallback',async()=>{
+ const input='https://example.test/calendar.ics',day='2026-11-30',now=new Date('2026-11-30T17:02:00Z');let called=0;
+ const result=await readCalendarSource({input,snapshot:{calendars:[{input,checkedAt:now.toISOString(),events:[]}]},day,now,zone:'America/New_York',lookAheadDays:15,download:async()=>{called++;return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR';}});
+ assert.equal(called,1);assert.equal(result.status.mode,'public-feed');
+});
