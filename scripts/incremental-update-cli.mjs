@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile, open, unlink} from 'node:fs/promises';
-import {execFileSync} from 'node:child_process';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {readGitHubJSON} from './github-read.mjs';
 import {runWorkflowCommand} from './workflow-command.mjs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -22,8 +24,27 @@ const option = name => { const i = args.indexOf(name); return i < 0 ? undefined 
 const slot = option('--slot'), day = dayInZone(new Date(), 'America/New_York');
 const sourcePaths = ['src', 'scripts', 'tests', 'package.json', 'pnpm-lock.yaml', 'index.html', 'vite.config.js'];
 const execute = (program, arguments_, capture = false) => runWorkflowCommand(program, arguments_, {capture});
-const git = args => execFileSync('git', args, {cwd: '.cache/publish-repo', encoding: 'utf8', timeout: 30000, maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']});
-let lock, path, run;
+const exec = promisify(execFile);
+const git = async args => (await exec('git', args, {cwd: '.cache/publish-repo', encoding: 'utf8', timeout: 30000, killSignal: 'SIGKILL', maxBuffer: 32 * 1024 * 1024})).stdout;
+// The service owns the one retry for a scheduled preflight. Manual commands
+// and later independent reads retain a bounded read-level transport retry.
+const retry = !(command === 'start' && process.env.MORNING_SERVER_RUN_TOKEN);
+let lock, path, run, startupStage;
+
+function startupFailure(stage, code) {
+  if (stage === 'state') {
+    if (code === 'GITHUB_TRANSPORT') return 'UPDATE_STATE_TRANSPORT';
+    if (code === 'GITHUB_ACCESS') return 'UPDATE_STATE_ACCESS';
+    if (['GITHUB_INVALID', 'STATE_REPOSITORY_INVALID', 'STATE_INVALID', 'STATE_CONFIG_INVALID'].includes(code)) return 'UPDATE_STATE_INVALID';
+    return 'UPDATE_STATE_UNAVAILABLE';
+  }
+  if (stage === 'branch') {
+    if (code === 'GITHUB_TRANSPORT') return 'UPDATE_GITHUB_TRANSPORT';
+    if (code === 'GITHUB_ACCESS') return 'UPDATE_GITHUB_ACCESS';
+    return 'UPDATE_GITHUB_REF_UNAVAILABLE';
+  }
+  return stage === 'baseline' ? 'UPDATE_BASELINE_UNVERIFIED' : 'UPDATE_START_FAILED';
+}
 async function sourceInput(names) {
   return fingerprintPaths(['config/connections.local.json', 'config/interests.local.json', 'config/preference-review.local.json', 'config/calendar.local.json', 'config/calendar-snapshot.local.json', 'config/deliveries.local.json', ...(names.includes('finance') ? ['config/finance.local.json'] : []), ...(names.includes('reminders') ? ['config/events.json', 'config/events.local.json'] : [])]);
 }
@@ -34,14 +55,22 @@ async function baseline(commit) {
   const text = await decrypt(JSON.parse(await published('brief.enc.json')), password);
   return {brief: JSON.parse(text), text, password, published};
 }
+async function currentBranchCommit() {
+  const config = await readJSON('config/publishing.json');
+  const remote = await readGitHubJSON(`repos/${config.repository}/git/ref/heads/${config.branch}`, {retry});
+  assert.ok(remote?.ref === `refs/heads/${config.branch}` && remote.object?.type === 'commit' && /^[a-f0-9]{40}$/.test(remote.object.sha), 'Could not verify the publication branch reference');
+  return remote.object.sha;
+}
 async function anchor() {
+  startupStage = 'baseline';
   const verified = await readJSON('.cache/live-verification/result.local.json', {}), publication = await readJSON('.cache/publish-state.json', {});
   assert.match(verified.commit || '', /^[a-f0-9]{40}$/, 'A fully verified morning publication is required');
   assert.equal(verified.commit, publication.commit, 'Finish verification of the previous publication before updating');
   assert.equal(verified.edition, day, 'Publish today’s full morning edition before a targeted update');
-  const config = await readJSON('config/publishing.json');
-  const remote = JSON.parse(await execute('gh', ['api', `repos/${config.repository}/commits/${config.branch}`], true));
-  assert.equal(remote.sha, verified.commit, 'The remote publication changed; reconcile and verify it before updating');
+  startupStage = 'branch';
+  const remote = await currentBranchCommit();
+  startupStage = 'baseline';
+  assert.equal(remote, verified.commit, 'The remote publication changed; reconcile and verify it before updating');
   const result = await baseline(verified.commit); assert.equal(result.brief.day, day, 'The verified publication belongs to another day');
   return {...result, commit: verified.commit};
 }
@@ -103,9 +132,22 @@ async function preservedBuild(anchor) {
   const prepared = await readFile('public/data/brief.json', 'utf8');
   return assertIncrementalEdition({prepared, password: anchor.password, baselineCommit: run.baselineCommit, local: path => readFile(resolve('dist/data', path), 'utf8'), published: anchor.published});
 }
+async function finishVerification() {
+  const config = await readJSON('config/publishing.json');
+  await waitForPages({commit: run.publishedCommit, checkpoint: path.replace('run.local.json', 'pages-retry.local.json'), getRun: async () => {
+    const data = await readGitHubJSON(`repos/${config.repository}/actions/workflows/static.yml/runs?head_sha=${run.publishedCommit}&per_page=5`);
+    return data.workflow_runs.find(x => x.head_sha === run.publishedCommit);
+  }, failedLog: id => execute('gh', ['run', 'view', String(id), '--repo', config.repository, '--log-failed'], true), rerun: id => execute('gh', ['run', 'rerun', String(id), '--repo', config.repository, '--failed'], true)});
+  await execute('pnpm', ['verify:live']);
+  run.state = 'complete'; run.completedAt = new Date().toISOString(); await atomicJSON(path, run);
+  console.log(JSON.stringify({day, slot, state: 'complete', commit: run.publishedCommit, sections: run.changedSections}));
+}
 try {
   assert.ok(['noon', 'evening'].includes(slot), 'Use --slot noon or --slot evening');
   assert.ok(['start', 'status', 'reviewed', 'prepare', 'release'].includes(command), 'Use daily:update start, status, reviewed, prepare or release');
+  const verifyOnly = args.includes('--verify-published');
+  const expectedCommit = option('--verify-published');
+  if (verifyOnly) assert.ok(command === 'release' && /^[0-9a-f]{40}$/.test(expectedCommit || ''), 'Verification-only release requires an exact published commit');
   path = `.cache/incremental/${day}/${slot}/run.local.json`;
   if (command !== 'status') {
     await assertServerPublicationLock(root);
@@ -114,13 +156,39 @@ try {
     await assertServerPublicationLock(root);
   }
   run = await readJSON(path, null);
-  if (command === 'status') console.log(JSON.stringify(run || {day, slot, state: 'not-started'}));
+  if (verifyOnly) {
+    assert.ok(run?.day === day && run.slot === slot && ['prepared','published','complete'].includes(run.state), 'A prepared or published slot checkpoint is required to resume verification');
+    const publication = await readJSON('.cache/publish-state.json');
+    assert.ok(publication.edition === day && publication.kind === 'incremental' && publication.commit === expectedCommit, 'Publication does not match the requested slot and commit');
+    if (run.state !== 'prepared' || run.publishedCommit) assert.equal(run.publishedCommit, expectedCommit, 'The slot published a different commit');
+    assert.match(run.baselineCommit || '', /^[0-9a-f]{40}$/);
+    assert.notEqual(expectedCommit, run.baselineCommit, 'The update requires its own publication');
+    assert.equal(publication.baselineCommit, run.baselineCommit, 'The publication belongs to another baseline');
+    assert.equal(await currentBranchCommit(), expectedCommit, 'The published branch has moved');
+    const published = await baseline(expectedCommit);
+    assert.equal(published.brief.day, day);
+    assert.equal(published.brief.status?.incremental?.baselineCommit, run.baselineCommit);
+    assert.equal(published.brief.status.incremental.startedAt, run.startedAt, 'The published edition was prepared by another update');
+    assert.equal(hash(published.text), run.candidateHash, 'Published contents differ from the prepared edition');
+    assert.equal(hash(await readFile('public/data/brief.json')), run.candidateHash, 'The local edition changed since publication');
+    assert.equal(await fingerprintPaths(['dist']), run.buildInput, 'The local build changed since publication');
+    if (run.state === 'prepared') {
+      run.publishedCommit = expectedCommit; run.state = 'published'; await atomicJSON(path, run);
+    }
+    await finishVerification();
+  } else if (command === 'status') console.log(JSON.stringify(run || {day, slot, state: 'not-started'}));
   else if (command === 'start') {
-    if (!run) {
+    if (!run || run.state === 'started') {
       const current = await anchor();
-      assert.equal(await readFile('public/data/brief.json', 'utf8'), current.text, 'Local edition has unfinished changes; reconcile before starting an update');
-      run = {version: 1, day, slot, startedAt: new Date().toISOString(), baselineCommit: current.commit, baselineGeneratedAt: current.brief.generatedAt, state: 'started'};
-      await atomicJSON(path, run);
+      if (run) assert.equal(run.baselineCommit, current.commit, 'The original update baseline changed');
+      assert.ok(await readFile('public/data/brief.json', 'utf8') === current.text, 'Local edition has unfinished changes; reconcile before starting an update');
+      startupStage = 'state';
+      await readRecommendationState({retry});
+      startupStage = 'checkpoint';
+      if (!run) {
+        run = {version: 1, day, slot, startedAt: new Date().toISOString(), baselineCommit: current.commit, baselineGeneratedAt: current.brief.generatedAt, state: 'started'};
+        await atomicJSON(path, run);
+      }
     }
     console.log(JSON.stringify({day, slot, state: run.state, startedAt: run.startedAt}));
   } else {
@@ -182,17 +250,14 @@ try {
         await execute('pnpm', ['publish:newsletter', '--incremental']);
         const written = await readJSON('.cache/publish-state.json'); run.publishedCommit = written.commit; run.state = 'published'; await atomicJSON(path, run);
       } else assert.equal(publication.commit, run.publishedCommit, 'Another publication replaced this pending verification');
-      const config = await readJSON('config/publishing.json');
-      await waitForPages({commit: run.publishedCommit, checkpoint: path.replace('run.local.json', 'pages-retry.local.json'), getRun: async () => {
-        const data = JSON.parse(await execute('gh', ['api', `repos/${config.repository}/actions/workflows/static.yml/runs?head_sha=${run.publishedCommit}&per_page=5`], true));
-        return data.workflow_runs.find(x => x.head_sha === run.publishedCommit);
-      }, failedLog: id => execute('gh', ['run', 'view', String(id), '--repo', config.repository, '--log-failed'], true), rerun: id => execute('gh', ['run', 'rerun', String(id), '--repo', config.repository, '--failed'], true)});
-      await execute('pnpm', ['verify:live']);
-      run.state = 'complete'; run.completedAt = new Date().toISOString(); await atomicJSON(path, run);
-      console.log(JSON.stringify({day, slot, state: 'complete', commit: run.publishedCommit, sections: run.changedSections}));
+      await finishVerification();
     }
   }
 } catch (error) {
-  console.error(error.code === 'EEXIST' ? 'Another daily operation holds the lock; inspect it before retrying.' : String(error.message).split('\n')[0]);
+  if (command === 'start' && lock && path) {
+    const reasonCode = startupFailure(startupStage, error.code);
+    await atomicJSON(path.replace('run.local.json', 'startup.local.json'), {version: 1, day, slot, checkedAt: new Date().toISOString(), reasonCode});
+    console.error(`Update startup blocked (${reasonCode}).`);
+  } else console.error(error.code === 'EEXIST' ? 'Another daily operation holds the lock; inspect it before retrying.' : String(error.message).split('\n')[0]);
   process.exitCode = 1;
 } finally {if (lock) {await lock.close(); await unlink('.cache/daily-run.lock');}}

@@ -53,7 +53,11 @@ Only record successful evidence after these checks occur. The daily tasks indepe
 
 The full run uses `pnpm daily start`, real scans/reviews, `pnpm daily reviewed preferencesReview` after consulting the saved profile, `pnpm daily prepare` and `pnpm daily release`. Use `--prepared` only with a valid checked bundle. Record actual phone/desktop inspection before release. The runner changes deadline reporting only when invoked with a valid server-run lock and scheduled morning context.
 
-For an update, use the matching slot:
+At noon and 17:00 the systemd service starts the update itself. It checks the published branch, decrypts and compares the verified morning edition, and reads current private choices with the server's GitHub login. Only a successful start creates the update checkpoint. Startup diagnostics in the slot's private `startup.local.json` identify the failed check. An access or decryption error requires attention. A recognized temporary connection failure can retry once within the launch window.
+
+The service starts the paced package queue, then runs the approved update model for connector and editorial work. Both Gmail accounts and all configured calendars must have fresh coverage. The model also checks finance and the authorized preference sources. At queue finalization the service reads current choices again. If another device has made a package active, the model searches the added references before finalization. The service checks all five update sections, builds any changed edition, and renders it on phone and desktop. An actual visual review precedes release. The service rereads private choices, publishes, waits for Pages at the exact commit, and checks the live encrypted edition and archives. An unchanged edition still requires the source coverage and verification receipts.
+
+The individual commands used for an update take the matching slot:
 
 ```sh
 pnpm daily:update start --slot noon

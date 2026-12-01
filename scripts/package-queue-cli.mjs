@@ -54,13 +54,17 @@ try {
     // Undo or a retained return added on another device must be searched too.
     const choices = await readRecommendationState();
     const active = await activePackageReferences(queue.baseline, choices.state);
-    extendReferenceCoverage(queue, active);
+    const addedReferences = extendReferenceCoverage(queue, active);
     queue.activeChoices = {sha: choices.sha, checkedAt: choices.checkedAt, count: active.length};
     await atomicJSON(path, queue);
-    const snapshot = finalizeQueue(queue, accounts);
-    await atomicJSON('config/deliveries.local.json', snapshot);
-    queue.completedAt = snapshot.checkedAt; await atomicJSON(path, queue);
-    console.log('Complete package coverage saved.');
+    if (addedReferences && process.argv.includes('--continue-references')) {
+      console.log('Additional active package references require a search in every configured account.');
+    } else {
+      const snapshot = finalizeQueue(queue, accounts);
+      await atomicJSON('config/deliveries.local.json', snapshot);
+      queue.completedAt = snapshot.checkedAt; await atomicJSON(path, queue);
+      console.log('Complete package coverage saved.');
+    }
   } else if (command === 'status' || command === 'new-scan') console.log(JSON.stringify(queueNext(queue)));
   else throw Error('Use status, next, record, review or finalize');
 } catch (error) {

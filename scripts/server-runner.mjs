@@ -8,9 +8,12 @@ import {hostname, platform, arch, userInfo} from 'node:os';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {DateTime} from 'luxon';
+import {UPDATE_SECTIONS} from './incremental-update.mjs';
+import {classifyGitHubReadError} from './github-read.mjs';
+import {runTargetedStages} from './server-targeted.mjs';
 import {assertServerSourceFreshness} from './server-freshness.mjs';
 import {fingerprintPaths} from './daily-stages.mjs';
-import {SERVER_ZONE, slotsForDay, currentSlot, nextSlot, shouldLaunch, schedulerProfiles} from './server-schedule.mjs';
+import {SERVER_ZONE, slotsForDay, currentSlot, nextSlot, isVerificationPhase, shouldLaunch, schedulerProfiles} from './server-schedule.mjs';
 
 export const SERVER_TOKEN_ENV = 'MORNING_SERVER_RUN_TOKEN';
 export const SERVER_LOCK = '.cache/server-run.lock';
@@ -152,7 +155,14 @@ export async function assertServerPublicationLock(root, {env = process.env} = {}
 export async function assertServerPublicationReady(root) {
   await assertServerPublicationLock(root);
   const lock = await json(resolve(root, SERVER_LOCK), null);
-  if (lock) await assertServerSourceFreshness(root, {day:lock.day,kind:lock.kind,scheduledAt:lock.scheduledAt});
+  if (lock) {
+    await assertServerSourceFreshness(root, lock);
+    if (lock.kind === 'update') {
+      const slot = slotsForDay(lock.day).find(slot => slot.key === lock.runId);
+      assert.ok(slot?.kind === 'update' && slot.scheduledAt === lock.scheduledAt);
+      await requireTargetedCoverage(root, slot);
+    }
+  }
 }
 export async function acquireServerLock(root, owner) {
   const path = resolve(root, SERVER_LOCK); await mkdir(dirname(path), {recursive: true, mode: 0o700});
@@ -203,18 +213,25 @@ export async function assertHistoricalArchives(root, baseline) {
   }
   for (const [name, digest] of Object.entries(baseline.archives)) assert.equal(sha(await readFile(resolve(directory, name))), digest, 'An earlier encrypted edition changed');
 }
-export function serverPromptFor(slot, policy={version:1,mode:'live'}) {
+export function serverPromptFor(slot, policy={version:1,mode:'live'}, phasePrompt) {
+  if (phasePrompt) {
+    const preferences = policy.mode === 'saved-preferences'
+      ? 'Use the authorized saved-preferences mode. Preserve original evidence and skip live Lifestyle review.'
+      : 'Require actual complete active and archived Lifestyle project discovery and new user message coverage.';
+    return `Work only on the assigned review phase of the ${slot.id} update for ${slot.day} in America/New_York. Follow AGENTS.md, docs/server-production.md, docs/privacy.md and docs/daily-refresh.md. ${preferences} Preserve the exact morning cards, photo and layout and all durable choices. Use the configured account and calendar bindings, real connector evidence and original timestamps. Never edit mail, calendars, code, credentials, readiness, scheduler records or production settings. Do not delegate, change models, publish, or start another schedule. The host runs GitHub state checks, builds and release. Return only the requested structured result.
+${phasePrompt}`;
+  }
   const saved=policy.mode==='saved-preferences', reviewKey=preferenceReviewKey(policy);
   const preferenceInstructions=saved
     ? 'Ariel explicitly authorized using existing saved preferences for now. Read the private saved profile and current durable hearts, exclusions, completions and reminders. Do not review Lifestyle chats or use chat/browser tools for preferences; do not install a Linux app. Preserve original preference evidence timestamps and any incomplete live-review checkpoint. After actually checking the current saved profile, record preferencesReview through the normal daily CLI; this records use of saved facts, never a new chat review. Actual local newsletter phone/desktop rendering inspection remains required. After building, run node scripts/inspect-edition.mjs; actually view its private original-photo, phone and desktop screenshots before recording headerPhoneAndDesktop. Geometry/load checks alone are not editorial review.'
     : 'Fully discover active and archived Lifestyle project membership and review actual new user messages. Lifestyle browser use is strictly read-only: never send or edit messages, change settings, or move, rename, archive or delete chats. Use visible UI only, no hidden APIs or session scraping; request inline browser snapshots without a filename.';
   const common = `Run only the ${slot.id} server slot for ${slot.day} in America/New_York. Read AGENTS.md, README.md, docs/daily-refresh.md, docs/privacy.md, docs/server-production.md${saved?'':', docs/server-lifestyle-browser.md'} and config/preference-review.local.json if present. This is the home server, not Codex Cloud. ${preferenceInstructions} Read current configured account/calendar bindings. Calendar deduplication must use calendarIdentity: literal primary is account-relative and must be scanned once for each configured linkId; only explicit shared calendar IDs can be deduplicated across accounts. Keep all coverage required by the authorized preference-review policy, privacy, stable identity, seven-day cooldown, durable-state, source evidence and exact publication verification rules. Use only real current scans. Gmail calls must be globally paced; resume its private queue and preserve complete successful pages. Never send mail or edit calendars. Do not edit server configuration, readiness/evidence, schedules, code or secrets. Do not retain raw email/tool transcripts. Do not change model, delegate to a higher-cost model, or launch another scheduler. Use existing private checkpoints. Return only the structured outcome; a claim is not publication proof.`;
   if (slot.kind === 'full') return common + `\nBuild today's full edition. This slot began at ${slot.scheduledAt}; all fresh mail/calendar/preference/finance evidence must be checked since that instant. An earlier same-day commissioning edition or completed scan is not a completed 05:30 slot. Start package:queue new-scan when the existing completed scan or any successful search page predates this slot; do not replay those old pages as fresh coverage. Scan every configured calendar again. Use valid prepared research when available; otherwise complete actual research and all required scans. Use pnpm daily start, pnpm daily reviewed ${reviewKey} after the actual required preference check, pnpm daily prepare (with --prepared only if verified), actual phone/desktop review, then pnpm daily release. Run tests and build through pnpm build. Wait for the exact Pages commit and pnpm verify:live. Never fabricate missed editions. Do not treat an earlier same-day publication as unchanged: this full slot requires its own fresh scans, completed daily release and exact-commit verification. Preserve every earlier same-day exposure through the normal history rules. The requested start is 05:30 New York; the older before-05:00 target is superseded. Do not use maintenance mode.`;
-  return common + `\nThis is a targeted same-day update, never a full rebuild/research fallback. Require an already published edition for ${slot.day}; if absent, report blocked. Preserve the exact recommendations, photo and editorial structure. Run pnpm daily:update start --slot ${slot.id}; if the previous package queue is complete, start package:queue new-scan; otherwise resume its unfinished requests and preserve throttling, then start a new scan if its search pages predate this slot. Complete fresh calendar/package scans and the authorized preference check. Record pnpm daily:update reviewed ${reviewKey} --slot ${slot.id} and financeReview when applicable; run pnpm daily:update prepare --slot ${slot.id} --sections calendar,deliveries,weather,reminders,finance. Inspect actual phone/desktop rendering and record headerPhoneAndDesktop before pnpm daily:update release --slot ${slot.id}. Unchanged data means no push. Do not call pnpm refresh, pnpm daily prepare/release, research reselection or maintenance mode. Preserve all manual choices. Never change source checkedAt without an actual successful scan.`;
+  return common + `\nThe host starts the targeted update and checks GitHub access. Perform the named source or visual review only. Use pnpm daily:update reviewed ${reviewKey} --slot ${slot.id} after an actual preference review. Preserve today's recommendations, photo and layout. The host prepares and releases the update after the required reviews.`;
 }
-export function codexArguments(config, slot, root, resultPath, policy={version:1,mode:'live'}) {
+export function codexArguments(config, slot, root, resultPath, policy={version:1,mode:'live'}, schema=schemaPath) {
   const browser = config.lifestyleBrowserMcp && policy.mode!=='saved-preferences' ? ['-c', 'mcp_servers.lifestyle_browser.command=' + JSON.stringify(process.execPath), '-c', 'mcp_servers.lifestyle_browser.args=' + JSON.stringify([resolve(root, 'scripts/server-browser.mjs'), 'mcp']), '-c', 'mcp_servers.lifestyle_browser.startup_timeout_sec=30', '-c', 'mcp_servers.lifestyle_browser.tool_timeout_sec=90'] : [];
-  return ['exec', '--model', slot.kind === 'full' ? config.morningModel : config.updateModel, '-c', 'model_reasoning_effort=' + JSON.stringify(slot.kind === 'full' ? config.morningReasoning : config.updateReasoning), ...browser, '--approve-for-me', '--ephemeral', '--skip-git-repo-check', '--color', 'never', '-C', root, '--output-schema', resolve(root, schemaPath), '--output-last-message', resultPath, '-'];
+  return ['exec', '--model', slot.kind === 'full' ? config.morningModel : config.updateModel, '-c', 'model_reasoning_effort=' + JSON.stringify(slot.kind === 'full' ? config.morningReasoning : config.updateReasoning), ...browser, '--approve-for-me', '--ephemeral', '--skip-git-repo-check', '--color', 'never', '-C', root, '--output-schema', resolve(root, schema), '--output-last-message', resultPath, '-'];
 }
 export function transientFailure(text) { return /(?:^|\n)(?:error:|ERROR:|HTTPError:)[^\n]*(?:unexpected status (?:502|503|504)|stream disconnected|connection reset|ECONNRESET|ETIMEDOUT|Service Unavailable)/.test(text || ''); }
 // Model/tool transcripts are drained, never logged. Only a small in-memory tail
@@ -251,7 +268,14 @@ export function runProcess(program, args, {cwd, env = process.env, input = '', t
     child.stderr.on('data', chunk => { stderr = (stderr + chunk.toString()).slice(-16384); });
     child.stdin.on('error', () => {}); child.stdin.end(input);
     child.once('error', () => { error ||= failure('PROCESS_START_FAILED'); if (!child.pid) { closed = true; finish(); } else stop(error); });
-    child.once('close', code => { closed = true; if (code !== 0 && !error) stop(failure(transientFailure(stderr) ? 'TRANSIENT_TRANSPORT' : 'PROCESS_FAILED')); finish(); });
+    child.once('close', code => {
+      closed = true;
+      if (code !== 0 && !error) {
+        const transport = program === 'gh' ? classifyGitHubReadError({stderr}) === 'GITHUB_TRANSPORT' : transientFailure(stderr);
+        stop(failure(transport ? 'TRANSIENT_TRANSPORT' : 'PROCESS_FAILED'));
+      }
+      finish();
+    });
   });
 }
 async function appendLog(root, event) {
@@ -262,17 +286,28 @@ async function appendLog(root, event) {
   const lines = (text + JSON.stringify(value) + '\n').trim().split('\n').slice(-200);
   await writeFile(path, lines.join('\n') + '\n', {mode: 0o600}); await chmod(path, 0o600);
 }
-export async function assertRunCompletion(root, slot, outcome, commit, now = Date.now()) {
+async function requireTargetedCoverage(root, slot, now = Date.now(), publishedAt) {
+  const directory = resolve(root, `.cache/incremental/${slot.day}/${slot.id}`);
+  const run = await json(resolve(directory, 'run.local.json'));
+  assert.equal(run.version, 1); assert.equal(run.day, slot.day); assert.equal(run.slot, slot.id);
+  const start = Date.parse(run.startedAt);
+  if (publishedAt || run.state === 'no-op') now = Math.min(now, Date.parse(publishedAt || run.checkedAt));
+  assert.ok(start >= Date.parse(slot.scheduledAt) && start <= now, 'A current scheduled update is required');
+  assert.deepEqual(run.checkedSections?.slice().sort(), UPDATE_SECTIONS.slice().sort(), 'Check every scheduled update section');
+  const reviews = await json(resolve(directory, 'reviews.local.json'));
+  const preference = preferenceReviewKey(await readPreferenceReviewPolicy(root, {now}));
+  for (const key of [preference, 'financeReview']) {
+    const checked = Date.parse(reviews[key]?.checkedAt);
+    assert.ok(reviews[key]?.complete === true && checked >= start && checked <= now, 'Missing current update review');
+  }
+  const finance = await json(resolve(root, 'config/finance.local.json'));
+  assert.ok(Date.parse(finance.checkedAt) >= start && Date.parse(finance.checkedAt) <= now, 'Finance evidence predates this update or is in the future');
+  return {run, reviews};
+}
+export async function assertRunCompletion(root, slot, outcome, commit, now = Date.now(), publishedAt) {
   const after = value => Number.isFinite(Date.parse(value)) && Date.parse(value) >= Date.parse(slot.scheduledAt) && Date.parse(value) <= now;
   if (slot.kind === 'update') {
-    const directory = resolve(root, `.cache/incremental/${slot.day}/${slot.id}`);
-    const run = await json(resolve(directory, 'run.local.json'));
-    assert.equal(run.version, 1); assert.equal(run.day, slot.day); assert.equal(run.slot, slot.id);
-    assert.ok(after(run.startedAt), 'The update must begin during this scheduled slot');
-    for (const name of ['calendar', 'deliveries']) assert.ok(run.checkedSections?.includes(name), 'Fresh complete personal scans are required');
-    const reviews = await json(resolve(directory, 'reviews.local.json'));
-    const reviewKey=preferenceReviewKey(await readPreferenceReviewPolicy(root,{now}));
-    assert.equal(reviews[reviewKey]?.complete, true); assert.ok(after(reviews[reviewKey]?.checkedAt));
+    const {run, reviews} = await requireTargetedCoverage(root, slot, now, publishedAt);
     if (outcome === 'unchanged') {
       assert.equal(run.state, 'no-op'); assert.equal(run.noPublicationNeeded, true);
       assert.deepEqual(run.changedSections, []); assert.ok(after(run.checkedAt)); assert.equal(run.baselineCommit, commit);
@@ -308,7 +343,7 @@ async function verifyOutcome(root, slot, config, baseline, outcome, deadline, ex
     assert.notEqual(publication.commit, baseline.publication?.commit, 'A published result requires a new actual commit');
     assert.ok(Date.parse(publication.publishedAt) >= Date.parse(slot.scheduledAt), 'Publication predates this slot');
   }
-  const noOpCheckedAt = await assertRunCompletion(root, slot, outcome, publication.commit);
+  const noOpCheckedAt = await assertRunCompletion(root, slot, outcome, publication.commit, Date.now(), outcome === 'published' ? publication.publishedAt : undefined);
   const sourceAsOf = Date.parse(noOpCheckedAt || publication.publishedAt);
   assert.ok(Number.isFinite(sourceAsOf) && sourceAsOf <= Date.now(), 'Source-check anchor is invalid');
   // Deployment retries verify the evidence as of the real publication/check;
@@ -334,7 +369,78 @@ async function verifyOutcome(root, slot, config, baseline, outcome, deadline, ex
   await assertHistoricalArchives(root, baseline);
   return {commit: publication.commit, verifiedAt: live.checkedAt, archives: live.archives};
 }
-export async function tick(root, {now = Date.now(), execute = runProcess} = {}) {
+const startupFailureCodes = new Set([
+  'UPDATE_GITHUB_ACCESS', 'UPDATE_GITHUB_TRANSPORT', 'UPDATE_GITHUB_REF_UNAVAILABLE', 'UPDATE_BASELINE_UNVERIFIED',
+  'UPDATE_STATE_ACCESS', 'UPDATE_STATE_TRANSPORT', 'UPDATE_STATE_INVALID', 'UPDATE_STATE_UNAVAILABLE', 'UPDATE_START_FAILED'
+]);
+async function startTargetedUpdate({root, slot, config, env, deadline, execute, baseline}) {
+  const directory = resolve(root, `.cache/incremental/${slot.day}/${slot.id}`);
+  const started = Date.now();
+  try {
+    await execute(config.pnpmExecutable, ['daily:update', 'start', '--slot', slot.id], {cwd:root, env, timeout:Math.min(180000, deadline-started)});
+  } catch (error) {
+    const receipt = await json(resolve(directory, 'startup.local.json'), null).catch(() => null);
+    if (receipt?.version === 1 && receipt.day === slot.day && receipt.slot === slot.id &&
+        Date.parse(receipt.checkedAt) >= started && Date.parse(receipt.checkedAt) <= Date.now() && startupFailureCodes.has(receipt.reasonCode)) {
+      throw failure(receipt.reasonCode);
+    }
+    throw failure(error.code === 'RUNTIME_LIMIT' ? 'RUNTIME_LIMIT' : 'UPDATE_START_FAILED');
+  }
+  const run = await json(resolve(directory, 'run.local.json'), null);
+  if (run?.version !== 1 || run.day !== slot.day || run.slot !== slot.id || run.baselineCommit !== baseline.publication.commit ||
+      !(Date.parse(run.startedAt) >= Date.parse(slot.scheduledAt) && Date.parse(run.startedAt) <= Date.now())) {
+    throw failure('UPDATE_BASELINE_UNVERIFIED');
+  }
+}
+
+async function targetedReview({phase, prompt}, {root, slot, config, env, deadline, execute, policy, controlHash, baseline}) {
+  assert.ok(['sources', 'packages', 'visual'].includes(phase) && typeof prompt === 'string');
+  const directory = resolve(root, `.cache/server/runs/${slot.day}`);
+  const schema = resolve(directory, `${slot.id}-${phase}-schema.local.json`);
+  const path = resolve(directory, `${slot.id}-${phase}-result.local.json`);
+  await privateJSON(schema, {type:'object', additionalProperties:false, required:['outcome','reasonCode'], properties:{
+    outcome:{type:'string',enum:['ready','blocked']}, reasonCode:{type:'string',enum:RESULT_REASON_CODES}
+  }});
+  await privateJSON(path, {});
+  try {
+    if (Date.now() >= deadline) throw failure('RUNTIME_LIMIT');
+    await execute(config.codexExecutable, codexArguments(config, slot, root, path, policy, schema), {
+      cwd:root, env, input:serverPromptFor(slot, policy, prompt), timeout:deadline-Date.now()
+    });
+    assert.equal(await controlsFingerprint(root), controlHash, 'Production controls changed during review');
+    await assertServerPublicationLock(root, {env});
+    await assertHistoricalArchives(root, baseline);
+    if ((await stat(path)).size > 16384) throw failure('INVALID_RESULT');
+    const result = await json(path).catch(() => null);
+    if (!result || result.reasonCode === 'NO_CHANGES' || Object.keys(result).sort().join(',') !== 'outcome,reasonCode' ||
+        !RESULT_REASON_CODES.includes(result.reasonCode) || !['ready','blocked'].includes(result.outcome) ||
+        (result.outcome === 'ready') !== (result.reasonCode === 'READY')) throw failure('INVALID_RESULT');
+    if (result.outcome === 'blocked') throw failure(result.reasonCode);
+  } catch (error) {
+    await privateJSON(path, {outcome:'blocked', reasonCode:safeCode(error.code)});
+    throw error;
+  }
+}
+
+async function confirmedUpdatePublication(root, slot, journal) {
+  if (slot.kind !== 'update' || !journal?.baseline?.publication?.commit) return null;
+  const publication = await json(resolve(root, '.cache/publish-state.json'), null).catch(() => null);
+  const run = await json(resolve(root, `.cache/incremental/${slot.day}/${slot.id}/run.local.json`), null).catch(() => null);
+  if (!run || run.version !== 1 || run.day !== slot.day || run.slot !== slot.id ||
+      !['prepared', 'published', 'complete'].includes(run.state) || run.baselineCommit !== journal.baseline.publication.commit) return null;
+  if (!publication || publication.kind !== 'incremental' || publication.edition !== slot.day || publication.baselineCommit !== run.baselineCommit ||
+      !/^[a-f0-9]{40}$/.test(publication.commit || '') || publication.commit === run.baselineCommit) return null;
+  // A crash can land between the push receipt and recording the commit in the
+  // slot. The verification-only command checks the immutable bytes and remote
+  // head before accepting this prepared candidate, and can never push it.
+  if ((run.state !== 'prepared' || run.publishedCommit) && run.publishedCommit !== publication.commit) return null;
+  const local = await readFile(resolve(root, 'public/data/brief.json')).catch(() => null);
+  if (!local || !(Date.parse(run.startedAt) >= Date.parse(slot.scheduledAt) && Date.parse(publication.publishedAt) >= Date.parse(run.startedAt) &&
+      Date.parse(publication.publishedAt) <= Date.now()) ||
+      run.candidateHash !== sha(local)) return null;
+  return publication.commit;
+}
+export async function tick(root, {now = Date.now(), execute = runProcess, targetedStages = runTargetedStages} = {}) {
   root = await realpath(root); const config = validateServerConfig(await json(resolve(root, configPath)));
   const policy = await readPreferenceReviewPolicy(root,{now});
   if (!config.enabled) return {status: 'disabled'};
@@ -349,7 +455,11 @@ export async function tick(root, {now = Date.now(), execute = runProcess} = {}) 
       const state = owner ? await lockOwnerState(owner) : 'missing';
       if (state !== 'active' || owner.runId !== record.key) {
         interrupted = true;
-        const canResume = ['dead','missing'].includes(state) && record.phase === 'verify' && record.attempts === 1 && Date.parse(record.deadlineAt) > now + 60000;
+        if (['dead','missing'].includes(state) && record.phase === 'agent') {
+          const published = await confirmedUpdatePublication(root, candidate, record);
+          if (published) record = {...record, phase:'verify-published', recoveryCommit:published};
+        }
+        const canResume = ['dead','missing'].includes(state) && isVerificationPhase(record.phase) && record.attempts === 1 && Date.parse(record.deadlineAt) > now + 60000;
         const reasonCode = state === 'unverifiable' ? 'LOCK_REQUIRES_REVIEW' : 'INTERRUPTED_RUN';
         record = {...record, status:canResume?'retry-pending':'blocked', reasonCode, failedAt:new Date(now).toISOString(), ...(canResume?{retryAt:new Date(now+60000).toISOString()}: {})};
         await privateJSON(file,record); await appendLog(root,{event:record.status,slot:candidate.id,day,code:reasonCode});
@@ -359,7 +469,7 @@ export async function tick(root, {now = Date.now(), execute = runProcess} = {}) 
       record = {...record,status:'missed',reasonCode:'RUN_CONFLICT_WINDOW_MISSED',failedAt:new Date(now).toISOString()};
       await privateJSON(file,record);await appendLog(root,{event:'missed',slot:candidate.id,day,code:record.reasonCode});missed=true;
     }
-    if (record?.status === 'retry-pending' && now >= Date.parse(record.phase==='verify'?record.deadlineAt:candidate.expiresAt)) {
+    if (record?.status === 'retry-pending' && now >= Date.parse(isVerificationPhase(record.phase)?record.deadlineAt:candidate.expiresAt)) {
       record = {...record,status:'blocked',reasonCode:'RETRY_WINDOW_EXPIRED',failedAt:new Date(now).toISOString()};
       await privateJSON(file,record);await appendLog(root,{event:'blocked',slot:candidate.id,day,code:record.reasonCode});interrupted=true;
     }
@@ -369,7 +479,7 @@ export async function tick(root, {now = Date.now(), execute = runProcess} = {}) 
     }
     records.set(candidate.id,record);
   }
-  const slot = slots.find(candidate => records.get(candidate.id)?.phase === 'verify' && shouldLaunch(candidate,records.get(candidate.id),now)) || currentSlot(now);
+  const slot = slots.find(candidate => isVerificationPhase(records.get(candidate.id)?.phase) && shouldLaunch(candidate,records.get(candidate.id),now)) || currentSlot(now);
   if (!slot) return {status:interrupted?'blocked':missed?'missed':'idle',nextAt:nextSlot(now).scheduledAt};
   const path = resolve(root, `.cache/server/runs/${slot.day}/${slot.id}.local.json`);
   const prior = records.get(slot.id); if (!shouldLaunch(slot, prior, now)) return {status: prior?.status || 'not-due', slot:slot.id,day:slot.day};
@@ -386,23 +496,41 @@ export async function tick(root, {now = Date.now(), execute = runProcess} = {}) 
     }
     if (!shouldLaunch(slot, await json(path, null), now)) return {status: 'already-claimed'};
     if (prior?.controlHash) assert.equal(controlHash, prior.controlHash, 'Reviewed runner/source configuration changed before retry');
-    const baseline = prior?.phase === 'verify' && prior.baseline ? prior.baseline : await captureBaseline(root, slot.day);
+    const baseline = prior?.baseline || await captureBaseline(root, slot.day);
     if (slot.kind === 'update' && (baseline.briefDay !== slot.day || baseline.publication?.edition !== slot.day)) throw failure('TODAYS_EDITION_MISSING');
     owner.archiveBaseline = {day:slot.day,archives:baseline.archives}; await privateJSON(resolve(root,SERVER_LOCK),owner);
     const started = Date.now(), deadline = prior?.deadlineAt ? Date.parse(prior.deadlineAt) : started + (slot.kind === 'full' ? 4 * 3600000 : 90 * 60000);
     if (!(deadline > started)) throw failure('RUNTIME_LIMIT');
-    journal = {version: 1, key: slot.key, day: slot.day, slot: slot.id, kind: slot.kind, controlHash, deadlineAt:new Date(deadline).toISOString(), status: 'running', attempts: (prior?.attempts || 0) + 1, scheduledAt: slot.scheduledAt, startedAt: new Date(started).toISOString(), model: slot.kind === 'full' ? config.morningModel : config.updateModel, phase: prior?.phase === 'verify' ? 'verify' : 'agent', ...(prior?.agentOutcome ? {agentOutcome: prior.agentOutcome} : {}), baseline: Object.fromEntries(Object.entries(baseline).filter(([key]) => key !== 'brief'))};
+    journal = {version: 1, key: slot.key, day: slot.day, slot: slot.id, kind: slot.kind, controlHash, deadlineAt:new Date(deadline).toISOString(), status: 'running', attempts: (prior?.attempts || 0) + 1, scheduledAt: slot.scheduledAt, startedAt: prior?.startedAt || new Date(started).toISOString(), model: slot.kind === 'full' ? config.morningModel : config.updateModel, phase:isVerificationPhase(prior?.phase) ? prior.phase : 'agent', ...(prior?.recoveryCommit ? {recoveryCommit:prior.recoveryCommit} : {}), ...(prior?.agentOutcome ? {agentOutcome: prior.agentOutcome} : {}), baseline: Object.fromEntries(Object.entries(baseline).filter(([key]) => key !== 'brief'))};
     await privateJSON(path, journal); await privateJSON(resolve(root, schemaPath), RESULT_SCHEMA);
     const resultPath = resolve(root, `.cache/server/runs/${slot.day}/${slot.id}-result.local.json`);
     await privateJSON(resultPath, {}); await appendLog(root, {event: 'started', slot: slot.id, day: slot.day});
     try {
       if (journal.phase !== 'verify') {
-        await execute(config.codexExecutable, codexArguments(config, slot, root, resultPath, policy), {cwd: root, env: {...process.env, [SERVER_TOKEN_ENV]: owner.token, MORNING_SERVER_SLOT_SCHEDULED_AT: slot.scheduledAt, MORNING_SERVER_SLOT_ID: slot.id}, input: serverPromptFor(slot, policy), timeout: Math.max(1, deadline - Date.now())});
-        const bytes = await readFile(resultPath); if (bytes.length > 16384) throw failure('INVALID_RESULT');
-        let result; try { result = validateAgentResult(JSON.parse(bytes), slot); } catch { throw failure('INVALID_RESULT'); }
-        await privateJSON(resultPath, result);
-        if (result.outcome === 'blocked') throw failure(safeCode(result.reasonCode));
-        journal.phase = 'verify'; journal.agentOutcome = result.outcome; await privateJSON(path, journal);
+        const env = {...process.env, [SERVER_TOKEN_ENV]:owner.token, MORNING_SERVER_SLOT_SCHEDULED_AT:slot.scheduledAt, MORNING_SERVER_SLOT_ID:slot.id};
+        if (journal.phase === 'verify-published') {
+          const commit = await confirmedUpdatePublication(root, slot, journal);
+          if (!commit || commit !== journal.recoveryCommit) throw failure('UPDATE_BASELINE_UNVERIFIED');
+          await execute(config.pnpmExecutable, ['daily:update', 'release', '--slot', slot.id, '--verify-published', commit],
+            {cwd:root, env, timeout:Math.max(1, deadline-Date.now())});
+          journal.agentOutcome = 'published';
+          await privateJSON(resultPath, {outcome:'published', day:slot.day, slot:slot.id, reasonCode:'READY'});
+        } else if (slot.kind === 'update') {
+          const context = {root, slot, config, env, deadline, execute, policy, controlHash, baseline};
+          await startTargetedUpdate({...context, baseline});
+          const review = request => targetedReview(request, context);
+          journal.agentOutcome = await targetedStages({...context, review});
+          if (!['published','unchanged'].includes(journal.agentOutcome)) throw failure('INVALID_RESULT');
+          await privateJSON(resultPath, {outcome:journal.agentOutcome, day:slot.day, slot:slot.id, reasonCode:journal.agentOutcome === 'published' ? 'READY' : 'NO_CHANGES'});
+        } else {
+          await execute(config.codexExecutable, codexArguments(config, slot, root, resultPath, policy), {cwd:root, env, input:serverPromptFor(slot, policy), timeout:Math.max(1, deadline-Date.now())});
+          const bytes = await readFile(resultPath); if (bytes.length > 16384) throw failure('INVALID_RESULT');
+          let result; try { result = validateAgentResult(JSON.parse(bytes), slot); } catch { throw failure('INVALID_RESULT'); }
+          await privateJSON(resultPath, result);
+          if (result.outcome === 'blocked') throw failure(safeCode(result.reasonCode));
+          journal.agentOutcome = result.outcome;
+        }
+        journal.phase = 'verify'; await privateJSON(path, journal);
       }
       assert.ok(['published','unchanged'].includes(journal.agentOutcome));
       assert.equal(await controlsFingerprint(root), controlHash, 'Server control files or source code changed during the job');
@@ -418,13 +546,26 @@ export async function tick(root, {now = Date.now(), execute = runProcess} = {}) 
   } catch (error) {
     const code = error.code === 'EEXIST' ? 'OTHER_RUN_ACTIVE' : safeCode(error.code);
     if (code === 'OTHER_RUN_ACTIVE') {
-      await privateJSON(path,{version:1,key:slot.key,day:slot.day,slot:slot.id,status:'waiting',attempts:prior?.attempts||0,reasonCode:code,retryAt:new Date(now+60000).toISOString()});
+      if (!shouldLaunch(slot, await json(path, null), now)) return {status:'busy', slot:slot.id, day:slot.day, reasonCode:code};
+      // A busy retry still belongs to the original commit, phase and deadline.
+      // Preserve its evidence even when another operation holds the lock.
+      const status = prior?.status === 'retry-pending' ? 'retry-pending' : 'waiting';
+      await privateJSON(path, {...prior, version:1, key:slot.key, day:slot.day, slot:slot.id, status, attempts:prior?.attempts||0, reasonCode:code, retryAt:new Date(now+60000).toISOString()});
       await appendLog(root,{event:'waiting',slot:slot.id,day:slot.day,code});
       return {status:'busy',slot:slot.id,day:slot.day,reasonCode:code};
     }
-    const currentPublication = await json(resolve(root, '.cache/publish-state.json'), null);
+    const currentPublication = await json(resolve(root, '.cache/publish-state.json'), null).catch(() => null);
     const changedDuringAgent = journal?.phase === 'agent' && currentPublication?.commit !== journal?.baseline?.publication?.commit;
-    const retry = journal?.attempts === 1 && code === 'TRANSIENT_TRANSPORT' && !changedDuringAgent && Date.now() + 60000 < (journal.phase === 'verify' ? Date.parse(journal.deadlineAt) : Date.parse(slot.expiresAt));
+    const transport = ['TRANSIENT_TRANSPORT','UPDATE_GITHUB_TRANSPORT','UPDATE_STATE_TRANSPORT'].includes(code);
+    let published = null;
+    if (changedDuringAgent && journal.attempts === 1 && (transport || code === 'UPDATE_RELEASE_FAILED')) {
+      // The push has its own durable commit receipt. Only resume deployment
+      // verification when the slot checkpoint also matches the pushed candidate.
+      published = await confirmedUpdatePublication(root, slot, journal);
+      if (published) journal = {...journal, phase:'verify-published', recoveryCommit:published};
+    }
+    const retry = journal?.attempts === 1 && (published || (transport && !changedDuringAgent)) &&
+      Date.now() + 60000 < (isVerificationPhase(journal.phase) ? Date.parse(journal.deadlineAt) : Date.parse(slot.expiresAt));
     journal = {...(journal || {version: 1, key: slot.key, day: slot.day, slot: slot.id, attempts: 0}), status: retry ? 'retry-pending' : 'blocked', reasonCode: code, failedAt: new Date().toISOString(), ...(retry ? {retryAt: new Date(Date.now() + 60000).toISOString()} : {})};
     await privateJSON(path, journal); await appendLog(root, {event: journal.status, slot: slot.id, day: slot.day, code});
     return {status: journal.status, slot: slot.id, day: slot.day, reasonCode: code};

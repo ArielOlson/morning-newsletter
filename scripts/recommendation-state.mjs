@@ -1,21 +1,34 @@
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
 import {readFile} from 'node:fs/promises';
+import {readGitHubJSON} from './github-read.mjs';
 import {decrypt} from '../src/crypto.mjs';
 import {validState,syncRepo} from '../src/sync.mjs';
 import {historyId} from '../src/history.mjs';
-const exec=promisify(execFile);
-// Read-only. Daily builds never write or replace the private choices repository.
-export async function readRecommendationState(){
- const gh=async args=>JSON.parse((await exec('gh',args,{timeout:30000,maxBuffer:6000000})).stdout);
- for(let attempt=0;attempt<2;attempt++)try{
-  const repo=await gh(['api','repos/'+syncRepo]);
-  if(!repo.private||repo.full_name!==syncRepo)throw Error('Unexpected state repository');
-  const file=await gh(['api','repos/'+syncRepo+'/contents/state.enc.json?ref=main']);
-  const {password}=JSON.parse(await readFile('config/security.local.json','utf8'));
-  const state=validState(JSON.parse(await decrypt(JSON.parse(Buffer.from(file.content,'base64').toString()),password)));
-  return {state,checkedAt:new Date().toISOString(),sha:file.sha};
- }catch{if(attempt)throw Error('Private recommendation choices unavailable; preserve the published edition and reconnect GitHub.');}
+const stateError = (code, message) => Object.assign(new Error(message), {code});
+// Each call reads the private repository again, including immediately before publication.
+export async function readRecommendationState({retry = true, readGitHub = readGitHubJSON, readSecurity = readFile} = {}) {
+ const endpoint = 'repos/' + syncRepo;
+ const repo = await readGitHub(endpoint, {retry});
+ if (repo?.private !== true || repo.full_name !== syncRepo) {
+  throw stateError('STATE_REPOSITORY_INVALID', 'The saved choices repository did not pass its identity and privacy check.');
+ }
+ const file = await readGitHub(endpoint + '/contents/state.enc.json?ref=main', {retry});
+ if (file?.type !== 'file' || file.encoding !== 'base64' || !/^[a-f0-9]{40}$/.test(file.sha) || typeof file.content !== 'string' || !file.content) {
+  throw stateError('STATE_INVALID', 'GitHub returned incomplete metadata for the encrypted saved choices.');
+ }
+ let password;
+ try {
+  ({password} = JSON.parse(await readSecurity('config/security.local.json', 'utf8')));
+  if (typeof password !== 'string' || !password.length) throw new Error();
+ } catch {
+  throw stateError('STATE_CONFIG_INVALID', 'The server could not read the newsletter encryption configuration.');
+ }
+ try {
+  const envelope = JSON.parse(atob(file.content));
+  const state = validState(JSON.parse(await decrypt(envelope, password)));
+  return {state, checkedAt: new Date().toISOString(), sha: file.sha};
+ } catch {
+  throw stateError('STATE_INVALID', 'The encrypted saved choices could not be decrypted and validated.');
+ }
 }
 export async function eligibleRecommendations(items,state){
  const exclusions=Object.values(state.recommendationExclusions||{}).filter(x=>x?.active!==false);

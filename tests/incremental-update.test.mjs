@@ -124,7 +124,7 @@ for (const preferenceMode of ['live','saved-preferences']) test(`CLI refuses old
     const encryptedBase = JSON.stringify(await encrypt(baseText, password));
     const userState = {version: 1, reminders: {}, packages: {}, saved: {}, history: {received: {}, completed: {}, clicked: {}}};
     const encryptedState = JSON.stringify(await encrypt(JSON.stringify(userState), password));
-    await save('.cache/fixtures/current.enc.json', encryptedBase); await save('.cache/fixtures/state.json', {sha: 'b'.repeat(40), content: Buffer.from(encryptedState).toString('base64')});
+    await save('.cache/fixtures/current.enc.json', encryptedBase); await save('.cache/fixtures/state.json', {type: 'file', encoding: 'base64', sha: 'b'.repeat(40), content: Buffer.from(encryptedState).toString('base64')});
     await save('config/security.local.json', {password}); await save('config/publishing.json', {repository: 'ArielOlson/morning-newsletter', branch: 'main'});
     await save('.cache/publish-state.json', {commit, edition: day, kind: 'edition'}); await save('.cache/live-verification/result.local.json', {commit, edition: day, checkedAt: time});
     await save('public/data/brief.json', baseText); await save('dist/data/brief.enc.json', encryptedBase);
@@ -133,13 +133,49 @@ for (const preferenceMode of ['live','saved-preferences']) test(`CLI refuses old
     const snapshots = timestamp => ({calendars: configuration.urls.map(input => ({input, checkedAt: timestamp, windowStart: day, windowEnd: addDays(day, 15, 'America/New_York'), events: []}))});
     const packages = timestamp => ({scanVersion: 2, checkedAt: timestamp, shipments: base.deliveries.shipments, scanAccounts: ['one', 'two'].map(account => ({account, searches: [{query: PACKAGE_DISCOVERY_QUERY, complete: true, checkedAt: timestamp, messageIds: ['message']}], readIds: ['message'], reviews: [{messageId: 'message', shipmentIds: ['stable-package']}]}))});
     await save('config/calendar-snapshot.local.json', snapshots(time)); await save('config/deliveries.local.json', packages(time));
-    const gh = `#!/usr/bin/env node\nimport fs from 'node:fs';const a=process.argv.slice(2);if(a[0]!=='api')process.exit(2);if(a[1].includes('/commits/'))console.log(JSON.stringify({sha:'${commit}'}));else if(a[1].endsWith('/contents/state.enc.json?ref=main'))process.stdout.write(fs.readFileSync(process.env.FIXTURE_ROOT+'/.cache/fixtures/state.json'));else if(a[1]==='repos/ArielOlson/morning-newsletter-state')console.log(JSON.stringify({private:true,full_name:'ArielOlson/morning-newsletter-state'}));else process.exit(3);\n`;
-    const git = `#!/usr/bin/env node\nimport fs from 'node:fs';const a=process.argv.slice(2);if(a[0]==='show'&&a[1]==='${commit}:dist/data/brief.enc.json')process.stdout.write(fs.readFileSync(process.env.FIXTURE_ROOT+'/.cache/fixtures/current.enc.json'));else process.exit(3);\n`;
+    const gh = `#!/usr/bin/env node
+import fs from 'node:fs';
+const [api, endpoint] = process.argv.slice(2), fixtures = process.env.FIXTURE_ROOT+'/.cache/fixtures/';
+if (api !== 'api') process.exit(2);
+if (endpoint === 'repos/ArielOlson/morning-newsletter/git/ref/heads/main') {
+  const sha = fs.existsSync(fixtures+'published.sha') ? fs.readFileSync(fixtures+'published.sha','utf8') : '${commit}';
+  console.log(JSON.stringify({ref:'refs/heads/main', object:{type:'commit',sha}}));
+} else if (endpoint.includes('/actions/workflows/static.yml/runs?head_sha=')) {
+  console.log(JSON.stringify({workflow_runs:[{status:'completed',conclusion:'success',head_sha:fs.readFileSync(fixtures+'published.sha','utf8')}]}));
+} else if (endpoint.endsWith('/contents/state.enc.json?ref=main')) {
+  if (fs.existsSync(fixtures+'deny-state')) { console.error('gh: access denied (HTTP 403) private-test-marker'); process.exit(1); }
+  process.stdout.write(fs.readFileSync(fixtures+'state.json'));
+} else if (endpoint === 'repos/ArielOlson/morning-newsletter-state') {
+  console.log(JSON.stringify({private:true,full_name:'ArielOlson/morning-newsletter-state'}));
+} else process.exit(3);
+`;
+    const git = `#!/usr/bin/env node
+import fs from 'node:fs';
+const [op, arg] = process.argv.slice(2), [ref, path] = arg.split(':');
+const root = process.env.FIXTURE_ROOT;
+if (op !== 'show' || !path.startsWith('dist/data/')) process.exit(3);
+const name = path.slice('dist/data/'.length);
+if (ref === '${commit}') process.stdout.write(fs.readFileSync(root+'/.cache/fixtures/'+(name === 'brief.enc.json'?'current.enc.json':name)));
+else if (ref === fs.readFileSync(root+'/.cache/fixtures/published.sha','utf8')) process.stdout.write(fs.readFileSync(root+'/.cache/fixtures/published.enc.json'));
+else process.exit(3);
+`;
     const pnpm = `#!/usr/bin/env node\nimport fs from 'node:fs';fs.writeFileSync(process.env.FIXTURE_ROOT+'/.cache/unexpected-pnpm','called');process.exit(99);\n`;
     for (const [name, content] of Object.entries({gh, git, pnpm})) await writeFile(join(dir, 'bin', name), content, {mode: 0o700});
     const env = {...process.env, FIXTURE_ROOT: dir, PATH: `${join(dir, 'bin')}:${process.env.PATH}`}; delete env.MORNING_SERVER_RUN_TOKEN;
     const cli = args => runFile(process.execPath, ['scripts/incremental-update-cli.mjs', ...args, '--slot', 'noon'], {cwd: dir, env, timeout: 30000});
+    const receipt = join(dir, `.cache/incremental/${day}/noon/startup.local.json`);
+    const runPath = join(dir, `.cache/incremental/${day}/noon/run.local.json`);
+    await save('.cache/fixtures/deny-state', '');
+    await assert.rejects(cli(['start']));
+    const blocked = JSON.parse(await readFile(receipt, 'utf8'));
+    assert.equal(blocked.reasonCode, 'UPDATE_STATE_ACCESS');
+    assert.deepEqual(Object.keys(blocked).sort(), ['checkedAt', 'day', 'reasonCode', 'slot', 'version']);
+    await assert.rejects(access(runPath));
+    await rm(join(dir,'.cache/fixtures/deny-state'));
     await cli(['start']);
+    const original = await readFile(runPath, 'utf8');
+    await cli(['start']);
+    assert.equal(await readFile(runPath, 'utf8'), original);
     await assert.rejects(cli(['reviewed', 'chatReview']), /Lifestyle|policy/);
     const chatTime = new Date().toISOString();
     connections.preferenceChats = [{id:'fixture-chat',archived:false}];
@@ -157,5 +193,51 @@ for (const preferenceMode of ['live','saved-preferences']) test(`CLI refuses old
     assert.deepEqual(JSON.parse(await readFile(join(dir,'config/interests.local.json'),'utf8')),interests);
     await assert.rejects(access(join(dir, '.cache/unexpected-pnpm')));
     await assert.rejects(access(join(dir, '.cache/daily-run.lock')));
+    if (preferenceMode === 'saved-preferences') {
+      // Exercise the changed path with the real archive builder in isolation.
+      // External tests, publication and Pages are simulated by the fixture.
+      const nextCommit = 'c'.repeat(40);
+      const entries = [{day, generatedAt: time, file: `editions/${day}.enc.json`}];
+      const index = JSON.stringify(await encrypt(JSON.stringify({version:1, editions:entries}), password));
+      for (const folder of ['dist/data', '.cache/fixtures']) {
+        await mkdir(join(dir, folder, 'editions'));
+        await save(folder+'/archive.enc.json', index); await save(folder+'/'+entries[0].file, encryptedBase);
+      }
+      const runner = `#!/usr/bin/env node
+import fs from 'node:fs/promises';
+import {prepareArchive} from '../scripts/archive.mjs';
+import {encrypt} from '../src/crypto.mjs';
+const command = process.argv[2]; await fs.appendFile('.cache/fixtures/commands', command+'\\n');
+if (command === 'build') {
+  const text = await fs.readFile('public/data/brief.json','utf8');
+  const {password} = JSON.parse(await fs.readFile('config/security.local.json'));
+  const {index, files} = await prepareArchive(text,password);
+  await fs.writeFile('dist/data/archive.enc.json',JSON.stringify(index));
+  for (const file of files) await fs.writeFile('dist/data/'+file.file,JSON.stringify(file.envelope));
+  await fs.writeFile('dist/data/brief.enc.json',JSON.stringify(await encrypt(text,password)));
+} else if (!['test','verify:live'].includes(command)) process.exit(99);
+`;
+      await writeFile(join(dir,'bin/pnpm'), runner, {mode:0o700});
+      const changed = packages(new Date().toISOString());
+      changed.shipments[0].status = 'out for delivery';
+      await save('config/deliveries.local.json', changed);
+      await cli(['prepare', '--sections', 'calendar,deliveries']);
+      const preparedRun = JSON.parse(await readFile(runPath, 'utf8'));
+      assert.deepEqual(preparedRun.changedSections, ['deliveries']);
+      assert.equal(preparedRun.state, 'prepared');
+      await cli(['reviewed','headerPhoneAndDesktop']);
+      await assert.rejects(cli(['release','--verify-published',nextCommit]));
+      const built = await readFile(join(dir,'dist/data/brief.enc.json'), 'utf8');
+      await save('.cache/fixtures/published.enc.json', built);
+      await save('.cache/fixtures/published.sha', nextCommit);
+      await save('.cache/publish-state.json', {kind:'incremental',edition:day,baselineCommit:commit,commit:nextCommit});
+      // A crash after GitHub accepted the push can leave state at "prepared".
+      await assert.rejects(cli(['release','--verify-published','d'.repeat(40)]));
+      await cli(['release','--verify-published',nextCommit]);
+      const complete = JSON.parse(await readFile(runPath, 'utf8'));
+      assert.equal(complete.publishedCommit, nextCommit);
+      assert.equal(complete.state, 'complete');
+      assert.deepEqual((await readFile(join(dir,'.cache/fixtures/commands'),'utf8')).trim().split('\n'), ['test','build','verify:live']);
+    }
   } finally {await rm(dir, {recursive: true, force: true});}
 });

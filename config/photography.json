@@ -189,6 +189,18 @@
       "width": 2000,
       "height": 1333,
       "checkedAt": "2026-11-30T03:24:35.659Z"
+    },
+    {
+      "day": "2026-12-01",
+      "availableThrough": "2027-02-28",
+      "src": "https://d2wsrtli9cxkek.cloudfront.net/media/images/BowBridge_20220107_526.jpg",
+      "originalSource": "https://d2wsrtli9cxkek.cloudfront.net/media/images/BowBridge_20220107_526.jpg",
+      "url": "https://www.centralparknyc.org/articles/must-visit-places-in-central-park-this-winter",
+      "alt": "Archival winter photograph of snow-covered Bow Bridge arching over Central Park’s Lake, with snowy branches and a glowing lamp.",
+      "source": "Central Park Conservancy",
+      "checkedAt": "2026-12-01T10:35:04.661Z",
+      "width": 2191,
+      "height": 1460
     }
   ]
 }

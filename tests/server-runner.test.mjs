@@ -5,7 +5,7 @@ import {mkdtemp, mkdir, writeFile, readFile, rm, stat, realpath, readdir} from '
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {DateTime} from 'luxon';
-import {SERVER_TOKEN_ENV, SERVER_LOCK, serverStatus, serverProcessIdentity, quarantineDeadLock, hostIdentity, requirementsIdentity, validateServerConfig, assertReadiness, assertServerPublicationLock, acquireServerLock, validateAgentResult, assertUpdateIdentity, captureBaseline, assertHistoricalArchives, codexArguments, serverPromptFor, transientFailure, runProcess, tick} from '../scripts/server-runner.mjs';
+import {SERVER_TOKEN_ENV, SERVER_LOCK, serverStatus, serverProcessIdentity, quarantineDeadLock, hostIdentity, requirementsIdentity, validateServerConfig, assertReadiness, assertServerPublicationLock, acquireServerLock, validateAgentResult, assertUpdateIdentity, captureBaseline, assertHistoricalArchives, codexArguments, serverPromptFor, transientFailure, runProcess, tick as runTick} from '../scripts/server-runner.mjs';
 import {readPreferenceReviewPolicy, preferenceReviewFingerprint, preferenceReviewKey, recordSavedPreferenceReview} from '../scripts/preference-review.mjs';
 import {assertServerSourceFreshness} from '../scripts/server-freshness.mjs';
 import {PACKAGE_DISCOVERY_QUERY} from '../scripts/package-scan.mjs';
@@ -15,6 +15,15 @@ const write = async (root,path,value) => { await mkdir(dirname(join(root,path)),
 const read = async (root,path) => JSON.parse(await readFile(join(root,path),'utf8'));
 const goodConfig = () => ({version:1,enabled:true,timezone:'America/New_York',codexExecutable:'/test/codex',pnpmExecutable:'/test/pnpm',morningModel:'server-tested-capable-model',morningReasoning:'high',updateModel:'gpt-6-luna',updateReasoning:'high'});
 const commit1='1'.repeat(40),commit2='2'.repeat(40);
+// Isolate the scheduler's startup, model and verification boundaries. The real
+// targeted phase orchestration has separate command-level integration tests.
+async function targetedFixture({root, review}) {
+  const before = await read(root, '.cache/publish-state.json');
+  await review({phase:'sources', prompt:'Review actual sources.'});
+  const after = await read(root, '.cache/publish-state.json');
+  return before.commit === after.commit ? 'unchanged' : 'published';
+}
+const tick = (root, options) => runTick(root, {targetedStages:targetedFixture, ...options});
 async function fixture(t, slotId='noon') {
   const root=await realpath(await mkdtemp(join(tmpdir(),'morning-server-'))); t.after(()=>rm(root,{recursive:true,force:true}));
   const day=DateTime.now().setZone('America/New_York').minus({days:1}).toISODate(),slot=slotsForDay(day).find(x=>x.id===slotId),now=Date.parse(slot.scheduledAt)+1000;
@@ -48,8 +57,8 @@ async function completion(f,outcome='unchanged',commit=commit1) {
   await write(f.root,'.cache/gmail-queue.local.json',{startedAt:f.slot.scheduledAt,completedAt:timestamp,accounts:f.connections.gmail.map(x=>({account:x.account,searches:[{complete:true,pages:[{checkedAt:timestamp}]}]}))});
   if(f.slot.kind==='update') {
     const base=`.cache/incremental/${f.day}/${f.slot.id}`;
-    await write(f.root,base+'/run.local.json',{version:1,day:f.day,slot:f.slot.id,startedAt:f.slot.scheduledAt,checkedAt:timestamp,checkedSections:['calendar','deliveries'],changedSections:outcome==='unchanged'?[]:['weather'],baselineCommit:commit1,publishedCommit:commit,state:outcome==='unchanged'?'no-op':'complete',noPublicationNeeded:outcome==='unchanged',completedAt:timestamp});
-    await write(f.root,base+'/reviews.local.json',{[preferenceReviewKey(policy)]:{complete:true,checkedAt:timestamp},headerPhoneAndDesktop:{complete:true,checkedAt:timestamp}});
+    await write(f.root,base+'/run.local.json',{version:1,day:f.day,slot:f.slot.id,startedAt:f.slot.scheduledAt,checkedAt:timestamp,checkedSections:['calendar','deliveries','weather','reminders','finance'],changedSections:outcome==='unchanged'?[]:['weather'],baselineCommit:commit1,publishedCommit:commit,state:outcome==='unchanged'?'no-op':'complete',noPublicationNeeded:outcome==='unchanged',completedAt:timestamp});
+    await write(f.root,base+'/reviews.local.json',{[preferenceReviewKey(policy)]:{complete:true,checkedAt:timestamp},financeReview:{complete:true,checkedAt:timestamp},headerPhoneAndDesktop:{complete:true,checkedAt:timestamp}});
   } else {
     await write(f.root,`.cache/daily/${f.day}/run.local.json`,{day:f.day,morningCompletedAt:timestamp,stages:Object.fromEntries(['refresh','tests','build','publish','pages','verify'].map(name=>[name,{state:'complete',input:commit}]))});
   }
@@ -58,10 +67,21 @@ function executor(f,{outcome='unchanged',pages='success',complete=true,live=true
   const calls=[];
   const execute=async (program,args,options)=>{
     calls.push({program,args});
+    if(program===f.config.pnpmExecutable && args[0] === 'daily:update') {
+      assert.deepEqual(args, ['daily:update','start','--slot', f.slot.id]);
+      await assertServerPublicationLock(f.root,{env:options.env});
+      await write(f.root, `.cache/incremental/${f.day}/${f.slot.id}/run.local.json`,
+        {version:1, day:f.day, slot:f.slot.id, startedAt:f.slot.scheduledAt, baselineCommit:commit1, state:'started'});
+      return '';
+    }
     if(program===f.config.codexExecutable) {
       assert.match(options.input, /actual|real/);
       const path=args[args.indexOf('--output-last-message')+1];
-      await writeFile(path,JSON.stringify({outcome,day:f.day,slot:f.slot.id,reasonCode:outcome==='unchanged'?'NO_CHANGES':'READY'}));
+      const schema = JSON.parse(await readFile(args[args.indexOf('--output-schema')+1], 'utf8'));
+      const result = f.slot.kind === 'update' ? {outcome:'ready', reasonCode:'READY'} :
+        {outcome,day:f.day,slot:f.slot.id,reasonCode:outcome==='unchanged'?'NO_CHANGES':'READY'};
+      assert.deepEqual(Object.keys(result).sort(), schema.required.slice().sort());
+      await writeFile(path,JSON.stringify(result));
       if(outcome==='published') {
         const next={...f.brief,weather:{temperature:45}};if(changeRecommendations)next.ideas=[{id:'replacement'}];
         await write(f.root,'public/data/brief.json',next);await write(f.root,'.cache/publish-state.json',{edition:f.day,commit:commit2,publishedAt:new Date().toISOString()});
@@ -133,7 +153,7 @@ test('a genuine update no-op verifies live without publishing and completed slot
   const f=await fixture(t),fake=executor(f);
   assert.equal((await tick(f.root,{now:f.now,execute:fake.execute})).status,'unchanged');
   const count=fake.calls.length;assert.equal((await tick(f.root,{now:f.now+60000,execute:fake.execute})).status,'unchanged');assert.equal(fake.calls.length,count);
-  assert.deepEqual(fake.calls.map(c=>c.program),[f.config.codexExecutable,'gh',f.config.pnpmExecutable]);
+  assert.deepEqual(fake.calls.map(c=>c.program),[f.config.pnpmExecutable,f.config.codexExecutable,'gh',f.config.pnpmExecutable]);
   const journal=`.cache/server/runs/${f.day}/${f.slot.id}.local.json`;
   assert.equal((await stat(join(f.root,journal))).mode&0o777,0o600);
   const log=await readFile(join(f.root,'.cache/server/events.local.jsonl'),'utf8');assert.equal(/example\.test|test-token|raw private|photo\.jpg/.test(log),false);
@@ -342,4 +362,149 @@ test('outer runner finishes group escalation after an early-exiting leader close
   if(alive)await new Promise(resolve=>setTimeout(resolve,25));
  }
  assert.equal(alive,false,'No live ignored-TERM descendant may outlive a stopped run');
+});
+
+test('a current typed startup failure retries transport once, and fails closed for access or stale evidence', async t => {
+  const cases = [
+    {code:'UPDATE_STATE_TRANSPORT', expected:'UPDATE_STATE_TRANSPORT', retry:true},
+    {code:'UPDATE_GITHUB_ACCESS', expected:'UPDATE_GITHUB_ACCESS'},
+    {code:'UPDATE_STATE_TRANSPORT', expired:true, expected:'UPDATE_START_FAILED'},
+    {code:'UNKNOWN_SOURCE_TEXT', expected:'UPDATE_START_FAILED'}
+  ];
+  for (const scenario of cases) await t.test(JSON.stringify(scenario), async t => {
+    const f = await fixture(t);
+    t.mock.timers.enable({apis:['Date'], now:f.now});
+    const calls = [];
+    const execute = async (program, args) => {
+      calls.push(args);
+      assert.equal(program, f.config.pnpmExecutable);
+      assert.deepEqual(args, ['daily:update','start','--slot','noon']);
+      const at = new Date(Date.now() - (scenario.expired ? 1 : 0)).toISOString();
+      await write(f.root, `.cache/incremental/${f.day}/noon/startup.local.json`,
+        {version:1, day:f.day, slot:'noon', checkedAt:at, reasonCode:scenario.code});
+      throw Object.assign(Error('private transport detail'), {code:'PROCESS_FAILED'});
+    };
+    const first = await tick(f.root, {now:Date.now(), execute});
+    assert.equal(first.reasonCode, scenario.expected);
+    assert.equal(first.status, scenario.retry ? 'retry-pending' : 'blocked');
+    t.mock.timers.tick(60000);
+    const second = await tick(f.root, {now:Date.now(), execute});
+    assert.equal(second.status, 'blocked');
+    assert.equal(calls.length, scenario.retry ? 2 : 1);
+  });
+});
+
+test('a startup retry can complete within its window and cannot launch after the cutoff', async t => {
+  for (const expired of [false,true]) await t.test(expired ? 'expired' : 'resumed', async t => {
+    const f = await fixture(t), fake = executor(f);
+    t.mock.timers.enable({apis:['Date'],now:f.now});
+    let calls = 0;
+    const execute = async (program,args,options) => {
+      if (++calls === 1) {
+        await write(f.root, `.cache/incremental/${f.day}/noon/startup.local.json`,
+          {version:1, day:f.day, slot:'noon', checkedAt:new Date().toISOString(), reasonCode:'UPDATE_GITHUB_TRANSPORT'});
+        throw Error('transport');
+      }
+      return fake.execute(program,args,options);
+    };
+    assert.equal((await tick(f.root,{now:Date.now(),execute})).status, 'retry-pending');
+    t.mock.timers.tick(expired ? 3600000 : 60000);
+    assert.equal((await tick(f.root,{now:Date.now(),execute})).status, expired ? 'blocked' : 'unchanged');
+    assert.equal(fake.calls.filter(c=>c.program===f.config.codexExecutable).length, expired ? 0 : 1);
+  });
+});
+
+test('a partial targeted check or a stale finance review cannot confirm a no-op', async t => {
+  for (const field of ['sections','finance']) await t.test(field, async t => {
+    const f = await fixture(t), fake = executor(f);
+    const execute = async (program,args,options) => {
+      const value = await fake.execute(program,args,options);
+      if (program === f.config.codexExecutable) {
+        const file = `.cache/incremental/${f.day}/noon/${field === 'sections' ? 'run' : 'reviews'}.local.json`;
+        const checkpoint = await read(f.root,file);
+        if (field === 'sections') checkpoint.checkedSections = ['calendar','deliveries'];
+        else checkpoint.financeReview.checkedAt = new Date(Date.parse(f.slot.scheduledAt)-1).toISOString();
+        await write(f.root,file,checkpoint);
+      }
+      return value;
+    };
+    assert.equal((await tick(f.root,{now:f.now,execute})).status, 'blocked');
+    assert.equal(fake.calls.some(call=>call.program==='gh'), false);
+  });
+});
+
+test('a review that alters controls stops before the next trusted host step', async t => {
+  const f = await fixture(t), fake = executor(f);
+  let reachedTrustedStep = false;
+  const execute = async (program,args,options) => {
+    const result = await fake.execute(program,args,options);
+    if (program === f.config.codexExecutable) await write(f.root, 'scripts/unexpected.mjs', 'fixture mutation');
+    return result;
+  };
+  const targetedStages = async ({review}) => {
+    await review({phase:'sources', prompt:'Review actual sources.'});
+    reachedTrustedStep = true;
+    return 'unchanged';
+  };
+  assert.equal((await tick(f.root,{now:f.now,execute,targetedStages})).status,'blocked');
+  assert.equal(reachedTrustedStep,false);
+});
+
+test('an interrupted targeted release with matching push receipts retries only verification', async t => {
+  for (const scenario of ['recorded', 'prepared', 'unmatched']) await t.test(scenario, async t => {
+    const mismatch = scenario === 'unmatched';
+    const f = await fixture(t), fake = executor(f, {outcome:'published'});
+    const late = Date.parse(f.slot.expiresAt)-10000;
+    t.mock.timers.enable({apis:['Date'], now:late});
+    const runFile = `.cache/incremental/${f.day}/noon/run.local.json`;
+    const targetedStages = async () => {
+      await completion(f,'published',commit2);
+      const run = await read(f.root,runFile);
+      run.state = scenario === 'prepared' ? 'prepared' : 'published';
+      if (scenario === 'prepared') delete run.publishedCommit;
+      run.candidateHash = mismatch ? digest('different') : digest(await readFile(join(f.root,'public/data/brief.json')));
+      await write(f.root,runFile,run);
+      await write(f.root,'.cache/publish-state.json',{edition:f.day,commit:commit2,kind:'incremental',baselineCommit:commit1,publishedAt:new Date().toISOString()});
+      throw Object.assign(Error('release stopped'),{code:'UPDATE_RELEASE_FAILED'});
+    };
+    let verified = 0;
+    const execute = async (program,args,options) => {
+      if (args[0] === 'daily:update' && args[1] === 'release') {
+        assert.deepEqual(args,['daily:update','release','--slot','noon','--verify-published',commit2]);
+        const run = await read(f.root,runFile);
+        await write(f.root,runFile,{...run,state:'complete',publishedCommit:commit2,completedAt:new Date().toISOString()});
+        verified++;
+        return '';
+      }
+      return fake.execute(program,args,options);
+    };
+    const initial = await tick(f.root,{now:Date.now(),execute,targetedStages});
+    assert.equal(initial.status, mismatch ? 'blocked' : 'retry-pending');
+    t.mock.timers.tick(60000);
+    const final = await tick(f.root,{now:Date.now(),execute,targetedStages:async()=>assert.fail('No content replay')});
+    if (!mismatch) assert.equal(final.status,'verified');
+    assert.equal(verified, mismatch ? 0 : 1);
+    assert.equal(fake.calls.filter(call=>call.args[1]==='start').length,1);
+  });
+});
+
+test('a server restart after the push receipt recovers only the prepared candidate for that slot', async t => {
+  const f = await fixture(t);
+  t.mock.timers.enable({apis:['Date'], now:f.now});
+  const before = await captureBaseline(f.root, f.day);
+  const {brief, ...baseline} = before;
+  const journal = {version:1, key:f.slot.key, day:f.day, slot:f.slot.id, kind:'update',
+    attempts:1, phase:'agent', status:'running', startedAt:f.slot.scheduledAt,
+    deadlineAt:new Date(f.now + 90*60000).toISOString(), baseline};
+  const journalFile = `.cache/server/runs/${f.day}/noon.local.json`;
+  await write(f.root,journalFile,journal);
+  await write(f.root,`.cache/incremental/${f.day}/noon/run.local.json`,{version:1,day:f.day,slot:'noon',
+    state:'prepared', baselineCommit:commit1, candidateHash:digest(await readFile(join(f.root,'public/data/brief.json'))),
+    startedAt:f.slot.scheduledAt});
+  await write(f.root,'.cache/publish-state.json',{edition:f.day,kind:'incremental',baselineCommit:commit1,commit:commit2,publishedAt:new Date().toISOString()});
+  await tick(f.root,{now:f.now,execute:async()=>assert.fail('No content replay')});
+  const recovery = await read(f.root,journalFile);
+  assert.equal(recovery.phase,'verify-published');
+  assert.equal(recovery.recoveryCommit,commit2);
+  assert.equal(recovery.deadlineAt,journal.deadlineAt);
 });

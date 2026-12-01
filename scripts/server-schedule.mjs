@@ -23,13 +23,16 @@ export function nextSlot(now = Date.now()) {
   const local = DateTime.fromMillis(now, {zone: SERVER_ZONE});
   return [...slotsForDay(local.toISODate()), ...slotsForDay(local.plus({days: 1}).toISODate())].find(slot => Date.parse(slot.scheduledAt) > now);
 }
+export function isVerificationPhase(phase) {
+  return phase === 'verify' || phase === 'verify-published';
+}
 export function shouldLaunch(slot, journal, now = Date.now()) {
   if (!slot || now < Date.parse(slot.scheduledAt)) return false;
   const withinLaunchWindow = now < Date.parse(slot.expiresAt);
   if (!journal) return withinLaunchWindow;
   assert.equal(journal.key, slot.key, 'Slot journal belongs to another date');
   if (journal.status === 'waiting') return withinLaunchWindow && now >= Date.parse(journal.retryAt);
-  return journal.status === 'retry-pending' && journal.attempts === 1 && now >= Date.parse(journal.retryAt) && (journal.phase === 'verify' ? now < Date.parse(journal.deadlineAt) : withinLaunchWindow);
+  return journal.status === 'retry-pending' && journal.attempts === 1 && now >= Date.parse(journal.retryAt) && (isVerificationPhase(journal.phase) ? now < Date.parse(journal.deadlineAt) : withinLaunchWindow);
 }
 const systemdQuote = value => '"' + String(value).replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('%', '%%').replaceAll('$', '$$') + '"';
 const xml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
