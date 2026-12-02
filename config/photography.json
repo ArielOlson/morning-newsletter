@@ -201,6 +201,18 @@
       "checkedAt": "2026-12-01T10:35:04.661Z",
       "width": 2191,
       "height": 1460
+    },
+    {
+      "day": "2026-12-02",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_b1_CPCBWNeg_1981-82_014_04_delint.jpg",
+      "originalSource": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_b1_CPCBWNeg_1981-82_014_04_delint.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Archival black-and-white photograph of Belvedere Castle above snowy rocks in Central Park, with bare trees, a glowing park lamp and the city skyline.",
+      "source": "Central Park Conservancy archive",
+      "width": 3840,
+      "height": 2331,
+      "checkedAt": "2026-12-02T10:35:29.012Z"
     }
   ]
 }
