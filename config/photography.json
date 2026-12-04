@@ -225,6 +225,17 @@
       "width": 3840,
       "height": 2334,
       "checkedAt": "2026-12-03T10:34:45.801Z"
+    },
+    {
+      "day": "2026-12-04",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_i1_CPCBWNeg_01_013_18.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Archival black-and-white photograph of two people crossing snow-covered Bow Bridge in Central Park beneath a canopy of bare branches.",
+      "source": "Central Park Conservancy photographic archive",
+      "width": 3840,
+      "height": 2380,
+      "checkedAt": "2026-12-04T10:36:12.682Z"
     }
   ]
 }
