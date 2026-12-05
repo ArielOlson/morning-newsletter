@@ -236,6 +236,18 @@
       "width": 3840,
       "height": 2380,
       "checkedAt": "2026-12-04T10:36:12.682Z"
+    },
+    {
+      "day": "2026-12-05",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_h1_CPCBWNeg_74_009_11.jpg",
+      "originalSource": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_h1_CPCBWNeg_74_009_11.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Archival black-and-white photograph of a path lined with snowy benches and arching crabapple trees in Central Park’s Conservatory Garden.",
+      "source": "Central Park Conservancy photographic archive",
+      "width": 3840,
+      "height": 2331,
+      "checkedAt": "2026-12-05T10:36:17.686Z"
     }
   ]
 }
