@@ -248,6 +248,18 @@
       "width": 3840,
       "height": 2331,
       "checkedAt": "2026-12-05T10:36:17.686Z"
+    },
+    {
+      "day": "2026-12-06",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_a1_CPCBWNeg_1981-82_014_19.jpg",
+      "originalSource": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_a1_CPCBWNeg_1981-82_014_19.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Black-and-white archival photograph of Central Park’s snow-covered Mall, with rows of benches under bare elms and a person walking a small dog.",
+      "source": "Central Park Conservancy photographic archive",
+      "width": 3840,
+      "height": 2331,
+      "checkedAt": "2026-12-06T10:36:36.292Z"
     }
   ]
 }
