@@ -260,6 +260,18 @@
       "width": 3840,
       "height": 2331,
       "checkedAt": "2026-12-06T10:36:36.292Z"
+    },
+    {
+      "day": "2026-12-07",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_f1_CPCBWNeg_05_25_15.jpg",
+      "originalSource": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_f1_CPCBWNeg_05_25_15.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Archival black-and-white photograph of ducks swimming beneath snow-lined Gapstow Bridge in Central Park.",
+      "source": "Central Park Conservancy photographic archive",
+      "width": 3840,
+      "height": 2327,
+      "checkedAt": "2026-12-07T10:38:30.100Z"
     }
   ]
 }
