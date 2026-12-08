@@ -272,6 +272,18 @@
       "width": 3840,
       "height": 2327,
       "checkedAt": "2026-12-07T10:38:30.100Z"
+    },
+    {
+      "day": "2026-12-08",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_c1_1984-049-3A.jpg",
+      "originalSource": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_c1_1984-049-3A.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Archival black-and-white photograph of a cross-country skier approaching the Bow Bridge boat landing on a snow-covered path in Central Park.",
+      "source": "Central Park Conservancy photographic archive",
+      "width": 2299,
+      "height": 1531,
+      "checkedAt": "2026-12-08T10:36:17.563Z"
     }
   ]
 }
