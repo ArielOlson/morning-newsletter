@@ -284,6 +284,18 @@
       "width": 2299,
       "height": 1531,
       "checkedAt": "2026-12-08T10:36:17.563Z"
+    },
+    {
+      "day": "2026-12-09",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_e1_CPCBWNeg_01_013_20.jpg",
+      "originalSource": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_e1_CPCBWNeg_01_013_20.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Archival black-and-white photograph of a visitor beneath the snowy roof of Central Park’s Western Shore Boat Landing, with the Ramble behind it.",
+      "source": "Central Park Conservancy photographic archive",
+      "width": 3840,
+      "height": 2380,
+      "checkedAt": "2026-12-09T10:35:36.514Z"
     }
   ]
 }
