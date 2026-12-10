@@ -296,6 +296,18 @@
       "width": 3840,
       "height": 2380,
       "checkedAt": "2026-12-09T10:35:36.514Z"
+    },
+    {
+      "day": "2026-12-10",
+      "availableThrough": "2027-02-28",
+      "src": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_g1_CPCBWNeg_70_003_23.jpg",
+      "originalSource": "https://s3.amazonaws.com/assets.centralparknyc.org/media/images/Sized_g1_CPCBWNeg_70_003_23.jpg",
+      "url": "https://www.centralparknyc.org/articles/see-newly-digitized-images-of-winter-in-central-park",
+      "alt": "Archival black-and-white photograph of two people walking beside snowy Conservatory Water in Central Park, past snow-covered benches and bare branches.",
+      "source": "Central Park Conservancy photographic archive",
+      "width": 3840,
+      "height": 2353,
+      "checkedAt": "2026-12-10T10:35:22.835Z"
     }
   ]
 }

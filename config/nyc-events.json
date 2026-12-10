@@ -181,7 +181,7 @@
       "image": "https://popupcollectivenyc.com/_next/image?url=%2Fimages%2Fcollective%2Fcrowd-main-aisle.jpg&w=3840&q=75",
       "imageAlt": "Shoppers browsing The Collective SoHo, photographed by the organizer",
       "source": "popupcollectivenyc.com",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "priority": 80,
       "category": "Seasonal",
       "discovery": false
@@ -242,7 +242,7 @@
       "url": "https://www.nybg.org/event/holiday-train-show-2026/",
       "source": "www.nybg.org",
       "imageAlt": "Miniature buildings and lush planting at NYBG’s Holiday Train Show",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -286,7 +286,7 @@
       "url": "https://wollmanrinknyc.com/plan/",
       "source": "wollmanrinknyc.com",
       "imageAlt": "An aerial evening view of skaters at Wollman Rink",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -302,12 +302,12 @@
       "endDate": "2027-01-04",
       "where": "Radio City Music Hall · 1260 Sixth Avenue",
       "neighborhood": "Midtown",
-      "when": "Nov 4–Jan 4. On Dec 2 the Rockettes advise approaching Sixth Avenue via 47th or 52nd Street after nearby streets close at 2 p.m.",
+      "when": "Nov 4–Jan 4. Choose a performance and reserved seat on the official calendar.",
       "cost": "Paid reserved seats; prices and fees vary by performance.",
       "what": "The Rockettes return to Radio City with precision dance, familiar holiday scenes and a new number with immersive effects. Compare seat prices and fees when choosing a performance.",
       "url": "https://www.rockettes.com/blog/the-christmas-spectacular-just-got-even-more-spectacular/",
       "source": "rockettes.com",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -329,7 +329,7 @@
       "what": "Explore edible interpretations of iconic New York buildings, made by bakers representing the five boroughs, and vote for a favorite. Holiday closures apply; free Wednesday admission is a specific offer, not the everyday price.",
       "url": "https://www.mcny.org/exhibition/gingerbread-nyc-2026",
       "source": "mcny.org",
-      "checkedAt": "2026-12-02T10:40:27.614Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -396,7 +396,7 @@
       "what": "See the Great Room’s glowing hot-air-balloon centerpiece and the seasonal lighting across Hudson Yards. A good indoor option when the weather makes an outdoor lights walk less appealing.",
       "url": "https://www.hudsonyardsnewyork.com/events/shine-bright-hudson-yards-presented-wells-fargo",
       "source": "hudsonyardsnewyork.com",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -418,7 +418,7 @@
       "what": "The waterfront venue fills with Christmas trees and seasonal decorations. General admission is an outdoor visit with hot chocolate; a heated glasshouse meal is a separate reservation, so compare the two experiences before buying.",
       "url": "https://theseaport.nyc/events/watermark/",
       "source": "theseaport.nyc",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -816,8 +816,8 @@
       "id": "nyc:merchant-house-christmas-carol-2026",
       "recommendationKey": "merchant-house-christmas-carol-2026",
       "title": "A Christmas Carol in a candlelit historic parlor",
-      "url": "https://merchantshouse.org/christmascarol/",
-      "source": "Merchant’s House Museum",
+      "url": "https://www.theatermania.com/shows/new-york-theater/a-christmas-carol-at-the-merchants-house-26-27_1852356/",
+      "source": "Summoners Ensemble Theatre / TheaterMania ticket listing",
       "startDate": "2026-11-24",
       "endDate": "2027-01-03",
       "when": "Selected performances Nov 24–Jan 3; 70 minutes",
@@ -829,7 +829,7 @@
       "discovery": false,
       "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-13/events-00.jpg",
       "imageAlt": "John Kevin Jones and Vince Gatton in the producer’s cast photograph",
-      "checkedAt": "2026-11-13T12:31:01.429211+00:00",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "priority": -80,
       "imageSource": "https://www.summonersensemble.org/uploads/7/9/0/0/79003810/2025gatton-jones.jpg",
       "imageCheckedAt": "2026-11-13T12:46:52.184958+00:00"
@@ -958,16 +958,16 @@
       "source": "The Metropolitan Museum of Art",
       "startDate": "2026-11-24",
       "endDate": "2027-01-06",
-      "when": "Nov 24–Jan 6; check museum closures before visiting",
+      "when": "On view through Jan 6. Check the museum’s hours and holiday closures before visiting.",
       "cost": "Included with museum admission; eligible NY residents pay what they wish",
       "neighborhood": "Upper East Side",
       "where": "The Met Fifth Avenue · Gallery 305",
-      "what": "The annual tree and eighteenth-century Neapolitan nativity figures fill the Medieval Sculpture Hall. Make it a focused holiday gallery visit; the museum is closed Wednesdays and Thanksgiving, so the listed exhibition end does not imply public access that day.",
+      "what": "The annual tree and eighteenth-century Neapolitan nativity figures fill the Medieval Sculpture Hall. Check the museum’s holiday hours before heading to Gallery 305.",
       "category": "Seasonal",
       "discovery": false,
       "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-13/events-07.jpg",
       "imageAlt": "The Met’s decorated Christmas tree and nativity display",
-      "checkedAt": "2026-11-13T12:46:03.256870+00:00",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "priority": -60,
       "imageSource": "https://cdn.sanity.io/images/cctd4ker/production/0d03ec60380a5c74e787daaf46bf082dfcd0abe3-5120x5120.jpg?auto=format&fit=clip&q=75&w=1600",
       "imageCheckedAt": "2026-11-13T12:46:52.847898+00:00"
@@ -1150,7 +1150,7 @@
       "supportingURL": "https://www.mynewsdesk.com/nationalmuseum/pressreleases/exhibition-dedicated-to-sergel-opens-at-the-morgan-library-och-museum-in-new-york-3474438",
       "image": "https://mnd-assets.mynewsdesk.com/image/upload/b_auto,c_pad,f_jpeg,h_630,q_auto:good,w_1200/gdstylqfasbtiijrxmtcr5",
       "imageAlt": "Johan Tobias Sergel’s drawn study of Diomedes’ helmet and head in profile, circa 1771; photograph by Cecilia Heisser, Nationalmuseum.",
-      "checkedAt": "2026-12-02T10:38:41.397Z"
+      "checkedAt": "2026-12-10T10:38:00.472Z"
     },
     {
       "id": "nyc:fad-empire-stores-holiday-2026",
@@ -1167,10 +1167,10 @@
       "cost": "Free admission; shopping optional.",
       "what": "Browse handmade jewelry, clothing and homewares at Empire Stores. The organizer lists a daily market through December 20, with a larger group of makers on weekends.",
       "source": "FAD Market",
-      "url": "https://www.fadmarket.co/empirestores-holiday-market",
+      "url": "https://fadmarket.co/empirestores-holiday-market",
       "image": "https://images.squarespace-cdn.com/content/v1/56c378ad1d07c06524ed17b0/4b67b67c-7352-4528-8790-e7f40929359f/231202+Yang_FAD+Market+-+Empire+Stores-52.jpg",
       "imageAlt": "An earlier FAD makers market inside Empire Stores, photographed for the organizer.",
-      "checkedAt": "2026-12-02T10:38:41.397Z"
+      "checkedAt": "2026-12-10T10:38:00.472Z"
     },
     {
       "id": "nyc:columbus-circle-holiday-market-2026",
@@ -1379,13 +1379,13 @@
       "what": "About 450 drawings, models, photographs and other objects explore how newly independent nations used modern architecture to imagine their futures. The exhibition spans seven West African countries and connects city planning, housing and education to political independence.",
       "where": "MoMA · 11 West 53rd Street · Floor 3, Menschel Galleries",
       "neighborhood": "Midtown",
-      "when": "Jul 5–Jan 2. Most days 10:30 a.m.–5:30 p.m., Fridays until 8:30 p.m. Closed Christmas Day.",
+      "when": "Jul 5–Jan 2. Open daily with late Friday hours and a modified holiday schedule. Closed Christmas Day.",
       "cost": "$30 adult admission, including special exhibitions. New York State residents may reserve free Friday tickets for 5:30–8:30 p.m.",
       "source": "The Museum of Modern Art",
       "url": "https://press.moma.org/exhibition/architects-of-liberation-modernism-in-western-africa/",
       "image": "https://www.moma.org/d/assets/W1siZiIsIjIwMjYvMDMvMzEvMTAzd2g4aTNvdF9NaWNoZWxfRmVneXZlcmVzX0NJQ0VTXzEuanBnIl0sWyJwIiwiY29udmVydCIsIi1xdWFsaXR5IDkwIC1yZXNpemUgMjAwMHg2NjdeIC1ncmF2aXR5IENlbnRlciAtY3JvcCAyMDAweDY2NyswKzAiXV0/Michel-Fegyveres_CICES-1.jpg?sha=dc781e6b8faa7d63",
       "imageAlt": "Michel Fegyveres’s photograph of the geometric Centre International du Commerce Extérieur du Sénégal in Dakar, shown by MoMA for Architects of Liberation.",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "imageCheckedAt": "2026-11-24T01:32:51.464Z"
     },
     {
@@ -1497,7 +1497,7 @@
       "url": "https://greyartmuseum.nyu.edu/exhibitions/making-music-helen-frankenthaler-prints-from-the-new-york-university-art-collection",
       "image": "https://greyartmuseum.nyu.edu/client-uploads/transforms/Exhibitions/Entrance-Hall-exhibitions/Frankenthaler-AY-26-27/Installation/_goldenRatio/Grey-Helen-Frankenthaler-3_webres.jpg",
       "imageAlt": "Nine colorful abstract prints displayed on a white gallery wall in Making Music at the Grey Art Museum; photograph by Mikhail Mishin.",
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "imageCheckedAt": "2026-11-24T01:35:03.682Z"
     },
     {
@@ -1557,7 +1557,7 @@
       "what": "Photography, installations and photobooks by 28 artists examine everyday life and women’s roles in Japan from the 1950s onward. Organized with Aperture, this first U.S. presentation brings different generations and approaches into conversation.",
       "where": "International Center of Photography · 84 Ludlow Street",
       "neighborhood": "Lower East Side",
-      "when": "Oct 15–Jan 11. Open daily, with Thursday evening hours and listed holiday exceptions.",
+      "when": "Oct 15–Jan 11. The museum closes at 3 p.m. on Christmas Eve and New Year’s Eve, and is closed Christmas Day and New Year’s Day.",
       "cost": "Adult admission $18; Thursday 5–8 p.m. admission $5. Other discounts apply.",
       "source": "International Center of Photography",
       "url": "https://www.icp.org/exhibitions/im-so-happy-you-are-here-japanese-women-photographers-1950s-now",
@@ -1566,7 +1566,7 @@
       "supportingURLs": [
         "https://www.icp.org/visit"
       ],
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "imageCheckedAt": "2026-11-24T02:38:04.841Z"
     },
     {
@@ -1614,7 +1614,7 @@
       "supportingURLs": [
         "https://thejewishmuseum.org/visit/"
       ],
-      "checkedAt": "2026-12-02T10:38:41.397Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "imageCheckedAt": "2026-11-24T02:38:04.841Z"
     },
     {
@@ -1640,31 +1640,6 @@
       ],
       "checkedAt": "2026-11-26T11:53:40.167Z",
       "imageCheckedAt": "2026-11-26T11:53:40.167Z"
-    },
-    {
-      "id": "nyc:scandinavia-house-lucia-concert-2026",
-      "recommendationKey": "scandinavia-house-lucia-concert-2026",
-      "title": "Scandinavia House Holiday Concert & Lucia Procession",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-12",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 103,
-      "what": "Members of New York’s Swedish community perform Scandinavian and American holiday songs, led by Ingrid Kullberg-Bendz. The hour-long program includes a traditional Saint Lucia procession with white gowns and glowing candles, plus an introduction to the holiday’s history.",
-      "where": "Scandinavia House · 58 Park Avenue",
-      "neighborhood": "Murray Hill",
-      "when": "December 6 and December 12, 2026, at 5 p.m.; approximately 60 minutes. These are two performances, not a daily run. Advance online tickets required.",
-      "cost": "$30 general admission; $25 American-Scandinavian Foundation members. Check the ticket checkout for any additional booking fees.",
-      "source": "Scandinavia House / official Elevent ticketing",
-      "url": "https://www.goelevent.com/ScandinaviaHouse/e/HolidayConcert",
-      "image": "https://www.scandinaviahouse.org/wp-content/uploads/2025/08/Holiday-Concert-2025_2-scaled.jpg",
-      "imageAlt": "Singers in white gowns with red sashes hold candles during an earlier Lucia performance; the central singer wears a candle crown.",
-      "supportingURLs": [
-        "https://www.scandinaviahouse.org/sh/concerts/holiday-concert-2026/",
-        "https://www.scandinaviahouse.org/event/holiday-concert-5/2026-12-06/"
-      ],
-      "checkedAt": "2026-12-02T10:38:41.397Z",
-      "imageCheckedAt": "2026-11-24T02:55:50.571Z"
     },
     {
       "id": "nyc:santas-secret-2026",
@@ -1746,7 +1721,7 @@
       "imageCheckedAt": "2026-11-24T02:36:53.738533+00:00",
       "imageWidth": 2400,
       "imageHeight": 1350,
-      "checkedAt": "2026-12-02T10:38:41.397Z"
+      "checkedAt": "2026-12-10T10:38:00.472Z"
     },
     {
       "id": "nyc:hester-holiday-makers-mart-2026",
@@ -1931,13 +1906,13 @@
       "what": "Paintings from Guston’s late career transform everyday objects and studio interiors into scenes shaped by observation, memory and dreams.",
       "where": "Museum of Modern Art · 11 West 53rd Street",
       "neighborhood": "Midtown",
-      "when": "November 21–February 7. Daily 10:30 a.m.–5:30 p.m.; Friday until 8:30 p.m. Closed Christmas Day.",
+      "when": "Nov 21–Feb 7. Open daily with late Friday hours and a modified holiday schedule. Closed Christmas Day.",
       "cost": "$30 adult admission includes special exhibitions. New York State residents can book free Friday 5:30–8:30 p.m. tickets in advance.",
       "source": "The Museum of Modern Art",
       "url": "https://press.moma.org/exhibition/philipguston-inthestudio/",
       "image": "https://press.moma.org/wp-content/uploads/2026/11/PHILIP_GUSTON_003_PRESS.jpeg",
       "imageAlt": "Philip Guston paintings lining a bright, high-ceilinged MoMA gallery with benches; installation photograph by Jonathan Dorado, © MoMA.",
-      "checkedAt": "2026-11-30T03:24:00.158Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "imageCheckedAt": "2026-11-30T03:26:24.755Z"
     },
     {
@@ -1958,7 +1933,7 @@
       "url": "https://www.momaps1.org/en/programs/744-hard-art",
       "image": "https://d1tcycker2ppj.cloudfront.net/output=f:jpg,q:60/resize=width:1200,fit:max/gscu7OJ4RCOYRiLeM6xH",
       "imageAlt": "Abstract paintings and a green water-filled floor sculpture in Hard Art at MoMA PS1; installation photograph by Kris Graves.",
-      "checkedAt": "2026-11-30T03:24:00.552Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "imageCheckedAt": "2026-11-30T03:26:25.129Z"
     },
     {
@@ -2061,9 +2036,9 @@
       "endDate": "2026-12-11",
       "where": "Grand Army Plaza, Brooklyn",
       "neighborhood": "Prospect Heights",
-      "when": "Dec 9 and 10 at 6 p.m.; the final lighting is Fri Dec 11 at 3:30 p.m.",
+      "when": "Thu Dec 10 at 6 p.m. and Fri Dec 11 at 3:30 p.m.",
       "cost": "Free public lightings and concert.",
-      "what": "Chabad of Park Slope lights its large outdoor menorah each night, with music and hot latkes. Noam performs before the Sunday lighting.",
+      "what": "Chabad of Park Slope lights its large outdoor menorah at Grand Army Plaza. Two lightings remain in this year’s series.",
       "source": "Chabad of Park Slope",
       "url": "https://www.chabadparkslope.com/templates/articlecco_cdo/aid/6705626/jewish/GAP-Menorah-Lighting.htm",
       "image": "https://w2.chabad.org/media/images/1396/wMQW13963924.png",
@@ -2072,7 +2047,7 @@
       "recommendationKey": "grand-army-plaza-menorah-brooklyn-2026",
       "category": "Seasonal",
       "discovery": false,
-      "checkedAt": "2026-12-09T10:42:14.061Z",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
       "imageCheckedAt": "2026-12-01T10:41:42.340Z"
     },
     {
@@ -3137,6 +3112,27 @@
       "category": "Seasonal",
       "checkedAt": "2026-12-09T10:42:14.061Z",
       "imageCheckedAt": "2026-12-09T10:42:14.061Z"
+    },
+    {
+      "id": "nyc:scandinavia-house-jul-nordic-baltic-design-2026",
+      "recommendationKey": "scandinavia-house-jul-nordic-baltic-design-2026",
+      "title": "JUL: Nordic Baltic Design at Scandinavia House",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-20",
+      "category": "Seasonal",
+      "priority": 103,
+      "discovery": false,
+      "where": "Scandinavia House · 58 Park Avenue",
+      "neighborhood": "Murray Hill",
+      "when": "Dec 10–13 and 17–20, noon–6 p.m. The exhibition opened Dec 3 and runs Thursday through Sunday only.",
+      "cost": "Free gallery admission. Objects are sold individually, and workshops require separate registration.",
+      "what": "Fifteen Nordic and Baltic designers bring homewares, textiles and printed work to a holiday showcase with a gallery, a reading room and a workshop space. Check the organizer’s program for the bookmaking and denim upcycling sessions.",
+      "source": "Scandinavia House",
+      "url": "https://www.scandinaviahouse.org/exhibitions/jul-nordic-baltic-design/",
+      "image": "https://www.scandinaviahouse.org/wp-content/uploads/2026/10/Jul_WebBanner2.jpg",
+      "imageAlt": "Three images show shaggy textile bags, a patterned woven rug, and a designer sketching by hand.",
+      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "imageCheckedAt": "2026-12-10T10:38:00.472Z"
     }
   ]
 }
