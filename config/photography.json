@@ -332,6 +332,18 @@
       "width": 4032,
       "height": 3024,
       "checkedAt": "2026-12-12T10:44:44.339Z"
+    },
+    {
+      "day": "2026-12-13",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/24/The_First_Snowfall_in_Central_Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_First_Snowfall_in_Central_Park.jpg",
+      "alt": "Snow blankets a Central Park path lined with bare trees and unlit lampposts at blue dusk.",
+      "source": "Michael Savidge, Wikimedia Commons, CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 5246,
+      "height": 2956,
+      "checkedAt": "2026-12-13T10:36:45.578Z"
     }
   ]
 }
