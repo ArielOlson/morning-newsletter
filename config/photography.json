@@ -344,6 +344,18 @@
       "width": 5246,
       "height": 2956,
       "checkedAt": "2026-12-13T10:36:45.578Z"
+    },
+    {
+      "day": "2026-12-14",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Brooklyn_Bridge_during_snow_storm_January_2014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_during_snow_storm_January_2014.jpg",
+      "alt": "Snow covers the rocks below a misty Brooklyn Bridge, with the lights of Jane’s Carousel glowing on the waterfront.",
+      "source": "MusikAnimal, Wikimedia Commons, CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 3200,
+      "height": 2368,
+      "checkedAt": "2026-12-14T10:40:38.742Z"
     }
   ]
 }
