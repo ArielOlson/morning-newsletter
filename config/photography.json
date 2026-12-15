@@ -356,6 +356,18 @@
       "width": 3200,
       "height": 2368,
       "checkedAt": "2026-12-14T10:40:38.742Z"
+    },
+    {
+      "day": "2026-12-15",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/83/Central_Park_NYC_2026_snow.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_NYC_2026_snow.jpg",
+      "alt": "Snow falls over Central Park as a person walks a dog in a bright orange coat beneath bare trees.",
+      "source": "Colleen Sturtevant, Wikimedia Commons, CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 2048,
+      "height": 1365,
+      "checkedAt": "2026-12-15T10:36:17.835Z"
     }
   ]
 }
