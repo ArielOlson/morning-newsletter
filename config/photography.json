@@ -368,6 +368,18 @@
       "width": 2048,
       "height": 1365,
       "checkedAt": "2026-12-15T10:36:17.835Z"
+    },
+    {
+      "day": "2026-12-16",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Winter_view_of_the_Bow_Bridge_in_Central_Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winter_view_of_the_Bow_Bridge_in_Central_Park.jpg",
+      "alt": "Central Park’s Bow Bridge arches over a partly frozen lake, with bare trees and Manhattan buildings under a blue winter sky.",
+      "source": "Ed Yourdon, Wikimedia Commons, CC BY-SA 2.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 4182,
+      "height": 2772,
+      "checkedAt": "2026-12-16T10:35:17.404Z"
     }
   ]
 }
