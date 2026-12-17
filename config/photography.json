@@ -380,6 +380,18 @@
       "width": 4182,
       "height": 2772,
       "checkedAt": "2026-12-16T10:35:17.404Z"
+    },
+    {
+      "day": "2026-12-17",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/f/fc/New_York_in_the_Snow_%2849241172602%29.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_in_the_Snow_(49241172602).jpg",
+      "alt": "A snow-covered path through Riverside Park framed by branching trees and snowy benches, with a distant figure in a red coat.",
+      "source": "spurekar, Wikimedia Commons, CC BY 2.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1920,
+      "height": 1280,
+      "checkedAt": "2026-12-17T10:37:36.501Z"
     }
   ]
 }
