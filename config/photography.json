@@ -392,6 +392,18 @@
       "width": 1920,
       "height": 1280,
       "checkedAt": "2026-12-17T10:37:36.501Z"
+    },
+    {
+      "day": "2026-12-18",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/1/15/New_York._Central_Park._Bridge._Snowy_%282797050543%29.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York._Central_Park._Bridge._Snowy_(2797050543).jpg",
+      "alt": "Ducks gather in a partly frozen pond beneath Central Park’s stone Gapstow Bridge, framed by snow and bare branches.",
+      "source": "Tomás Fano, Wikimedia Commons, CC BY-SA 2.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0",
+      "width": 2592,
+      "height": 1944,
+      "checkedAt": "2026-12-18T10:38:05.097Z"
     }
   ]
 }

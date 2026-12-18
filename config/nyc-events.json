@@ -182,7 +182,7 @@
       "image": "https://popupcollectivenyc.com/_next/image?url=%2Fimages%2Fcollective%2Fcrowd-main-aisle.jpg&w=3840&q=75",
       "imageAlt": "Shoppers browsing The Collective SoHo, photographed by the organizer",
       "source": "popupcollectivenyc.com",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "priority": 80,
       "category": "Seasonal",
       "discovery": false
@@ -237,13 +237,13 @@
       "endDate": "2027-01-10",
       "where": "New York Botanical Garden · 2900 Southern Boulevard",
       "neighborhood": "Bronx",
-      "when": "Nov 14–Jan 10. Choose timed admission. Scheduled extended evenings include Dec 11, 12, 20 and 26 and Jan 2.",
+      "when": "Nov 14–Jan 10. Choose timed admission. Extended evenings include Dec 18–20, 26–30 and Jan 2.",
       "cost": "Paid All-Garden Pass; price varies by date and ticket type.",
       "what": "Miniature trains travel among nearly 200 models of New York landmarks made from plant materials. Selected extended evenings add live music and after-dark views of the displays.",
       "url": "https://www.nybg.org/event/holiday-train-show-2026/",
       "source": "www.nybg.org",
       "imageAlt": "Miniature buildings and lush planting at NYBG’s Holiday Train Show",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -282,12 +282,12 @@
       "where": "Wollman Rink · Central Park near East 59th Street",
       "neighborhood": "Central Park",
       "when": "Season Oct 28–Mar 16 · Mon–Tue 10–2:30; Wed–Thu/Sun 10–9; Fri–Sat 10–10.",
-      "cost": "Adult admission $16 off-peak, $28 peak or $40 prime; skate rental $12. Posted prices include tax.",
+      "cost": "Adult admission $16 off-peak, $28 peak or $40 prime; skate rental $12. Walk-up WRAP admission is $16 including skates and cocoa with a physical IDNYC or NY Public Library card plus valid ID.",
       "what": "A seasonal open-air skate beneath the skyline. Choose a less expensive session if your schedule allows, and check the booking calendar for weather changes and the date’s price category.",
       "url": "https://wollmanrinknyc.com/plan/",
       "source": "wollmanrinknyc.com",
       "imageAlt": "An aerial evening view of skaters at Wollman Rink",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -308,7 +308,7 @@
       "what": "The Rockettes return to Radio City with precision dance, familiar holiday scenes and a new number with immersive effects. Compare seat prices and fees when choosing a performance.",
       "url": "https://www.rockettes.com/blog/the-christmas-spectacular-just-got-even-more-spectacular/",
       "source": "rockettes.com",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -325,12 +325,12 @@
       "endDate": "2027-01-18",
       "where": "Museum of the City of New York · 1220 Fifth Avenue",
       "neighborhood": "East Harlem",
-      "when": "Nov 6–Jan 18 during museum hours. Check the museum’s schedule for holiday and private-event closures.",
+      "when": "Through Jan 18 during museum hours. Closed Dec 25 and Jan 1.",
       "cost": "Adult admission $23; NYC residents pay what they can with ID. Wednesday admission is free at the counter.",
       "what": "Explore edible interpretations of iconic New York buildings, made by bakers representing the five boroughs, and vote for a favorite. Holiday closures apply; free Wednesday admission is a specific offer, not the everyday price.",
       "url": "https://www.mcny.org/exhibition/gingerbread-nyc-2026",
       "source": "mcny.org",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -397,7 +397,7 @@
       "what": "See the Great Room’s glowing hot-air-balloon centerpiece and the seasonal lighting across Hudson Yards. A good indoor option when the weather makes an outdoor lights walk less appealing.",
       "url": "https://www.hudsonyardsnewyork.com/events/shine-bright-hudson-yards-presented-wells-fargo",
       "source": "hudsonyardsnewyork.com",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -419,7 +419,7 @@
       "what": "The waterfront venue fills with Christmas trees and seasonal decorations. General admission is an outdoor visit with hot chocolate; a heated glasshouse meal is a separate reservation, so compare the two experiences before buying.",
       "url": "https://theseaport.nyc/events/watermark/",
       "source": "theseaport.nyc",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
@@ -1055,11 +1055,11 @@
       "cost": "Adults $25; online service fees apply. Free Fridays 5–8 p.m. require reservations.",
       "what": "Drawings and sculptures in marble, bronze, terracotta and plaster trace the Swedish artist’s working process. The exhibition pairs finished works with models and imaginative studies, including his celebrated Faun.",
       "source": "The Morgan / Nationalmuseum",
-      "url": "https://www.themorgan.org/exhibitions/johan-tobias-sergel",
-      "supportingURL": "https://www.mynewsdesk.com/nationalmuseum/pressreleases/exhibition-dedicated-to-sergel-opens-at-the-morgan-library-och-museum-in-new-york-3474438",
+      "url": "https://shop.themorgan.org/collections/exhibition-catalogs/products/fantasy-and-reality-the-art-of-johan-tobias-sergel",
+      "supportingURL": "https://www.themorgan.org/exhibitions/johan-tobias-sergel",
       "image": "https://mnd-assets.mynewsdesk.com/image/upload/b_auto,c_pad,f_jpeg,h_630,q_auto:good,w_1200/gdstylqfasbtiijrxmtcr5",
       "imageAlt": "Johan Tobias Sergel’s drawn study of Diomedes’ helmet and head in profile, circa 1771; photograph by Cecilia Heisser, Nationalmuseum.",
-      "checkedAt": "2026-12-10T10:38:00.472Z"
+      "checkedAt": "2026-12-18T10:39:55.887Z"
     },
     {
       "id": "nyc:fad-empire-stores-holiday-2026",
@@ -1079,7 +1079,7 @@
       "url": "https://fadmarket.co/empirestores-holiday-market",
       "image": "https://images.squarespace-cdn.com/content/v1/56c378ad1d07c06524ed17b0/4b67b67c-7352-4528-8790-e7f40929359f/231202+Yang_FAD+Market+-+Empire+Stores-52.jpg",
       "imageAlt": "An earlier FAD makers market inside Empire Stores, photographed for the organizer.",
-      "checkedAt": "2026-12-10T10:38:00.472Z"
+      "checkedAt": "2026-12-18T10:39:55.887Z"
     },
     {
       "id": "nyc:columbus-circle-holiday-market-2026",
@@ -1273,7 +1273,7 @@
       "url": "https://press.moma.org/exhibition/architects-of-liberation-modernism-in-western-africa/",
       "image": "https://www.moma.org/d/assets/W1siZiIsIjIwMjYvMDMvMzEvMTAzd2g4aTNvdF9NaWNoZWxfRmVneXZlcmVzX0NJQ0VTXzEuanBnIl0sWyJwIiwiY29udmVydCIsIi1xdWFsaXR5IDkwIC1yZXNpemUgMjAwMHg2NjdeIC1ncmF2aXR5IENlbnRlciAtY3JvcCAyMDAweDY2NyswKzAiXV0/Michel-Fegyveres_CICES-1.jpg?sha=dc781e6b8faa7d63",
       "imageAlt": "Michel Fegyveres’s photograph of the geometric Centre International du Commerce Extérieur du Sénégal in Dakar, shown by MoMA for Architects of Liberation.",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-11-24T01:32:51.464Z"
     },
     {
@@ -1379,13 +1379,13 @@
       "what": "A focused installation of nine prints connects Frankenthaler’s abstract color with her love of jazz, ballet and opera. Works from 1965–2000 reveal how music influenced both her titles and her experiments with printmaking.",
       "where": "Grey Art Museum, NYU · 18 Cooper Square",
       "neighborhood": "NoHo / East Village",
-      "when": "Sep 9–Jul 3. Open Tuesday–Saturday. The museum lists longer Wednesday hours and its holiday closures.",
-      "cost": "Free admission for everyone; optional suggested donation $5.",
+      "when": "Sep 9–Jul 3. Open Tuesday–Saturday; closed Dec 22–Jan 4 for winter recess.",
+      "cost": "Free admission for everyone; a donation is optional.",
       "source": "Grey Art Museum, New York University",
       "url": "https://greyartmuseum.nyu.edu/exhibitions/making-music-helen-frankenthaler-prints-from-the-new-york-university-art-collection",
       "image": "https://greyartmuseum.nyu.edu/client-uploads/transforms/Exhibitions/Entrance-Hall-exhibitions/Frankenthaler-AY-26-27/Installation/_goldenRatio/Grey-Helen-Frankenthaler-3_webres.jpg",
       "imageAlt": "Nine colorful abstract prints displayed on a white gallery wall in Making Music at the Grey Art Museum; photograph by Mikhail Mishin.",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-11-24T01:35:03.682Z"
     },
     {
@@ -1454,7 +1454,7 @@
       "supportingURLs": [
         "https://www.icp.org/visit"
       ],
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-11-24T02:38:04.841Z"
     },
     {
@@ -1502,7 +1502,7 @@
       "supportingURLs": [
         "https://thejewishmuseum.org/visit/"
       ],
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-11-24T02:38:04.841Z"
     },
     {
@@ -1597,7 +1597,7 @@
       "source": "Museum of Arts and Design",
       "where": "Museum of Arts and Design · 2 Columbus Circle",
       "neighborhood": "Columbus Circle",
-      "when": "May 30–Apr 18. Closed Mondays. Wednesday hours are noon–8 p.m.",
+      "when": "Through Apr 18. Closed Mondays, Dec 25 and Jan 1; Dec 24 and 31 close at 3 p.m.",
       "cost": "General admission $20; seniors $16; students $14. Optional purchases extra.",
       "what": "A third-floor installation blends forest scenery, ruins and small human figures through paintings, sculpture and video. The first Wednesday of each month has in-person pay-what-you-wish admission from 5 to 8 p.m.",
       "supportingURLs": [
@@ -1609,7 +1609,7 @@
       "imageCheckedAt": "2026-11-24T02:36:53.738533+00:00",
       "imageWidth": 2400,
       "imageHeight": 1350,
-      "checkedAt": "2026-12-10T10:38:00.472Z"
+      "checkedAt": "2026-12-18T10:39:55.887Z"
     },
     {
       "id": "nyc:hester-holiday-makers-mart-2026",
@@ -1757,7 +1757,7 @@
       "url": "https://press.moma.org/exhibition/philipguston-inthestudio/",
       "image": "https://press.moma.org/wp-content/uploads/2026/11/PHILIP_GUSTON_003_PRESS.jpeg",
       "imageAlt": "Philip Guston paintings lining a bright, high-ceilinged MoMA gallery with benches; installation photograph by Jonathan Dorado, © MoMA.",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-11-30T03:26:24.755Z"
     },
     {
@@ -1778,7 +1778,7 @@
       "url": "https://www.momaps1.org/en/programs/744-hard-art",
       "image": "https://d1tcycker2ppj.cloudfront.net/output=f:jpg,q:60/resize=width:1200,fit:max/gscu7OJ4RCOYRiLeM6xH",
       "imageAlt": "Abstract paintings and a green water-filled floor sculpture in Hard Art at MoMA PS1; installation photograph by Kris Graves.",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-11-30T03:26:25.129Z"
     },
     {
@@ -2390,14 +2390,14 @@
       "discovery": false,
       "where": "Scandinavia House · 58 Park Avenue",
       "neighborhood": "Murray Hill",
-      "when": "Dec 10–13 and 17–20, noon–6 p.m. The exhibition opened Dec 3 and runs Thursday through Sunday only.",
+      "when": "Dec 3–20, Thursday–Sunday, noon–6 p.m.; last weekend Dec 17–20.",
       "cost": "Free gallery admission. Objects are sold individually, and workshops require separate registration.",
-      "what": "Fifteen Nordic and Baltic designers bring homewares, textiles and printed work to a holiday showcase with a gallery, a reading room and a workshop space. Check the organizer’s program for the bookmaking and denim upcycling sessions.",
+      "what": "Fifteen Nordic and Baltic designers bring homewares, textiles and printed work to a holiday showcase with a gallery, reading area and workshop space. Browse the design objects on sale during the final weekend.",
       "source": "Scandinavia House",
       "url": "https://www.scandinaviahouse.org/exhibitions/jul-nordic-baltic-design/",
       "image": "https://www.scandinaviahouse.org/wp-content/uploads/2026/10/Jul_WebBanner2.jpg",
       "imageAlt": "Three images show shaggy textile bags, a patterned woven rug, and a designer sketching by hand.",
-      "checkedAt": "2026-12-10T10:38:00.472Z",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-12-10T10:38:00.472Z"
     },
     {
@@ -3273,6 +3273,66 @@
       "priority": 289,
       "checkedAt": "2026-12-17T10:40:25.242Z",
       "imageCheckedAt": "2026-12-17T10:40:25.242Z"
+    },
+    {
+      "id": "nyc:industry-city-winter-scent-discovery-2026",
+      "title": "A winter scent discovery at Bios Apothecary",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-20",
+      "when": "Dec 12–13 and 19–20, 11 a.m.–4 p.m.",
+      "cost": "Complimentary scent exploration; custom perfume and merchandise priced separately.",
+      "where": "Bios Apothecary, Building 5, 67 35th Street",
+      "neighborhood": "Sunset Park, Brooklyn",
+      "what": "Sample seasonal aromatic ingredients such as evergreen botanicals, spices and woods at the perfume bar. Learn how a fragrance is composed and explore options for making your own blend.",
+      "url": "https://industrycity.com/event/winter-scent-discovery/2026-12-20/",
+      "source": "Industry City",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 109,
+      "image": "https://industrycity.com/wp-content/uploads/2026/12/Bios-Apothecary-Perfume-Bar-Web-2000x1333.jpg",
+      "imageAlt": "Shelves of botanically illustrated fragrance ingredients at the Bios Apothecary perfume bar.",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
+      "imageCheckedAt": "2026-12-18T10:38:05.097Z"
+    },
+    {
+      "id": "nyc:industry-city-makers-guild-holiday-passport-2026",
+      "title": "Makers Guild holiday passport",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31",
+      "when": "Throughout December; the Dec 18–20 listings run 11 a.m.–6 p.m. Submit a passport by Dec 31.",
+      "cost": "Free to browse; individual shop activities or purchases may cost extra. Check participating shops’ terms.",
+      "where": "Makers Guild, Building 5, second floor, Industry City",
+      "neighborhood": "Sunset Park, Brooklyn",
+      "what": "Explore local makers’ studios and shops with a holiday activity passport. Eight stamps qualify for entry in a $200 gift-card drawing. Check which activities earn stamps before you go.",
+      "url": "https://industrycity.com/event/makers-guild-holiday-passport/2026-12-18/",
+      "source": "Industry City",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 108,
+      "image": "https://industrycity.com/wp-content/uploads/2026/12/DSC_1639-1-scaled.jpg",
+      "imageAlt": "Visitors browsing artisan studios beneath red lanterns and white stars at Makers Guild.",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
+      "imageCheckedAt": "2026-12-18T10:38:05.097Z"
+    },
+    {
+      "id": "nyc:prospect-park-new-years-eve-fireworks-2026",
+      "title": "New Year’s Eve fireworks at Grand Army Plaza",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-01",
+      "when": "Thu Dec 31, 10 p.m.–12:30 a.m. Jan 1; fireworks at midnight.",
+      "cost": "Free; RSVP requested through the organizer.",
+      "where": "Grand Army Plaza, Flatbush Avenue and Eastern Parkway",
+      "neighborhood": "Prospect Heights, Brooklyn",
+      "what": "Ring in the new year outdoors with live music by Quintessential Playlist and a midnight fireworks display over Prospect Park. Dress warmly and allow extra transit time. This park celebration has no waterfront view.",
+      "url": "https://www.eventbrite.com/e/new-years-eve-celebration-in-prospect-park-tickets-2003668968823",
+      "source": "Prospect Park Alliance",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 120,
+      "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1170310650%2F127325797991%2F1%2Foriginal.20251106-142702?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.408&fp-y=0.522&s=dab38fc9f399c884c3075e30ab4893bd",
+      "imageAlt": "Fireworks beside the blue-lit Soldiers’ and Sailors’ Arch at Grand Army Plaza.",
+      "checkedAt": "2026-12-18T10:39:55.887Z",
+      "imageCheckedAt": "2026-12-18T10:39:08.402Z"
     }
   ]
 }
