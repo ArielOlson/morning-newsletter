@@ -352,14 +352,14 @@
       "what": "Follow the outdoor illuminated trail through the garden. Book the date and entry window you want and dress for a long walk outside; daytime garden admission does not include this event.",
       "url": "https://www.bbg.org/lightscape",
       "source": "bbg.org",
-      "checkedAt": "2026-12-11T10:42:01.888Z",
+      "checkedAt": "2026-12-19T10:39:43.915Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
       "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-10/lightscape.jpg",
       "imageAlt": "Visitors walk beneath a tunnel of golden lights at Brooklyn Botanic Garden.",
       "imageSource": "https://www.bbg.org/img/uploads/lightscape/social_fb.jpg",
-      "imageCheckedAt": "2026-11-10T13:28:49.651608+00:00"
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:bronx-zoo-holiday-lights-2026",
@@ -480,31 +480,6 @@
       ]
     },
     {
-      "id": "moma-contenders-2026",
-      "title": "MoMA’s Contenders film season",
-      "startDate": "2026-10-28",
-      "endDate": "2026-12-17",
-      "category": "Around town",
-      "priority": 270,
-      "what": "MoMA closes its annual film series with Christopher Nolan’s The Odyssey in 35mm, introduced by John Leguizamo. Space is limited; if sold out, the standby line forms one hour before the screening.",
-      "where": "Museum of Modern Art · 11 West 53rd Street",
-      "neighborhood": "Midtown",
-      "when": "Final screening: Thu Dec 17, 7 p.m. (The Odyssey in 35mm).",
-      "cost": "$14 adult film ticket, plus $2 for advance online reservations; $12 seniors, $10 students. A screening ticket is required and availability is limited.",
-      "source": "Museum of Modern Art",
-      "url": "https://press.moma.org/film-media/thecontenders2026/",
-      "image": "https://production-gcp.moma.org/d/assets/W1siZiIsIjIwMjYvMTAvMTYvN2d4aHM0cHVmNF9Zb3VfQ2FuX1NlZV9FdmVyeXRoaW5nLmpwZyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDc3NXg1MjVeIC1ncmF2aXR5IENlbnRlciAtY3JvcCA3NzV4NTI1KzArMCJdXQ/You%20Can%20See%20Everything.jpg?sha=eec594d843bde552",
-      "imageAlt": "A still from You Can See Everything, courtesy of A24 via MoMA.",
-      "checkedAt": "2026-12-17T10:40:25.242Z",
-      "discovery": true,
-      "imageSource": "https://press.moma.org/wp-content/uploads/2026/10/Obsession-720x480.jpg",
-      "imageCheckedAt": "2026-12-17T10:40:25.242Z",
-      "supportingURL": "https://production-gcp.moma.org/calendar/film/5953",
-      "imageCredit": "Obsession. 2026. USA. Directed by Curry Barker. Courtesy Focus Features.",
-      "imageWidth": 720,
-      "imageHeight": 480
-    },
-    {
       "id": "nyc:mad-john-procario-freeforms-2026",
       "recommendationKey": "mad-john-procario-freeforms-2026",
       "title": "Light sculptures that bend like ribbons",
@@ -573,31 +548,6 @@
       "imageAlt": "The historic buildings and grounds at Snug Harbor, the festival’s host venue; a daytime venue view, not the lantern display.",
       "imageSource": "https://snug-harbor.org/wp-content/uploads/2026/02/IMG_7841-1-scaled.jpg",
       "imageCheckedAt": "2026-11-26T03:35:23.197263+00:00"
-    },
-    {
-      "id": "nyc:momi-lab-public-tours-2026",
-      "recommendationKey": "momi-lab-public-tours-2026",
-      "title": "Free guided tours of MoMI LAB",
-      "startDate": "2026-11-12",
-      "endDate": "2026-12-17",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLScKq4C8sO93iDJSYk8l6DRQZyuPzUJPeZRwJ9UM8big02XAeA/viewform?usp=publish-editor",
-      "source": "Museum of the Moving Image",
-      "category": "Around town",
-      "discovery": true,
-      "where": "36-01 35th Avenue",
-      "neighborhood": "Astoria",
-      "when": "December 17 at 5 p.m. Advance RSVP required.",
-      "cost": "Free with RSVP; limited to 15 participants.",
-      "what": "Join a free educator-led visit to MoMI LAB in a group capped at 15 participants. Choose a listed Thursday on the museum’s own reservation form. This is a scheduled lab tour, not a general museum-admission ticket.",
-      "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-12/events-00.jpg",
-      "imageAlt": "The Museum of the Moving Image exterior photographed by Marley White; venue photograph.",
-      "checkedAt": "2026-12-16T10:38:43.620Z",
-      "priority": 310,
-      "imageSourcePage": "https://www.nyctourism.com/museums-galleries/museum-of-the-moving-image/",
-      "imageSource": "https://images.ctfassets.net/1aemqu6a6t65/5sNq70vpJLDtdydG7V9BJT/e9b8bda3b4ccee42f36672266efdb374/museumofthemovingimage_marleywhite",
-      "imageCheckedAt": "2026-11-26T11:52:35.650Z",
-      "canonicalURL": "https://movingimage.org/event/momi-lab-public-tours/2026-11-12/",
-      "supportingURL": "https://movingimage.org/event/momi-lab-public-tours/2026-12-17/"
     },
     {
       "id": "nyc:gagosian-julie-curtiss-unreal-2026",
@@ -945,7 +895,7 @@
       "what": "Walk through the holiday village and visit Santa. Standard reservations open November 20 on a rolling seven-day schedule. This is a ticketed reservation visit even though standard admission is free; confirm an available slot before going.",
       "image": "https://media.ffycdn.net/us/nyc-tourism/QBB9F2oJh3yCWPt9Cy87.jpg?cid=client-a2cq4jk567tqfgem&width=1440&quality=75&height=960",
       "imageAlt": "Macy’s Herald Square exterior, photographed by Laura Miller for NYC Tourism; a venue photograph, not this year’s Santaland.",
-      "imageCheckedAt": "2026-11-17T13:59:28.509754+00:00",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
       "checkedAt": "2026-12-09T10:42:14.061Z",
       "category": "Seasonal",
       "discovery": false,
@@ -1011,12 +961,15 @@
       "what": "See Baselitz’s latest exhibition at the Chelsea gallery. A focused indoor art stop; check holiday closures before making the trip.",
       "image": "https://gagosian.com/media/images/exhibitions/2026/georg-baselitz-meine-schule/wOinYuB-38sL_300x300.jpg",
       "imageAlt": "An installation photograph from Georg Baselitz’s Meine Schule exhibition, courtesy Gagosian.",
-      "imageCheckedAt": "2026-12-14T10:41:06.851Z",
-      "checkedAt": "2026-12-14T10:41:06.851Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "checkedAt": "2026-12-19T10:37:20.239Z",
       "category": "Around town",
       "discovery": true,
       "priority": 0,
-      "supportingURL": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/"
+      "supportingURL": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/",
+      "supportingURLs": [
+        "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/"
+      ]
     },
     {
       "id": "gagosian-michael-chow-2026",
@@ -1100,8 +1053,11 @@
       "supportingURL": "https://urbanspacemarkets.com/blogs/press/columbus-circle-union-square-holiday-shops-at-bryant-park-new-york-ny",
       "image": "https://urbanspacemarkets.com/cdn/shop/files/columubs.png?v=1767052707&width=1536",
       "imageAlt": "Snow-covered market stalls around the Maine Monument at Columbus Circle, in an organizer photograph from an earlier season.",
-      "checkedAt": "2026-12-03T10:37:07.824Z",
-      "imageCheckedAt": "2026-11-25T22:28:56.300Z"
+      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "supportingURLs": [
+        "https://urbanspacemarkets.com/"
+      ]
     },
     {
       "id": "nyc:herald-holiday-fair-2026",
@@ -1116,13 +1072,13 @@
       "where": "Greeley Square · Broadway at 32nd–33rd Streets",
       "neighborhood": "Herald Square",
       "when": "Daily 10 a.m.–10 p.m. through January 2; closed Thanksgiving Day.",
-      "cost": "Carousel $10 per person; snow slide $7 for one ride or $15 for three rides; VR sleigh $10. Tickets onsite.",
+      "cost": "Carousel and VR sleigh $10 each; snow slide $8 for one ride or $16 for three. Giant rocking horse $20 per group. Tickets onsite.",
       "source": "34th Street Partnership",
       "url": "https://34thstreet.org/activities/herald-holiday-fair",
       "image": "https://34thstreet.org/images/cache/assets/uploads/images/general/Christmas-Carousel_2025-11-20_34th-Street-Partnership_146_sm-900x600.jpg",
       "imageAlt": "The illuminated double-decker Christmas Carousel beside Herald Square in a 2025 organizer photograph.",
-      "checkedAt": "2026-12-11T10:42:01.888Z",
-      "imageCheckedAt": "2026-11-25T22:28:56.300Z"
+      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "source": "New Museum",
@@ -1134,7 +1090,7 @@
       "category": "Around town",
       "discovery": true,
       "priority": 80,
-      "checkedAt": "2026-12-11T10:42:01.888Z",
+      "checkedAt": "2026-12-19T10:39:43.915Z",
       "id": "nyc:newmuseum-bowery-devils-mile-2026",
       "recommendationKey": "newmuseum-bowery-devils-mile-2026",
       "title": "The Bowery: Devil’s Mile",
@@ -1144,7 +1100,11 @@
       "url": "https://www.newmuseum.org/exhibition/the-bowery-devils-mile/",
       "image": "https://admin.newmuseum.org/wp-content/uploads/2026/06/Weegee_14582_1993_6fb0c0-e1786465744722.jpeg",
       "imageAlt": "A black-and-white 1945 Weegee photograph of a performer in a winged devil costume, presented by the New Museum; © Weegee / International Center of Photography.",
-      "imageCheckedAt": "2026-11-25T22:28:56.300Z"
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "supportingURLs": [
+        "https://www.newmuseum.org/exhibition/the-bowery-devils-mile/?_hsmi=441965794",
+        "https://www.newmuseum.org/visit/"
+      ]
     },
     {
       "source": "New Museum",
@@ -1187,8 +1147,8 @@
       "url": "https://press.moma.org/film-media/na-mira-no-smoking/",
       "image": "https://www.moma.org/d/assets/W1siZiIsIjIwMjYvMTAvMjIvMXkzY2diZTJhZF9OT19TTU9LSU5HX3dvcmtfaW5fcHJvZ3Jlc3Nfdmlldy5qcGciXSxbInAiLCJjb252ZXJ0IiwiLXF1YWxpdHkgOTAgLXJlc2l6ZSAyMDAweDY2N14gLWdyYXZpdHkgU291dGggLWNyb3AgMjAwMHg2NjcrMCs4MCJdXQ/NO-SMOKING-work-in-progress-view.jpg?sha=c1d10e5643f901a0",
       "imageAlt": "A wheeled black monitor in a sunlit studio in Na Mira’s 2026 work-in-progress photograph for NO SMOKING; courtesy the artist.",
-      "checkedAt": "2026-12-11T10:42:01.888Z",
-      "imageCheckedAt": "2026-11-24T01:32:51.464Z"
+      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:frick-kent-monkman-2026",
@@ -1285,7 +1245,7 @@
       "priority": 80,
       "cost": "$20 general admission. Pay what you wish only on the first Wednesday of the month, 5–8 p.m., with tickets obtained in person; regular admission is paid.",
       "supportingURL": "https://madmuseum.org/visit",
-      "checkedAt": "2026-12-11T10:42:01.888Z",
+      "checkedAt": "2026-12-19T10:37:20.239Z",
       "id": "nyc:mad-nike-form-follows-motion-2026",
       "recommendationKey": "mad-nike-form-follows-motion-2026",
       "title": "Nike: Form Follows Motion",
@@ -1296,7 +1256,7 @@
       "url": "https://madmuseum.org/exhibition/nike-form-follows-motion",
       "image": "https://madmuseum.org/sites/default/files/styles/page_hero/public/2026/09/nike-web-hero.jpg",
       "imageAlt": "Sportswear on suspended mannequins and shoes in blue-lit display cases inside Nike: Form Follows Motion at the Museum of Arts and Design.",
-      "imageCheckedAt": "2026-11-25T22:28:56.300Z"
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "source": "Museum of Arts and Design",
@@ -1307,7 +1267,7 @@
       "priority": 80,
       "cost": "$20 general admission. Pay what you wish only on the first Wednesday of the month, 5–8 p.m., with tickets obtained in person; regular admission is paid.",
       "supportingURL": "https://madmuseum.org/visit",
-      "checkedAt": "2026-12-11T10:42:01.888Z",
+      "checkedAt": "2026-12-19T10:37:20.239Z",
       "id": "nyc:mad-alice-riehl-florilegium-2026",
       "recommendationKey": "mad-alice-riehl-florilegium-2026",
       "title": "Alice Riehl’s Porcelain Florilegium",
@@ -1318,7 +1278,7 @@
       "url": "https://madmuseum.org/exhibition/alice-riehls-porcelain-florilegium",
       "image": "https://madmuseum.org/sites/default/files/styles/page_hero/public/2026/11/Riehl-exhibition-hero-replacement.jpg",
       "imageAlt": "Botanical porcelain murals across white and dark gallery walls, with drawing tables below, in Alice Riehl’s Porcelain Florilegium at MAD.",
-      "imageCheckedAt": "2026-11-25T22:28:56.300Z"
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:noguchi-no-ordinary-light-akari-75-2026",
@@ -1350,7 +1310,7 @@
       "what": "Browse vintage clothing, records, jewelry and handmade gifts beneath the Manhattan Bridge, with festive decor and live performances. Drinks from the Archway Bar and vendor purchases cost extra.",
       "where": "DUMBO Archway and Plaza · 80 Pearl Street",
       "neighborhood": "DUMBO",
-      "when": "Remaining dates December 12–13 and 19–20, 10 a.m.–5 p.m.",
+      "when": "December 19–20, 10 a.m.–5 p.m.",
       "cost": "Free admission; shopping and refreshments optional and extra.",
       "source": "Team DUMBO / Brooklyn Flea",
       "url": "https://dumbo.nyc/series/brooklyn-flea-dumbo-holiday-season/",
@@ -1360,8 +1320,8 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
-      "checkedAt": "2026-12-11T10:42:01.888Z",
-      "imageCheckedAt": "2026-11-24T02:33:42.626Z",
+      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
       "supportingURLs": [
         "https://dumbo.nyc/event/the-brooklyn-flea-holiday-market/2026-11-21/",
         "https://dumbo.nyc/event/the-brooklyn-flea-holiday-market/2026-11-28/"
@@ -1478,8 +1438,8 @@
       "supportingURLs": [
         "https://www.icp.org/visit"
       ],
-      "checkedAt": "2026-12-11T10:42:01.888Z",
-      "imageCheckedAt": "2026-11-24T02:38:04.841Z"
+      "checkedAt": "2026-12-19T10:40:07.716Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:jewish-museum-sacred-splendor-2026",
@@ -1574,15 +1534,14 @@
       "cost": "The museum lists adult admission at $18. Pay what you wish from 5–6 p.m. daily.",
       "what": "Oil and graphite studies trace Frederic Church’s five months in Jamaica in 1865. The exhibition shows how the painter approached the island’s landscapes and places his work in the context of British colonial rule.",
       "supportingURLs": [
-        "https://www.si.edu/es/exhibitions/frederic-church-jamaica%3Aevent-exhib-6904",
-        "https://www.cooperhewitt.org/visit/plan-your-visit/"
+        "https://www.cooperhewitt.org/exhibitions/"
       ],
       "imageAlt": "The museum’s reproduction of Frederic Church’s Palm Trees, June 1865, showing palms on a Jamaican hillside.",
       "image": "https://www.cooperhewitt.org/wp-content/uploads/2026/10/Frederic_Church_WebBanner.jpg",
-      "imageCheckedAt": "2026-11-24T02:36:53.391572+00:00",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
       "imageWidth": 2000,
       "imageHeight": 1000,
-      "checkedAt": "2026-12-11T10:42:01.888Z"
+      "checkedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:mad-jessica-lichtenstein-rewilding-2026",
@@ -1992,27 +1951,6 @@
       "checkedAt": "2026-12-13T10:38:58.451Z"
     },
     {
-      "id": "nyc:lincoln-square-carolers-2026",
-      "recommendationKey": "lincoln-square-carolers-2026",
-      "title": "Sidewalk caroling in Lincoln Square",
-      "startDate": "2026-12-08",
-      "endDate": "2026-12-18",
-      "what": "The costumed Fabulous Fezziwigs sing along neighborhood sidewalks. Check the route for each evening before heading up.",
-      "where": "Broadway and nearby blocks; see the route by date",
-      "neighborhood": "Lincoln Square",
-      "when": "Dec 8, 9, 10, 16, 17 and 18, 5:30–7 p.m.; route changes by night.",
-      "cost": "Free.",
-      "source": "Lincoln Square BID",
-      "url": "https://www.lincolnsquarebid.org/holidays/",
-      "image": "https://www.lincolnsquarebid.org/wp-content/uploads/2026/10/Magical_Lights-66-scaled.jpg",
-      "imageAlt": "Singers holding sheet music at an outdoor Lincoln Square holiday gathering.",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 0,
-      "checkedAt": "2026-12-14T10:41:06.851Z",
-      "imageCheckedAt": "2026-12-14T10:41:06.851Z"
-    },
-    {
       "id": "nyc:pace-elmgreen-dragset-transition-2026",
       "recommendationKey": "pace-elmgreen-dragset-transition-2026",
       "title": "An Oval Office made of steel at Pace",
@@ -2031,27 +1969,6 @@
       "discovery": true,
       "priority": 0,
       "checkedAt": "2026-12-14T10:41:06.851Z",
-      "imageCheckedAt": "2026-12-14T10:41:06.851Z"
-    },
-    {
-      "id": "nyc:flag-derek-fordjour-spotlight-2026",
-      "recommendationKey": "flag-derek-fordjour-spotlight-2026",
-      "title": "Derek Fordjour in The FLAG Art Foundation’s Spotlight",
-      "startDate": "2026-11-11",
-      "endDate": "2026-12-18",
-      "what": "A single new work by Derek Fordjour is paired with an essay commissioned from writer Donovan X. Ramsey.",
-      "where": "The FLAG Art Foundation, 545 W 25th St",
-      "neighborhood": "Chelsea",
-      "when": "Through Dec 18; check gallery hours.",
-      "cost": "Free gallery admission.",
-      "source": "The FLAG Art Foundation",
-      "url": "https://www.flagartfoundation.org/exhibitions/derek-fordjour",
-      "image": "https://images.squarespace-cdn.com/content/v1/6136c6f7a0efcf74bf426e1b/52a505c6-b534-4419-8dcf-fc6a86080ef8/Fordjour%2C+Derek_Fishing+Trip_2026.jpg",
-      "imageAlt": "Derek Fordjour’s Fishing Trip shows several figures near a glittering blue waterfront.",
-      "category": "Around town",
-      "discovery": true,
-      "priority": 301,
-      "checkedAt": "2026-12-16T10:41:58.920Z",
       "imageCheckedAt": "2026-12-14T10:41:06.851Z"
     },
     {
@@ -2092,7 +2009,8 @@
       "category": "Around town",
       "discovery": true,
       "priority": 0,
-      "checkedAt": "2026-12-06T10:44:49.530Z"
+      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:jazz-big-band-holidays-2026",
@@ -2113,28 +2031,6 @@
       "discovery": false,
       "priority": 120,
       "checkedAt": "2026-12-07T10:47:02.079Z"
-    },
-    {
-      "id": "nyc:saltoun-dia-al-azzawi-2026",
-      "recommendationKey": "saltoun-dia-al-azzawi-2026",
-      "title": "Dia al-Azzawi at Richard Saltoun",
-      "startDate": "2026-11-05",
-      "endDate": "2026-12-18",
-      "what": "The British-Iraqi artist’s first New York solo exhibition brings together work shaped by books, collecting and the history of Iraq.",
-      "where": "Richard Saltoun Gallery, 19 E 66th St",
-      "neighborhood": "Upper East Side",
-      "when": "Through Dec 18. Weekdays 11 a.m.–5 p.m.; Saturdays by appointment.",
-      "cost": "Free gallery admission.",
-      "source": "Richard Saltoun Gallery",
-      "url": "https://www.richardsaltoun.com/exhibitions/165-dia-al-azzawi-let-me-tell-you-a-story-to-break/",
-      "image": "https://static-assets.artlogic.net/w_1200,c_limit,f_auto,fl_lossy,q_auto/ws-richardsaltoun2/usr/exhibitions/images/exhibitions/165/rs-dia-5701-1-.jpg",
-      "imageAlt": "Colorful works by Dia al-Azzawi installed in a New York gallery.",
-      "category": "Around town",
-      "discovery": true,
-      "priority": 0,
-      "checkedAt": "2026-12-14T10:41:06.851Z",
-      "supportingURL": "https://www.richardsaltoun.com/contact/",
-      "imageCheckedAt": "2026-12-14T10:41:06.851Z"
     },
     {
       "id": "nyc:pace-prints-adam-pendleton-voices-2026",
@@ -2277,26 +2173,6 @@
       "checkedAt": "2026-12-15T10:41:03.190Z"
     },
     {
-      "id": "nyc:queens-farm-illuminate-2026",
-      "recommendationKey": "queens-farm-illuminate-2026",
-      "title": "Illuminate the Farm at Queens County Farm",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-18",
-      "what": "Walk past large illuminated lanterns on the farm grounds, with performances and food vendors during the winter festival.",
-      "where": "Queens County Farm Museum, 73-50 Little Neck Pkwy",
-      "neighborhood": "Glen Oaks, Queens",
-      "when": "Dec 18 · 5–10 p.m.",
-      "cost": "$18–$25 listed by Queens Farm",
-      "source": "Queens County Farm Museum",
-      "url": "https://www.queensfarm.org/event/illuminate-the-farm-18/",
-      "image": "https://www.queensfarm.org/wp-content/uploads/2026/10/IMG_4339-scaled.jpeg",
-      "imageAlt": "Illuminated lanterns at Queens County Farm Museum.",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 90,
-      "checkedAt": "2026-12-07T10:47:02.079Z"
-    },
-    {
       "id": "nyc:wave-hill-holiday-tea-2026",
       "recommendationKey": "wave-hill-holiday-tea-2026",
       "title": "Holiday tea at Wave Hill",
@@ -2411,12 +2287,13 @@
       "url": "https://brooklynmadestore.com/pages/macys-holiday-square",
       "where": "Macy’s Herald Square · 151 West 34th Street",
       "neighborhood": "Herald Square",
-      "when": "Through January 3. Most days 11 a.m.–8 p.m. with longer hours on selected dates. Closed Christmas Day.",
+      "when": "Through January 3. Dec 18–20 8 a.m.–11 p.m.; Dec 21–23 8 a.m.–midnight, Dec 24 8 a.m.–6 p.m. Closed Christmas Day; check later hours.",
       "cost": "Free to browse. Gifts and food sold separately.",
       "what": "Shop goods from independent Brooklyn makers at their temporary Manhattan booth. The lineup includes illustrated New York tea towels, jewelry and locally made chocolates.",
       "image": "https://cdn.shopify.com/s/files/1/0824/1060/2815/files/holidaysquare_img_dt_20261014T142735.png?v=1794610103&width=1100",
       "imageAlt": "Shoppers walking through Macy’s Holiday Square.",
-      "checkedAt": "2026-12-11T10:38:40.825Z"
+      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:queens-farm-winter-lantern-festival-2026",
@@ -2430,11 +2307,15 @@
       "where": "Queens County Farm Museum · 73-50 Little Neck Parkway",
       "neighborhood": "Glen Oaks",
       "when": "Selected evenings through January 3. Book an available entry time.",
-      "cost": "Timed tickets from $18.89 on Fever, depending on ticket type. Children under 3 enter free.",
+      "cost": "The Queens County Farm calendar lists $18–$25; current timed-ticket prices and fees vary. Children under 3 free.",
       "what": "Walk among illuminated sculptures in the historic farm’s outdoor fields. The route is outside, with performances in tents, so dress for the evening temperature.",
       "image": "https://winterlanternfestival.com/_astro/exp-01_jypwf7_Z1Dd9r2.webp",
       "imageAlt": "Large glowing lantern displays on the festival’s nighttime route.",
-      "checkedAt": "2026-12-11T10:42:01.888Z"
+      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "supportingURLs": [
+        "https://www.queensfarm.org/event/illuminate-the-farm-35/"
+      ],
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:dyker-heights-christmas-lights-2026",
@@ -2448,13 +2329,14 @@
       "where": "Residential streets around 83rd–86th Streets and 11th–13th Avenues",
       "neighborhood": "Dyker Heights",
       "when": "Late November to early January, after dusk. Each household sets its own lighting hours.",
-      "cost": "Free to walk the public sidewalks. The operator lists an optional guided walking tour at $35.",
+      "cost": "Free on public sidewalks. Optional guided tours are available at ticketed prices.",
       "what": "Walk the neighborhood to see the elaborate lights residents put up each winter. Mid-December has many displays lit, and you can choose a shorter route on a cold night. Respect driveways and private property.",
       "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Dyker_Heights_Christmas_Lights_December_2015_%281%29.jpg",
       "imageAlt": "A Dyker Heights house with bright white lights, a tall toy soldier and a Santa figure in an earlier season. Photo by HeatherMarieKosur via Wikimedia Commons.",
-      "checkedAt": "2026-12-11T10:42:01.888Z",
+      "checkedAt": "2026-12-19T10:40:07.716Z",
       "imageSource": "https://commons.wikimedia.org/wiki/File:Dyker_Heights_Christmas_Lights_December_2015_(1).jpg",
-      "imageLicense": "CC BY-SA 4.0"
+      "imageLicense": "CC BY-SA 4.0",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:dumbo-hopalong-andrew-holiday-2026",
@@ -2462,7 +2344,7 @@
       "startDate": "2026-12-19",
       "endDate": "2026-12-19",
       "category": "Seasonal",
-      "priority": 89,
+      "priority": -100,
       "source": "DUMBO Improvement District and Time Out Market",
       "url": "https://dumbo.nyc/event/free-kids-holiday-concert-with-hopalong-andrew/",
       "where": "Time Out Market · Fifth floor, 55 Water Street",
@@ -2472,7 +2354,8 @@
       "what": "The Brooklyn cowboy musician plays a short holiday concert for families. Organizers provide stroller parking, and the market has places to stop for a snack afterward.",
       "image": "https://dumbo.nyc/wp-content/uploads/2026/12/https3A2F2Fcdn-7-1024x512.webp",
       "imageAlt": "Event poster with a photograph of Hopalong Andrew singing and playing guitar at Time Out Market.",
-      "checkedAt": "2026-12-11T10:42:01.888Z"
+      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:made-bush-terminal-holiday-artisans-2026",
@@ -2490,7 +2373,8 @@
       "what": "Browse work from more than 50 artisans and artists at this indoor waterfront market. Organizers list music and family activities throughout the weekend.",
       "image": "https://madebushterminal.nyc/sites/default/files/styles/16x9_md/public/2025-04/NYCEDC-MADE-Christmas-Market-166.jpg?h=06ac0d8c&itok=lhym7ggb",
       "imageAlt": "Shoppers browse tables beneath colorful paper chains at an earlier MADE holiday market.",
-      "checkedAt": "2026-12-11T10:42:01.888Z"
+      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
     },
     {
       "id": "nyc:morus-annual-holiday-market-2026",
@@ -2948,28 +2832,6 @@
       "supportingURL": "https://elmuseo.org/event/parade-puppet-making-with-boxcutter-collective/"
     },
     {
-      "id": "nyc:roulette-aacm-61-years-2026",
-      "title": "A night of jazz and new music at Roulette",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-18",
-      "category": "Around town",
-      "source": "Roulette",
-      "url": "https://roulette.org/event/aacm-celebrating-61-years-of-creative-music-2/",
-      "what": "Hear David Virelles on solo piano, Thurman and Noah Barker on percussion and piano, and The Rhythm Method premiere a new string quartet.",
-      "where": "Roulette, 509 Atlantic Avenue",
-      "when": "Dec 18 at 8 p.m. Doors at 7 p.m.",
-      "cost": "$35 advance, $40 at the door, $25 with eligible student or senior ID.",
-      "neighborhood": "Downtown Brooklyn",
-      "image": "https://roulette.org/assets/Thurman-Barker-_-Photo-credit-John-Reggero.jpeg",
-      "imageAlt": "Percussionist Thurman Barker sits behind a green drum kit.",
-      "imageSource": "https://roulette.org/event/aacm-celebrating-61-years-of-creative-music-2/",
-      "discovery": true,
-      "priority": 28,
-      "kind": "event",
-      "checkedAt": "2026-12-15T10:41:03.190Z",
-      "imageCheckedAt": "2026-12-15T10:41:03.190Z"
-    },
-    {
       "id": "nyc:danspace-mapp-shick-2026",
       "title": "Two choreographers at St. Mark’s Church",
       "startDate": "2026-12-18",
@@ -3034,29 +2896,6 @@
       "kind": "event",
       "checkedAt": "2026-12-15T10:41:03.190Z",
       "imageCheckedAt": "2026-12-15T10:41:03.190Z"
-    },
-    {
-      "id": "nyc:msg-bocelli-romanza-2026",
-      "title": "Andrea Bocelli’s Romanza anniversary tour",
-      "startDate": "2026-12-16",
-      "endDate": "2026-12-17",
-      "category": "Around town",
-      "source": "Madison Square Garden",
-      "url": "https://www.msg.com/events-tickets/andrea-bocelli-madison-square-garden-december-2026/3B00643BDED7955D",
-      "what": "Bocelli performs two nights at the Garden on the tour marking 30 years of Romanza.",
-      "where": "Madison Square Garden, 4 Pennsylvania Plaza",
-      "when": "Dec 16–17 at 8 p.m. Doors at 7 p.m.",
-      "cost": "Paid tickets. Current prices depend on the seat and performance.",
-      "neighborhood": "Midtown",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Andrea_Bocelli_20190511_017-2.jpg",
-      "imageAlt": "Andrea Bocelli performs onstage at Poznań Stadium in 2019.",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Andrea_Bocelli_20190511_017-2.jpg",
-      "imageCredit": "Jakub Janecki, CC BY-SA 4.0",
-      "discovery": false,
-      "priority": 25,
-      "kind": "event",
-      "checkedAt": "2026-12-15T10:41:53.471Z",
-      "imageCheckedAt": "2026-12-15T10:41:53.471Z"
     },
     {
       "id": "nyc:bohemian-last-minute-christmas-market-2026",
@@ -3165,27 +3004,6 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 290,
-      "checkedAt": "2026-12-17T10:40:25.242Z",
-      "imageCheckedAt": "2026-12-17T10:40:25.242Z"
-    },
-    {
-      "id": "nyc:beacon-lady-a-winter-night-2026",
-      "recommendationKey": "beacon-lady-a-winter-night-2026",
-      "title": "Lady A: This Winter’s Night",
-      "startDate": "2026-12-17",
-      "endDate": "2026-12-17",
-      "where": "Beacon Theatre · 2124 Broadway",
-      "neighborhood": "Upper West Side",
-      "when": "Thu Dec 17, 8 p.m. · doors 7 p.m.",
-      "cost": "Paid tickets; check the available seats and final price.",
-      "what": "The country trio brings its seasonal This Winter’s Night tour to the Beacon Theatre for one evening.",
-      "source": "Beacon Theatre",
-      "url": "https://msg.com/events-tickets/lady-a-beacon-theatre-december-2026/3B0064C3C01B5EBA",
-      "image": "https://platform-assets.msg.com/event-engine/261217_BT_Lady_A_EDP-VLP_1024x576_1780923868934.jpg",
-      "imageAlt": "Lady A singing on a holiday-decorated stage, shown in the venue’s tour image.",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 291,
       "checkedAt": "2026-12-17T10:40:25.242Z",
       "imageCheckedAt": "2026-12-17T10:40:25.242Z"
     },
@@ -3333,6 +3151,72 @@
       "imageAlt": "Fireworks beside the blue-lit Soldiers’ and Sailors’ Arch at Grand Army Plaza.",
       "checkedAt": "2026-12-18T10:39:55.887Z",
       "imageCheckedAt": "2026-12-18T10:39:08.402Z"
+    },
+    {
+      "id": "nyc:sony-hall-candlelight-christmas-carols-2026",
+      "title": "Christmas carols by candlelight at Sony Hall",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "when": "Sunday, December 20, 8:45 p.m.; doors 7:45 p.m.",
+      "cost": "Fever showed Premium seating at $84.78 including the booking fee; less expensive zones were sold out when checked. Optional dinner $60.",
+      "where": "Sony Hall · 235 W 46th Street",
+      "neighborhood": "Theater District",
+      "what": "Highline Chamber Ensemble performs an hour of Christmas music under LED candlelight, from Carol of the Bells to Silent Night. Arrive before the show begins; seating is first-come within each booked zone.",
+      "category": "Seasonal",
+      "discovery": false,
+      "source": "Fever / Sony Hall",
+      "url": "https://feverup.com/m/393567",
+      "supportingURLs": [
+        "https://sonyhall.com/shows/"
+      ],
+      "image": "https://applications-media.feverup.com/image/upload/f_auto%2Cw_460%2Ch_460%2Cq_auto%3Agood%2Cc_fill%2Cg_auto/fever2/plan/photo/fe848726-3f93-11f0-a5a4-6ee326aa2bcb.jpg",
+      "imageAlt": "A violinist’s hand on the strings in warm golden candlelight, from Fever’s concert gallery.",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "priority": 360
+    },
+    {
+      "id": "nyc:ny-waterway-holiday-lights-cruise-2026",
+      "title": "Holiday lights from the Hudson River",
+      "startDate": "2026-11-27",
+      "endDate": "2026-12-27",
+      "when": "Fridays–Sundays through December 27, 6:30–8 p.m.; no Christmas Eve or Christmas Day cruise.",
+      "cost": "Adults $30, children $25; food and beverages optional.",
+      "where": "NY Waterway · Midtown Ferry Terminal, Pier 79 at W 39th Street",
+      "neighborhood": "Hudson Yards waterfront",
+      "what": "A 90-minute narrated evening boat ride with festive music, skyline views and a heated indoor area. See the Statue of Liberty and Lower Manhattan, then explore the ferry terminal’s holiday market if open.",
+      "category": "Seasonal",
+      "discovery": false,
+      "source": "NY Waterway",
+      "url": "https://www.nywaterway.com/HolidayCruises.aspx",
+      "supportingURLs": [
+        "https://tickets.nywaterway.com/productDetail/241209"
+      ],
+      "image": "https://www.nywaterway.com/UserFiles/Images/2026/HolidayCruises/HolidayLights_Cruise2.jpg",
+      "imageAlt": "NY Waterway's holiday cruise promotional photograph of passengers on deck with the illuminated Manhattan skyline.",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "priority": 355
+    },
+    {
+      "id": "nyc:strong-rope-holiday-movie-night-2026",
+      "title": "Holiday movie night at Strong Rope Brewery",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-21",
+      "when": "Monday, December 21, 6:30–8:30 p.m.",
+      "where": "Strong Rope Brewery · 185 Van Dyke Street",
+      "neighborhood": "Red Hook, Brooklyn",
+      "cost": "The venue lists no ticket price or admission fee; confirm with the taproom. Drinks purchased separately; bring snacks.",
+      "what": "Watch The Nightmare Before Christmas on the taproom projector with sound on. The brewery encourages visitors to bring snacks, has nonalcoholic options, and sits on the Red Hook waterfront.",
+      "category": "Seasonal",
+      "discovery": false,
+      "source": "Strong Rope Brewery",
+      "url": "https://www.strongropebrewery.com/events-calendar/holiday-movie-nights-21-dec-2026",
+      "image": "https://images.squarespace-cdn.com/content/v1/6406349731f96111d7d4c951/aff02916-8ecb-4179-9497-c579e6d32803/MX7A0220%2B%282%29.jpg",
+      "imageAlt": "The brick exterior of Strong Rope Brewery’s Red Hook taproom with outdoor umbrellas and barrels.",
+      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "priority": 354
     }
   ]
 }

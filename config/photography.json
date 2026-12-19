@@ -404,6 +404,18 @@
       "width": 2592,
       "height": 1944,
       "checkedAt": "2026-12-18T10:38:05.097Z"
+    },
+    {
+      "day": "2026-12-19",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/68/Engineers%27_Gate%2C_Central_Park%2C_snow_on_the_ground%2C_winter_2020%2C_Manhattan%2C_New_York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Engineers%27_Gate,_Central_Park,_snow_on_the_ground,_winter_2020,_Manhattan,_New_York.jpg",
+      "alt": "Snow at Central Park’s Engineers’ Gate, with winter sunlight behind bare trees, a stone gatepost and people walking along the park drive.",
+      "source": "Deansfa, Wikimedia Commons, CC BY-SA 4.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 4032,
+      "height": 3024,
+      "checkedAt": "2026-12-19T10:37:20.239Z"
     }
   ]
 }
