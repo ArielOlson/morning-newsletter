@@ -416,6 +416,18 @@
       "width": 4032,
       "height": 3024,
       "checkedAt": "2026-12-19T10:37:20.239Z"
+    },
+    {
+      "day": "2026-12-20",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/Central_Park%27s_Sheep%27s_Meadow.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park%27s_Sheep%27s_Meadow.jpg",
+      "alt": "A bare tree stands beside the snow-blanketed Sheep Meadow in Central Park as falling snow softens the distant trees.",
+      "source": "Rhockens, Wikimedia Commons, CC BY-SA 4.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 4256,
+      "height": 2832,
+      "checkedAt": "2026-12-20T10:36:56.217Z"
     }
   ]
 }
