@@ -428,6 +428,18 @@
       "width": 4256,
       "height": 2832,
       "checkedAt": "2026-12-20T10:36:56.217Z"
+    },
+    {
+      "day": "2026-12-21",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/9/96/Central_Park_under_snow,_NYC,_February_2010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_under_snow,_NYC,_February_2010.jpg",
+      "alt": "Snow-coated branches frame a quiet Central Park lake, a bench and distant buildings softened by winter light.",
+      "source": "Ralph Hockens, Wikimedia Commons, CC BY-SA 2.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0",
+      "width": 1908,
+      "height": 1272,
+      "checkedAt": "2026-12-21T10:40:07.969Z"
     }
   ]
 }
