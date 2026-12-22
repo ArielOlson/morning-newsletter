@@ -440,6 +440,18 @@
       "width": 1908,
       "height": 1272,
       "checkedAt": "2026-12-21T10:40:07.969Z"
+    },
+    {
+      "day": "2026-12-22",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Central_Park_sous_la_neige_NYC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_sous_la_neige_NYC.jpg",
+      "alt": "Snow-covered branches frame a quiet frozen Central Park lake at blue dusk, with the skyline beyond bare trees.",
+      "source": "Piero d’Houin (Triboulet), Wikimedia Commons, CC BY-SA 3.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 4256,
+      "height": 2832,
+      "checkedAt": "2026-12-22T10:38:52.978Z"
     }
   ]
 }
