@@ -464,6 +464,18 @@
       "width": 2048,
       "height": 1536,
       "checkedAt": "2026-12-23T10:36:49.008Z"
+    },
+    {
+      "day": "2026-12-24",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/25/Nueva_York%2C_Central_Park_%281981%29_07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nueva_York,_Central_Park_(1981)_07.jpg",
+      "alt": "Snow blankets the shore of the Lake beneath Bow Bridge, with bare trees and the Manhattan skyline against a blue winter sky.",
+      "source": "LBM1948, Wikimedia Commons, January 1981, CC BY-SA 4.0 (original, unmodified)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1041,
+      "height": 713,
+      "checkedAt": "2026-12-24T10:39:15Z"
     }
   ]
 }
