@@ -476,6 +476,18 @@
       "width": 1041,
       "height": 713,
       "checkedAt": "2026-12-24T10:39:15Z"
+    },
+    {
+      "day": "2026-12-25",
+      "availableThrough": "2027-02-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Winter_in_Central_Park.jpg",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Winter_in_Central_Park.jpg",
+      "source": "Taís Melillo, Wikimedia Commons, February 23, 2008. CC BY-SA 2.0, original unmodified photograph.",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "alt": "Snow covers the ground beneath a canopy of bare, snow-lined branches in Central Park.",
+      "width": 1277,
+      "height": 958,
+      "checkedAt": "2026-12-25T10:40:18Z"
     }
   ]
 }
