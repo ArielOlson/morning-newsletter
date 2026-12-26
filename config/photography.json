@@ -488,6 +488,18 @@
       "width": 1277,
       "height": 958,
       "checkedAt": "2026-12-25T10:40:18Z"
+    },
+    {
+      "day": "2026-12-26",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Central_Park_walkway_under_snow%2C_NYC%2C_February_2010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_walkway_under_snow,_NYC,_February_2010.jpg",
+      "source": "Ralph Hockens, Wikimedia Commons, February 21, 2010. CC BY-SA 2.0, original unmodified photograph.",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 1908,
+      "height": 1272,
+      "alt": "Snow-covered branches arch over a broad white path in Central Park.",
+      "checkedAt": "2026-12-26T10:38:06.000Z"
     }
   ]
 }
