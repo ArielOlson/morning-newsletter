@@ -253,18 +253,18 @@
       "where": "Brooklyn Botanic Garden · 990 Washington Avenue",
       "neighborhood": "Prospect Heights",
       "when": "Selected evenings Nov 20–Jan 3; timed entry.",
-      "cost": "Adult timed entry $39 off-peak or $44 peak. Anytime entry $59. Fees included. Daytime garden admission does not include Lightscape.",
+      "cost": "Adult tickets $39 off-peak or $44 peak. The garden lists lower prices on select value nights. Anytime entry $59. Fees included. Daytime admission is separate.",
       "what": "Follow the outdoor illuminated trail through the garden. Book the date and entry window you want and dress for a long walk outside; daytime garden admission does not include this event.",
       "url": "https://www.bbg.org/lightscape",
       "source": "bbg.org",
-      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
       "category": "Seasonal",
       "discovery": false,
       "priority": 80,
       "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-10/lightscape.jpg",
       "imageAlt": "Visitors walk beneath a tunnel of golden lights at Brooklyn Botanic Garden.",
       "imageSource": "https://www.bbg.org/img/uploads/lightscape/social_fb.jpg",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "imageCheckedAt": "2026-12-27T10:39:48.005Z"
     },
     {
       "id": "nyc:bronx-zoo-holiday-lights-2026",
@@ -770,19 +770,19 @@
       "source": "Gagosian / Art Fair",
       "where": "555 W. 24th Street",
       "neighborhood": "Chelsea",
-      "when": "Nov 12–Jan 23 · Tuesday–Saturday, 10 a.m.–6 p.m.",
+      "when": "Nov 12–Jan 23. Closed through Jan 2. Regular hours Tuesday–Saturday 10 a.m.–6 p.m., so the first regular opening after the break is Jan 5.",
       "cost": "Free gallery admission.",
       "what": "See Baselitz’s latest exhibition at the Chelsea gallery. A focused indoor art stop; check holiday closures before making the trip.",
       "image": "https://gagosian.com/media/images/exhibitions/2026/georg-baselitz-meine-schule/wOinYuB-38sL_300x300.jpg",
       "imageAlt": "An installation photograph from Georg Baselitz’s Meine Schule exhibition, courtesy Gagosian.",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
-      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "imageCheckedAt": "2026-12-27T10:39:47.982Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
       "category": "Around town",
       "discovery": true,
       "priority": 0,
       "supportingURL": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/",
       "supportingURLs": [
-        "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/"
+        "https://gagosian.com/locations/555-west-24th-street-new-york/"
       ]
     },
     {
@@ -825,8 +825,8 @@
       "supportingURL": "https://urbanspacemarkets.com/blogs/press/columbus-circle-union-square-holiday-shops-at-bryant-park-new-york-ny",
       "image": "https://urbanspacemarkets.com/cdn/shop/files/columubs.png?v=1767052707&width=1536",
       "imageAlt": "Snow-covered market stalls around the Maine Monument at Columbus Circle, in an organizer photograph from an earlier season.",
-      "checkedAt": "2026-12-19T10:39:43.915Z",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:47.872Z",
       "supportingURLs": [
         "https://urbanspacemarkets.com/"
       ]
@@ -849,8 +849,8 @@
       "url": "https://34thstreet.org/activities/herald-holiday-fair",
       "image": "https://34thstreet.org/images/cache/assets/uploads/images/general/Christmas-Carousel_2025-11-20_34th-Street-Partnership_146_sm-900x600.jpg",
       "imageAlt": "The illuminated double-decker Christmas Carousel beside Herald Square in a 2025 organizer photograph.",
-      "checkedAt": "2026-12-19T10:37:20.239Z",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:47.749Z"
     },
     {
       "source": "New Museum",
@@ -861,7 +861,7 @@
       "supportingURL": "https://www.newmuseum.org/visit/",
       "category": "Around town",
       "discovery": true,
-      "priority": 80,
+      "priority": -3000,
       "checkedAt": "2026-12-19T10:39:43.915Z",
       "id": "nyc:newmuseum-bowery-devils-mile-2026",
       "recommendationKey": "newmuseum-bowery-devils-mile-2026",
@@ -917,14 +917,14 @@
       "what": "Infrared videos, holographic projections and a moving soundscape turn MoMA’s Studio into an installation about how imaging technologies shape perception. The card photograph is the artist’s work-in-progress view, not the completed installation.",
       "where": "MoMA · 11 West 53rd Street · Floor 4, Kravis Studio",
       "neighborhood": "Midtown",
-      "when": "Through February 15. Daily 10:30 a.m.–5:30 p.m., Fridays until 8:30 p.m. Closed Christmas Day.",
+      "when": "Through Feb 15. Holiday hours Dec 26–31 are 9:30 a.m.–7 p.m. and Jan 1 until 8:30 p.m. Regular hours are 10:30 a.m.–5:30 p.m., Fridays until 8:30 p.m.",
       "cost": "$30 adult admission, including special exhibitions. New York State residents can reserve free Friday tickets for 5:30–8:30 p.m.",
       "source": "The Museum of Modern Art",
       "url": "https://press.moma.org/film-media/na-mira-no-smoking/",
       "image": "https://www.moma.org/d/assets/W1siZiIsIjIwMjYvMTAvMjIvMXkzY2diZTJhZF9OT19TTU9LSU5HX3dvcmtfaW5fcHJvZ3Jlc3Nfdmlldy5qcGciXSxbInAiLCJjb252ZXJ0IiwiLXF1YWxpdHkgOTAgLXJlc2l6ZSAyMDAweDY2N14gLWdyYXZpdHkgU291dGggLWNyb3AgMjAwMHg2NjcrMCs4MCJdXQ/NO-SMOKING-work-in-progress-view.jpg?sha=c1d10e5643f901a0",
       "imageAlt": "A wheeled black monitor in a sunlit studio in Na Mira’s 2026 work-in-progress photograph for NO SMOKING; courtesy the artist.",
-      "checkedAt": "2026-12-19T10:39:43.915Z",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:47.202Z"
     },
     {
       "id": "nyc:frick-kent-monkman-2026",
@@ -1021,7 +1021,7 @@
       "priority": 80,
       "cost": "$20 general admission. Pay what you wish only on the first Wednesday of the month, 5–8 p.m., with tickets obtained in person; regular admission is paid.",
       "supportingURL": "https://madmuseum.org/visit",
-      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
       "id": "nyc:mad-nike-form-follows-motion-2026",
       "recommendationKey": "mad-nike-form-follows-motion-2026",
       "title": "Nike: Form Follows Motion",
@@ -1032,7 +1032,7 @@
       "url": "https://madmuseum.org/exhibition/nike-form-follows-motion",
       "image": "https://madmuseum.org/sites/default/files/styles/page_hero/public/2026/09/nike-web-hero.jpg",
       "imageAlt": "Sportswear on suspended mannequins and shoes in blue-lit display cases inside Nike: Form Follows Motion at the Museum of Arts and Design.",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "imageCheckedAt": "2026-12-27T10:39:47.661Z"
     },
     {
       "source": "Museum of Arts and Design",
@@ -1043,7 +1043,7 @@
       "priority": 80,
       "cost": "$20 general admission. Pay what you wish only on the first Wednesday of the month, 5–8 p.m., with tickets obtained in person; regular admission is paid.",
       "supportingURL": "https://madmuseum.org/visit",
-      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
       "id": "nyc:mad-alice-riehl-florilegium-2026",
       "recommendationKey": "mad-alice-riehl-florilegium-2026",
       "title": "Alice Riehl’s Porcelain Florilegium",
@@ -1054,7 +1054,7 @@
       "url": "https://madmuseum.org/exhibition/alice-riehls-porcelain-florilegium",
       "image": "https://madmuseum.org/sites/default/files/styles/page_hero/public/2026/11/Riehl-exhibition-hero-replacement.jpg",
       "imageAlt": "Botanical porcelain murals across white and dark gallery walls, with drawing tables below, in Alice Riehl’s Porcelain Florilegium at MAD.",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "imageCheckedAt": "2026-12-27T10:39:47.601Z"
     },
     {
       "id": "nyc:noguchi-no-ordinary-light-akari-75-2026",
@@ -1162,7 +1162,7 @@
       "what": "Pinney’s photographs of Chicago public-school students explore adolescence, identity and community. This focused presentation occupies ICP’s ground-floor Incubator Space, which is free to enter separately from the ticketed galleries.",
       "where": "International Center of Photography, Incubator Space · 84 Ludlow Street",
       "neighborhood": "Lower East Side",
-      "when": "Oct 22–Jan 11. Visit during the ground-floor café and museum hours listed by ICP.",
+      "when": "Oct 22–Jan 11. Museum hours are 10:30 a.m.–6:30 p.m. daily, Thursdays until 8 p.m. Closes at 3 p.m. Dec 31 and closed Jan 1. Check café hours for ground-floor access.",
       "cost": "Free admission to the ground-floor Incubator Space; upstairs exhibitions require separate admission.",
       "source": "International Center of Photography",
       "url": "https://www.icp.org/exhibitions/icp-incubator-space-melissa-ann-pinney-what%E2%80%99s-ms-pinney-doing-here",
@@ -1171,8 +1171,8 @@
       "supportingURLs": [
         "https://www.icp.org/visit"
       ],
-      "checkedAt": "2026-12-19T10:40:07.716Z",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:47.070Z"
     },
     {
       "id": "nyc:jewish-museum-sacred-splendor-2026",
@@ -1271,10 +1271,10 @@
       ],
       "imageAlt": "The museum’s reproduction of Frederic Church’s Palm Trees, June 1865, showing palms on a Jamaican hillside.",
       "image": "https://www.cooperhewitt.org/wp-content/uploads/2026/10/Frederic_Church_WebBanner.jpg",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
+      "imageCheckedAt": "2026-12-27T10:39:47.212Z",
       "imageWidth": 2000,
       "imageHeight": 1000,
-      "checkedAt": "2026-12-19T10:39:43.915Z"
+      "checkedAt": "2026-12-27T10:43:18.328Z"
     },
     {
       "id": "nyc:mad-jessica-lichtenstein-rewilding-2026",
@@ -1540,8 +1540,8 @@
       "category": "Around town",
       "discovery": true,
       "priority": -1000,
-      "checkedAt": "2026-12-26T10:38:06.000Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:48.533Z"
     },
     {
       "id": "nyc:dia-eliane-radigue-states-of-listening-2026",
@@ -1676,7 +1676,7 @@
       "startDate": "2026-10-30",
       "endDate": "2027-01-03",
       "category": "Pop-ups",
-      "priority": 92,
+      "priority": -3000,
       "source": "Brooklyn Made",
       "url": "https://brooklynmadestore.com/pages/macys-holiday-square",
       "where": "Macy’s Herald Square · 151 West 34th Street",
@@ -1693,23 +1693,24 @@
       "id": "nyc:queens-farm-winter-lantern-festival-2026",
       "title": "Winter Lantern Festival at Queens County Farm",
       "startDate": "2026-11-19",
-      "endDate": "2027-01-03",
+      "endDate": "2027-01-17",
       "category": "Seasonal",
       "priority": 95,
       "source": "Winter Lantern Festival",
       "url": "https://winterlanternfestival.com/queens/",
       "where": "Queens County Farm Museum · 73-50 Little Neck Parkway",
       "neighborhood": "Glen Oaks",
-      "when": "Selected evenings through January 3. Book an available entry time.",
+      "when": "Dec 27–Jan 3 and Jan 7–10 are listed on the farm calendar, with additional dates including Jan 17. Entry from 5 p.m. The festival lists last entry at 8:30 p.m. Check your timed ticket.",
       "cost": "The Queens County Farm calendar lists $18–$25; current timed-ticket prices and fees vary. Children under 3 free.",
       "what": "Walk among illuminated sculptures in the historic farm’s outdoor fields. The route is outside, with performances in tents, so dress for the evening temperature.",
       "image": "https://winterlanternfestival.com/_astro/exp-01_jypwf7_Z1Dd9r2.webp",
       "imageAlt": "Large glowing lantern displays on the festival’s nighttime route.",
-      "checkedAt": "2026-12-19T10:39:43.915Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
       "supportingURLs": [
-        "https://www.queensfarm.org/event/illuminate-the-farm-35/"
+        "https://www.queensfarm.org/events-calendar/tag/events/list/",
+        "https://www.queensfarm.org/event/illuminate-the-farm-42/"
       ],
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "imageCheckedAt": "2026-12-27T10:39:47.318Z"
     },
     {
       "id": "nyc:dyker-heights-christmas-lights-2026",
@@ -1724,13 +1725,13 @@
       "neighborhood": "Dyker Heights",
       "when": "Late November to early January, after dusk. Each household sets its own lighting hours.",
       "cost": "Free on public sidewalks. Optional guided tours are available at ticketed prices.",
-      "what": "Walk the neighborhood to see the elaborate lights residents put up each winter. Mid-December has many displays lit, and you can choose a shorter route on a cold night. Respect driveways and private property.",
+      "what": "Walk the neighborhood for houses decorated with glowing figures, garlands and elaborate light displays. Choose a short route on a cold evening and stick to the public sidewalks.",
       "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Dyker_Heights_Christmas_Lights_December_2015_%281%29.jpg",
       "imageAlt": "A Dyker Heights house with bright white lights, a tall toy soldier and a Santa figure in an earlier season. Photo by HeatherMarieKosur via Wikimedia Commons.",
-      "checkedAt": "2026-12-19T10:40:07.716Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
       "imageSource": "https://commons.wikimedia.org/wiki/File:Dyker_Heights_Christmas_Lights_December_2015_(1).jpg",
       "imageLicense": "CC BY-SA 4.0",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z"
+      "imageCheckedAt": "2026-12-27T10:39:47.467Z"
     },
     {
       "id": "nyc:roller-rabbit-grand-central-2026",
@@ -1956,8 +1957,8 @@
       ],
       "image": "https://www.nywaterway.com/UserFiles/Images/2026/HolidayCruises/HolidayLights_Cruise2.jpg",
       "imageAlt": "NY Waterway's holiday cruise promotional photograph of passengers on deck with the illuminated Manhattan skyline.",
-      "imageCheckedAt": "2026-12-19T10:39:43.915Z",
-      "checkedAt": "2026-12-19T10:37:20.239Z",
+      "imageCheckedAt": "2026-12-27T10:39:47.025Z",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
       "priority": 355
     },
     {
@@ -2046,30 +2047,6 @@
         "https://www.wavehill.org/visit"
       ],
       "recommendationKey": "wavehill-winter-garden-conservatory-walk-2026",
-      "discovery": false,
-      "priority": 700,
-      "checkedAt": "2026-12-21T10:40:07.969Z",
-      "imageCheckedAt": "2026-12-21T10:40:07.969Z"
-    },
-    {
-      "id": "nyc:champian-fulton-birdland-christmas-2026",
-      "title": "Christmas with Champian Fulton",
-      "startDate": "2026-12-22",
-      "endDate": "2026-12-25",
-      "when": "Dec 22–25, 5:30, 8:30 and 10:30 p.m.; Dec 24 and 25 shows were sold out when checked.",
-      "where": "Birdland Jazz Club, 315 West 44th Street",
-      "neighborhood": "Theater District",
-      "cost": "Listed seats $45.76–$56.06 plus $20 food or beverage minimum per person per set; check ticket availability.",
-      "what": "Jazz vocalist and pianist Champian Fulton plays with an alto saxophone and clarinet player, bassist and drummer. Look first at December 22 and 23 for available seats.",
-      "url": "https://www.birdlandjazz.com/tm-event/christmas-with-champian-fulton/",
-      "source": "Birdland Jazz Club",
-      "image": "https://i.ticketweb.com/i/00/13/60/90/83_Edp.jpg?v=3",
-      "imageAlt": "Champian Fulton smiling amid colorful confetti.",
-      "category": "Seasonal",
-      "supportingURLs": [
-        "https://www.birdlandjazz.com/faq/"
-      ],
-      "recommendationKey": "champian-fulton-birdland-christmas-2026",
       "discovery": false,
       "priority": 700,
       "checkedAt": "2026-12-21T10:40:07.969Z",
@@ -2482,27 +2459,6 @@
       "imageSource": "https://movingimage.org/wp-content/uploads/2021/05/Muppet_Christmas_Carol__1992_8_Photofest_lowres-OATu8R.tmp_.jpg"
     },
     {
-      "id": "nyc:metrograph-carol-35mm-holiday-2026",
-      "title": "Carol in 35mm at Metrograph",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-25",
-      "when": "Dec 24 at 7:15 p.m.; Dec 25 at 2:45 p.m.",
-      "where": "Metrograph · 7 Ludlow Street",
-      "neighborhood": "Lower East Side",
-      "cost": "$20 general admission; members $12.",
-      "what": "A holiday screening of Todd Haynes’s 1950s-set romance, starring Cate Blanchett and Rooney Mara, on 35mm.",
-      "source": "Metrograph",
-      "url": "https://metrograph.com/film/9999000056-carol-35mm/",
-      "image": "https://metrograph.com/wp-content/uploads/2025/11/CAROL_9.jpeg",
-      "imageAlt": "Film still from Carol",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 25,
-      "checkedAt": "2026-12-23T10:38:00.591Z",
-      "recommendationKey": "metrograph-carol-35mm-holiday-2026",
-      "imageCheckedAt": "2026-12-23T10:41:58.012Z"
-    },
-    {
       "id": "nyc:mcny-elf-movie-night-2026",
       "title": "Elf with hot cocoa at MCNY",
       "startDate": "2026-12-30",
@@ -2673,27 +2629,6 @@
       "imageCheckedAt": "2026-12-23T10:41:58.012Z"
     },
     {
-      "id": "nyc:clove-lakes-holiday-campfire-2026",
-      "recommendationKey": "clove-lakes-holiday-campfire-2026",
-      "title": "A holiday campfire in Clove Lakes Park",
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
-      "when": "Dec 26, 11 a.m.–12:30 p.m.",
-      "where": "Clove Lakes Park · Potter Avenue and Royal Oak Road",
-      "neighborhood": "Staten Island · West Brighton",
-      "what": "Join the Urban Park Rangers for stories by the fire. Dress warmly and check the city listing for weather changes.",
-      "url": "https://www.nyc.gov/main/events?id=1371296&permalinkName=gather-around-the-holiday-campfire&sequence=1",
-      "image": "https://images.ctfassets.net/1aemqu6a6t65/7gMLgp8PiAkQwrexlxtkCx/1886e7db579de53b82ec7027c5749098/10_11_09__clovelakeicerink_011?w=900",
-      "imageAlt": "The ice rink entrance at Clove Lakes Park, pictured by NYC Tourism + Conventions.",
-      "discovery": false,
-      "category": "Seasonal",
-      "cost": "Free ranger program. Transit is extra.",
-      "checkedAt": "2026-12-24T10:39:15Z",
-      "source": "NYC Parks · Urban Park Rangers",
-      "imageSource": "https://www.nyctourism.com/attractions/clove-lakes-park/",
-      "priority": 350
-    },
-    {
       "id": "nyc:central-park-new-years-hike-2027",
       "recommendationKey": "central-park-new-years-hike-2027",
       "title": "A New Year’s Day hike through Central Park",
@@ -2858,26 +2793,6 @@
       "imageSource": "https://www.nyctourism.com/attractions/american-museum-of-natural-history/"
     },
     {
-      "id": "nyc:rockefeller-christmas-tree-2026",
-      "recommendationKey": "rockefeller-christmas-tree-2026",
-      "title": "Christmas Day at the Rockefeller Center tree",
-      "startDate": "2026-12-25",
-      "endDate": "2026-12-25",
-      "when": "Dec 25, lit for 24 hours. Regular viewing resumes daily from 5 a.m. to 1 a.m. through mid-January.",
-      "where": "Rockefeller Plaza · West 49th and 50th Streets",
-      "neighborhood": "Midtown",
-      "what": "The 76-foot Norway spruce stays lit all Christmas Day. Walk through the Channel Gardens from Fifth Avenue for a view of the star above the plaza.",
-      "cost": "Free from the plaza. Skating and observation deck tickets cost extra.",
-      "source": "Rockefeller Center",
-      "imageAlt": "The lit tree and skating rink at Rockefeller Plaza seen from above.",
-      "checkedAt": "2026-12-25T10:40:18Z",
-      "priority": 350,
-      "discovery": false,
-      "category": "Seasonal",
-      "url": "https://www.rockefellercenter.com/holidays/rockefeller-center-christmas-tree/",
-      "image": "https://cdn.sanity.io/images/bs9rmafh/ecomm-main/bf3437a7b9efc75a7b32608d841771e154d2358d-1888x942.png?w=1000"
-    },
-    {
       "id": "nyc:saks-fifth-avenue-holiday-lights-2026",
       "recommendationKey": "saks-fifth-avenue-holiday-lights-2026",
       "title": "The Saks light show from the Channel Gardens",
@@ -2953,6 +2868,155 @@
       "priority": 125,
       "discovery": false,
       "checkedAt": "2026-12-26T10:38:06.000Z"
+    },
+    {
+      "id": "nyc:winter-birding-central-park-2027",
+      "title": "Winter birding from Belvedere Castle",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-09",
+      "when": "Jan 2 and 9 at 10 a.m. in the upcoming two weeks. Allow 90 minutes.",
+      "cost": "Ticketed walk. The Conservancy’s public listing leaves the price to booking.",
+      "source": "Central Park Conservancy",
+      "where": "Belvedere Castle, mid-park at 79th Street",
+      "neighborhood": "Central Park",
+      "what": "Look for blue jays, cardinals and waterfowl with a guide. Bring binoculars or borrow a pair. The Conservancy supplies hand warmers.",
+      "imageAlt": "A blue jay perched on a bare branch in Central Park.",
+      "image": "https://d2wsrtli9cxkek.cloudfront.net/media/images/Loch_Bird_20210207_5905.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=630&q=82&w=1200&s=9fa3d661ab09f697107bc65ba3614c6f",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:49.695Z",
+      "url": "https://www.centralparknyc.org/activities/tours/winter-birding",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 180
+    },
+    {
+      "id": "nyc:ramble-woodland-walk-2026",
+      "title": "A winter woodland walk through the Ramble",
+      "startDate": "2026-12-27",
+      "endDate": "2027-01-10",
+      "when": "Dec 27 and Jan 3, 8 and 10 at 10 a.m. in the upcoming two weeks. Allow one hour.",
+      "cost": "Ticketed tour. Check the price and available spots when booking.",
+      "source": "Central Park Conservancy",
+      "where": "Belvedere Castle, mid-park at 79th Street",
+      "neighborhood": "Central Park",
+      "what": "Follow the winding paths and streams of the Ramble on a guided walk of just under a mile. Expect uneven ground, stairs and a few slopes.",
+      "imageAlt": "A stream and snow-dusted trees in the Ramble.",
+      "image": "https://d2wsrtli9cxkek.cloudfront.net/media/images/Ramble_Snow_20241221_23.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=630&q=82&w=1200&s=92f6b6c47c940a6aea69d57be209ab02",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:49.723Z",
+      "url": "https://www.centralparknyc.org/activities/tours/the-ramble-tour",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 180
+    },
+    {
+      "id": "nyc:roebling-rink-2026",
+      "title": "Skate beneath the Brooklyn Bridge at Roebling Rink",
+      "startDate": "2026-11-14",
+      "endDate": "2027-01-31",
+      "when": "Daily through Jan 31. Regular hours Mon–Thu 1:30–9:30 p.m., Fri 12:30–10 p.m. and weekends 10:30 a.m.–10 p.m. Check holiday sessions.",
+      "cost": "NYC residents $16 plus $8 for rentals. Other visitors $20 plus $12 for rentals. Fees included.",
+      "source": "Brooklyn Bridge Park",
+      "where": "Emily Warren Roebling Plaza",
+      "neighborhood": "DUMBO",
+      "what": "Book a 90-minute session for up to an hour on the ice. An evening slot gives you views of the Manhattan skyline after dark.",
+      "imageAlt": "Skaters beneath strings of lights at Roebling Rink. Photo by Will Ragozzino.",
+      "image": "https://brooklynbridgepark.org/wp-content/uploads/2026/10/BBP-Roebling-Rink-Will-Ragozzino-87-scaled.jpg",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:42:07.189Z",
+      "url": "https://brooklynbridgepark.org/things-to-do/ice-skating/",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 180,
+      "supportingURLs": [
+        "https://brooklynbridgepark.org/press-releases/ice-skating-season-at-roebling-rink-at-brooklyn-bridge-park-returns-november-14/"
+      ]
+    },
+    {
+      "id": "nyc:birdland-marilyn-maye-holiday-2026",
+      "title": "Marilyn Maye at Birdland Theater",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-03",
+      "when": "Dec 30 and Jan 1–3 at 7 and 9:30 p.m. Dec 31 at 7:30 and 11 p.m. The late New Year’s Eve show has ended online sales.",
+      "cost": "Regular shows $45.76–$66.36. Dec 31 early show $107.56–$159.06. Add a $20 food or drink minimum per person.",
+      "source": "Birdland Jazz Club & Theater",
+      "where": "Birdland Theater, 315 W 44th Street",
+      "neighborhood": "Theater District",
+      "what": "Hear the cabaret singer in Birdland’s downstairs theater. The January shows offer a lower-priced way to catch the same performer after the holiday.",
+      "imageAlt": "Marilyn Maye in a black evening dress against a purple curtain.",
+      "image": "https://i.ticketweb.com/i/00/13/61/00/43_Original.jpg?v=7",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:49.941Z",
+      "url": "https://www.birdlandjazz.com/tm-attraction/marilyn-maye/",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 180,
+      "supportingURLs": [
+        "https://www.birdlandjazz.com/faq/"
+      ]
+    },
+    {
+      "id": "nyc:birdland-big-band-emma-smith-2026",
+      "title": "Birdland Big Band with Emma Smith",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-02",
+      "when": "Dec 30 at 10:30 p.m., Dec 31 at 7 p.m., Jan 1 at 5:30 and 10:30 p.m. and Jan 2 at 5:30, 8:30 and 10:30 p.m. These sets showed tickets at check time.",
+      "cost": "Dec 31 early set $107.56 plus a $20 food or drink minimum. Other listed sets $45.76–$56.06 plus the minimum.",
+      "source": "Birdland Jazz Club & Theater",
+      "where": "Birdland Jazz Club, 315 W 44th Street",
+      "neighborhood": "Theater District",
+      "what": "The big band shares the stage with jazz vocalist Emma Smith. The early New Year’s Eve set starts at 7 p.m. and leaves time for a separate midnight celebration.",
+      "imageAlt": "A black-and-white group photograph of the Birdland Big Band.",
+      "image": "https://i.ticketweb.com/i/00/13/72/57/93_Original.jpg?v=1",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:50.024Z",
+      "url": "https://www.birdlandjazz.com/tm-attraction/birdland-big-band/",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 180,
+      "supportingURLs": [
+        "https://www.birdlandjazz.com/faq/"
+      ]
+    },
+    {
+      "id": "nyc:54-below-lee-roy-reams-2026",
+      "title": "Lee Roy Reams remembers Jerry Herman",
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-28",
+      "when": "Dec 27 and 28 at 7 p.m. Doors open at 5:30 p.m. The second show also streams online.",
+      "cost": "Standard online seats $58–$69 with fees, plus a $25 food and beverage minimum. Premium seats cost more.",
+      "source": "54 Below",
+      "where": "54 Below, 254 W 54th Street, cellar",
+      "neighborhood": "Theater District",
+      "what": "Reams pairs songs from Jerry Herman’s Broadway shows with stories from their collaboration, including his years in Hello, Dolly!",
+      "imageAlt": "Lee Roy Reams and Jerry Herman in formal evening wear.",
+      "image": "https://54below-media.nyc3.digitaloceanspaces.com/app/uploads/2025/12/Lee-Roy-Reams-Show-Image-1024x576.webp",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:50.073Z",
+      "url": "https://54below.org/events/lee-roy-reams-my-best-of-times-with-jerry-herman/",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 180
+    },
+    {
+      "id": "nyc:city-winery-fab-faux-white-album-2026",
+      "title": "The Fab Faux at City Winery",
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "when": "Dec 27 at 7:30 p.m. Doors open at 6 p.m.",
+      "cost": "Paid concert. The venue flags low ticket availability and shows seat prices at booking.",
+      "source": "City Winery New York",
+      "where": "City Winery Main Stage, Pier 57, 25 Eleventh Avenue",
+      "neighborhood": "Chelsea",
+      "what": "The Beatles tribute band opens its holiday run with selections from the White Album. Check availability before heading to the pier.",
+      "imageAlt": "The Fab Faux band members against a red background.",
+      "image": "https://s3.eu-central-1.amazonaws.com/yt-s3/5479ab81-483f-4d19-b9e3-538a47f58595.jpg",
+      "checkedAt": "2026-12-27T10:43:18.328Z",
+      "imageCheckedAt": "2026-12-27T10:39:57.536Z",
+      "url": "https://tickets.citywinery.com/event/the-fab-faux-3a0epv",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 180
     }
   ]
 }
