@@ -512,6 +512,18 @@
       "width": 800,
       "height": 600,
       "checkedAt": "2026-12-27T10:39:50.161Z"
+    },
+    {
+      "day": "2026-12-28",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Prospect_Park_snow_January_25_storm_2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Prospect_Park_snow_January_25_storm_2026.jpg",
+      "alt": "A snow-covered bench and a black lamppost stand beneath bare trees in Prospect Park.",
+      "source": "Wil540 art, Wikimedia Commons, January 25, 2026. CC BY 4.0, original unmodified photograph.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 4032,
+      "height": 3024,
+      "checkedAt": "2026-12-28T10:40:36.096Z"
     }
   ]
 }
