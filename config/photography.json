@@ -524,6 +524,18 @@
       "width": 4032,
       "height": 3024,
       "checkedAt": "2026-12-28T10:40:36.096Z"
+    },
+    {
+      "day": "2026-12-29",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/7/75/Central_Park_during_the_New_York_City_Snow_February_2026_Featuring_Tavern_on_the_Green.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_during_the_New_York_City_Snow_February_2026_Featuring_Tavern_on_the_Green.jpg",
+      "alt": "Snow falls on the trees in Central Park beside Tavern on the Green, whose red entrance reflects in the wet pavement.",
+      "source": "Colleen Sturtevant, Wikimedia Commons, February 22, 2026. CC BY-SA 4.0, original unmodified photograph.",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 2048,
+      "height": 1365,
+      "checkedAt": "2026-12-29T10:39:07.954Z"
     }
   ]
 }

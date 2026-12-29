@@ -472,11 +472,11 @@
       "what": "More than 120 works trace Lee Krasner’s and Jackson Pollock’s careers together, giving each artist room beyond the usual shorthand. Allow time for the exhibition and bring accepted proof for resident admission.",
       "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-12/events-04.jpg",
       "imageAlt": "The Metropolitan Museum of Art, in the museum’s visitor photograph.",
-      "checkedAt": "2026-12-21T10:43:16.219Z",
+      "checkedAt": "2026-12-29T10:42:54.141Z",
       "priority": 0,
       "costSource": "https://www.metmuseum.org/plan-your-visit",
       "imageSource": "https://cdn.sanity.io/images/cctd4ker/production/cca3f8a98beb107f9c647bb946bbbe3b6740b6ed-3200x1800.jpg?auto=format&fit=clip&q=75&w=1200",
-      "imageCheckedAt": "2026-11-26T11:53:40.167Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z",
       "canonicalExhibitionURL": "https://www.metmuseum.org/exhibitions/krasner-and-pollock-past-continuous",
       "supportingURLs": [
         "https://www.metmuseum.org/plan-your-visit",
@@ -513,8 +513,8 @@
       "source": "Summoners Ensemble Theatre / TheaterMania ticket listing",
       "startDate": "2026-11-24",
       "endDate": "2027-01-03",
-      "when": "Selected performances through January 3. Allow 70 minutes and confirm the exact performance when booking.",
-      "cost": "$50–$130; optional reception costs $35 extra",
+      "when": "Dec 29–30 at 7 p.m., Dec 31 at 6 and 8:30 p.m., Jan 1–2 at 7 p.m. and Jan 3 at 6 p.m. Allow 70 minutes.",
+      "cost": "Ticket prices vary by performance. The optional reception costs $35 on Dec 31 at 7:30 p.m. and Jan 1 at 6 p.m.",
       "neighborhood": "NoHo",
       "where": "Merchant’s House Museum · 29 E 4th Street",
       "what": "John Kevin Jones and Vince Gatton alternate as Dickens in a solo telling drawn from his own script. The small 1832 house’s double parlor supplies the setting. Doors open 30 minutes before the performance; check the exact performance when booking.",
@@ -522,10 +522,13 @@
       "discovery": false,
       "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-13/events-00.jpg",
       "imageAlt": "John Kevin Jones and Vince Gatton in the producer’s cast photograph",
-      "checkedAt": "2026-12-21T10:43:16.219Z",
+      "checkedAt": "2026-12-29T10:42:54.141Z",
       "priority": 90,
       "imageSource": "https://www.summonersensemble.org/uploads/7/9/0/0/79003810/2025gatton-jones.jpg",
-      "imageCheckedAt": "2026-11-13T12:46:52.184958+00:00"
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z",
+      "supportingURLs": [
+        "https://www.summonersensemble.org/a-christmas-carol-at-the-merchantrsquos-house-schedule.html"
+      ]
     },
     {
       "id": "nyc:pac-christmas-carol-2026",
@@ -923,8 +926,8 @@
       "url": "https://www.frick.org/exhibitions/monkman",
       "image": "https://www.frick.org/sites/default/files/styles/responsive_750w/public/card/2022/tfc-fifthavegarden-512x341-filter75-q891.jpg.webp?itok=EgJexCXi",
       "imageAlt": "The Frick Collection’s limestone facade and formal garden; official venue photograph.",
-      "checkedAt": "2026-12-21T10:43:16.219Z",
-      "imageCheckedAt": "2026-11-25T22:28:56.300Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:posterhouse-sculpting-sound-2026",
@@ -944,8 +947,8 @@
       "url": "https://posterhouse.org/exhibition/sculpting-sound-gunther-kiesers-music-posters/",
       "image": "https://posterhouse.org/wp-content/uploads/2022/02/190917_PosterHouse_3093_R.jpg",
       "imageAlt": "Poster House’s illuminated 23rd Street storefront at dusk, with visitors on the sidewalk; official venue photograph.",
-      "checkedAt": "2026-12-21T10:43:16.219Z",
-      "imageCheckedAt": "2026-11-25T22:28:56.300Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:morgan-rembrandts-lions-2026",
@@ -1506,7 +1509,7 @@
       "title": "Éliane Radigue: States of Listening",
       "startDate": "2026-12-04",
       "endDate": "2027-02-13",
-      "when": "Dec 4–Feb 13 · check Dia Chelsea hours; concerts are separate",
+      "when": "Through Feb 13. Wednesday–Saturday noon–6 p.m. Closed Dec 31 and Jan 1.",
       "where": "Dia Chelsea · 537 West 22nd Street",
       "neighborhood": "Chelsea",
       "cost": "Free gallery admission; check separate concert booking",
@@ -1518,7 +1521,11 @@
       "category": "Around town",
       "discovery": true,
       "priority": 70,
-      "checkedAt": "2026-12-21T10:43:16.219Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "supportingURLs": [
+        "https://www.diaart.org/visit/visit-our-locations-sites/dia-chelsea-new-york-united-states"
+      ],
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:pace-elmgreen-dragset-transition-2026",
@@ -1700,16 +1707,16 @@
       "url": "https://rollerrabbit.com/pages/our-stores",
       "what": "Browse limited-edition holiday pajamas and prints at Roller Rabbit’s temporary Grand Central shop.",
       "where": "Graybar Passage, Grand Central Terminal, 89 East 42nd Street",
-      "when": "Weekdays 11 a.m.–7 p.m., Saturday 10 a.m.–6 p.m., Sunday 11 a.m.–5 p.m. Dec. 24 opens 9 a.m.–3 p.m. and Dec. 25 is closed.",
+      "when": "Through Dec 31. Monday–Friday 11 a.m.–7 p.m., Saturday 10 a.m.–6 p.m. and Sunday 11 a.m.–5 p.m.",
       "cost": "Free to browse. Merchandise priced separately.",
       "neighborhood": "Midtown East",
       "image": "https://rollerrabbit.com/cdn/shop/files/20260805_RR_FALL-HOLIDAY_DECK-THE-HALLS-PAJAMA_008.jpg?width=1000",
       "imageAlt": "Roller Rabbit’s Deck the Halls holiday pajamas in a brand photograph.",
       "category": "Pop-ups",
-      "checkedAt": "2026-12-21T10:43:16.219Z",
+      "checkedAt": "2026-12-29T10:42:54.141Z",
       "priority": 55,
       "imageSource": "https://rollerrabbit.com/products/deck-the-halls-pajamas",
-      "imageCheckedAt": "2026-12-13T10:40:38.502Z"
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:balloon-museum-holiday-daydream-2026",
@@ -1960,15 +1967,15 @@
       "recommendationKey": "wreath-interpretations-arsenal-2026",
       "discovery": false,
       "priority": 700,
-      "checkedAt": "2026-12-21T10:40:07.969Z",
-      "imageCheckedAt": "2026-12-21T10:40:07.969Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:wavehill-winter-garden-conservatory-walk-2026",
       "title": "Winter garden and conservatory walk at Wave Hill",
       "startDate": "2026-12-27",
       "endDate": "2027-02-28",
-      "when": "Sundays at 1 p.m.; 30–45 minutes",
+      "when": "Sundays at 1 p.m. through Feb 28. The walk lasts 30 minutes.",
       "where": "Meet at Perkins Visitor Center, Wave Hill",
       "neighborhood": "Riverdale, Bronx",
       "cost": "Included in regular grounds admission ($10 adult); no advance registration required.",
@@ -1984,30 +1991,8 @@
       "recommendationKey": "wavehill-winter-garden-conservatory-walk-2026",
       "discovery": false,
       "priority": 700,
-      "checkedAt": "2026-12-21T10:40:07.969Z",
-      "imageCheckedAt": "2026-12-21T10:40:07.969Z"
-    },
-    {
-      "id": "nyc:holidays-of-hope-54below-2026",
-      "title": "Holidays of Hope: a Christmas charity cabaret",
-      "startDate": "2026-12-28",
-      "endDate": "2026-12-28",
-      "when": "Dec 28 at 9:30 p.m.; doors 9 p.m.",
-      "where": "54 Below, 254 West 54th Street",
-      "neighborhood": "Theater District",
-      "cost": "Standard tickets $19.50–$41.50 including listed fees; $25 food and beverage minimum, plus stated order charges.",
-      "what": "A group of musical theater performers sings holiday favorites. A portion of the proceeds benefits Animal Care Centers of NYC.",
-      "url": "https://54below.org/events/5th-annual-holidays-of-hope-a-christmas-charity-concert/",
-      "source": "54 Below",
-      "image": "https://54below-media.nyc3.digitaloceanspaces.com/app/uploads/2026/11/Jordan-Atha.webp",
-      "imageAlt": "Portrait of Jordan Atha, one of the featured performers.",
-      "category": "Seasonal",
-      "supportingURLs": [],
-      "recommendationKey": "holidays-of-hope-54below-2026",
-      "discovery": false,
-      "priority": 700,
-      "checkedAt": "2026-12-21T10:40:07.969Z",
-      "imageCheckedAt": "2026-12-21T10:40:07.969Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:christmas-in-new-york-54below-2026",
@@ -2017,7 +2002,7 @@
       "when": "Dec 30 at 7 p.m.; doors 5:30 p.m.",
       "where": "54 Below, 254 West 54th Street",
       "neighborhood": "Theater District",
-      "cost": "Standard seats $25–$63.50; limited subsidized tickets listed at $18. $25 food and beverage minimum and listed checkout fees apply.",
+      "cost": "Standard seats $25–$63.50, subsidized seats $18 if available. Add a $25 food and drink minimum, 10% order fee and $3 facility fee. Venue purchases cost $6 more.",
       "what": "Broadway performers and emerging talent sing Christmas standards and favorite songs in the cabaret’s third annual production.",
       "url": "https://54below.org/events/christmas-in-new-york-an-evening-of-holiday-joy-volume-3/",
       "source": "54 Below",
@@ -2028,15 +2013,15 @@
       "recommendationKey": "christmas-in-new-york-54below-2026",
       "discovery": false,
       "priority": 700,
-      "checkedAt": "2026-12-21T10:40:07.969Z",
-      "imageCheckedAt": "2026-12-21T10:40:07.969Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:amnh-for-the-win-sports-2026",
       "title": "For the Win: Objects of Sports Excellence",
       "startDate": "2026-05-18",
       "endDate": "2027-01-03",
-      "when": "Daily 10 a.m.–5:30 p.m.; closed Dec 25; extended hours Dec 26–30",
+      "when": "Through Jan 3. Dec 29–30 from 9 a.m. to 8 p.m. and Jan 2 from 10 a.m. to 8 p.m. Regular hours 10 a.m.–5:30 p.m.",
       "where": "AMNH, Meister Gallery, Central Park West at 79th Street",
       "neighborhood": "Upper West Side",
       "cost": "Included with general admission; $37 nonresident adults. New York State residents pay what they wish with ID.",
@@ -2044,7 +2029,7 @@
       "url": "https://www.amnh.org/exhibitions/for-the-win?sourcenumber=76773",
       "source": "American Museum of Natural History",
       "image": "https://www.amnh.org/var/ezflow_site/storage/images/media/images/exhibitions/current-exhibitions/for-the-win/for-the-win-larry-obrien-1400-900/6403700-1-eng-US/for-the-win-larry-obrien-1400-900_wide_400.jpg",
-      "imageAlt": "Larry O'Brien Trophy displayed inside the For the Win exhibition.",
+      "imageAlt": "The entrance to For the Win at the American Museum of Natural History.",
       "category": "Around town",
       "supportingURLs": [
         "https://www.amnh.org/plan-your-visit"
@@ -2052,8 +2037,8 @@
       "recommendationKey": "amnh-for-the-win-sports-2026",
       "discovery": true,
       "priority": 700,
-      "checkedAt": "2026-12-21T10:40:07.969Z",
-      "imageCheckedAt": "2026-12-21T10:40:07.969Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:whitney-minnie-evans-lost-world-2026",
@@ -2061,7 +2046,7 @@
       "title": "The Lost World: The Art of Minnie Evans",
       "startDate": "2026-08-22",
       "endDate": "2027-01-10",
-      "when": "August 22–January 10. Usually closed Tuesdays; open Dec 22 and 29; closed Christmas Day.",
+      "when": "Through Jan 10. Open Dec 29 from 10:30 a.m. to 6 p.m. and Jan 1 from 10:30 a.m. to 10 p.m. Usually closed Tuesdays.",
       "where": "Whitney Museum of American Art, floor 8",
       "neighborhood": "Meatpacking District",
       "cost": "General admission $30 adults, free for visitors 25 and under. Free Friday nights and second Sundays with reservations; check holiday hours.",
@@ -2077,8 +2062,8 @@
       "category": "Around town",
       "discovery": true,
       "priority": 750,
-      "checkedAt": "2026-12-21T10:41:22.723Z",
-      "imageCheckedAt": "2026-12-21T10:41:22.723Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:moma-taking-back-our-space-2026",
@@ -2086,7 +2071,7 @@
       "title": "Taking Back Our Space: Photographic Perspectives",
       "startDate": "2026-09-20",
       "endDate": "2027-05-01",
-      "when": "September 20–May 1. Open daily, closed Dec 25. Dec 26–31 extended 9:30 a.m.–7 p.m.",
+      "when": "Through May 1. Dec 29–31 from 9:30 a.m. to 7 p.m. Daily hours vary on holidays.",
       "where": "MoMA, floor 2, Paul J. Sachs Galleries",
       "neighborhood": "Midtown",
       "cost": "Included in museum admission ($30 adult); free Friday evenings for eligible NY State residents with reservation.",
@@ -2101,8 +2086,8 @@
       "category": "Around town",
       "discovery": true,
       "priority": 750,
-      "checkedAt": "2026-12-21T10:41:22.723Z",
-      "imageCheckedAt": "2026-12-21T10:41:22.723Z"
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
       "id": "nyc:times-square-wishing-wall-2026",
@@ -2253,32 +2238,6 @@
       "priority": 800,
       "checkedAt": "2026-12-22T10:45:00.058Z",
       "imageCheckedAt": "2026-12-22T10:45:00.058Z"
-    },
-    {
-      "id": "nyc:carnegie-new-york-string-orchestra-holiday-2026",
-      "recommendationKey": "carnegie-new-york-string-orchestra-holiday-2026",
-      "title": "The New York String Orchestra’s holiday concerts",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-28",
-      "when": "December 24 at 7 p.m. and December 28 at 8 p.m. only.",
-      "where": "Carnegie Hall, Stern Auditorium / Perelman Stage",
-      "neighborhood": "Midtown",
-      "cost": "Paid tickets; check Carnegie Hall’s current available seats and price.",
-      "what": "Michael Stern leads the young musicians in two distinct programs. Christmas Eve features Beethoven and violinist Gil Shaham in Barber's concerto; the December 28 program includes Jeremy Denk and Stravinsky.",
-      "source": "Carnegie Hall",
-      "url": "https://www.carnegiehall.org/Visit/Weill-Cafe/Pre-Concert-Dining",
-      "image": "https://carnegiehall.imgix.net/-/media/CarnegieHall/Images/Events/2026-2027-CH-Presents/2026-12-24-New-York-String-Orchestra.jpg?w=570&h=570&fit=crop&crop=faces",
-      "imageAlt": "The New York String Orchestra's official concert photograph.",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 800,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z",
-      "supportingURLs": [
-        "https://www.carnegiehall.org/Calendar/2026/12/24/New-York-String-Orchestra-0700PM",
-        "https://www.carnegiehall.org/Calendar/2026/12/28/New-York-String-Orchestra-0800PM",
-        "https://www.carnegiehall.org/-/media/CarnegieHall/Files/PDFs/About/Press-Resources/2026-2027-Season/01-20262027-Season-Release.pdf?la=en"
-      ]
     },
     {
       "id": "nyc:industry-kitchen-alpine-luxe-2026",
@@ -2868,26 +2827,6 @@
       ]
     },
     {
-      "id": "nyc:54-below-lee-roy-reams-2026",
-      "title": "Lee Roy Reams remembers Jerry Herman",
-      "startDate": "2026-12-27",
-      "endDate": "2026-12-28",
-      "when": "Dec 27 and 28 at 7 p.m. Doors open at 5:30 p.m. The second show also streams online.",
-      "cost": "Standard online seats $58–$69 with fees, plus a $25 food and beverage minimum. Premium seats cost more.",
-      "source": "54 Below",
-      "where": "54 Below, 254 W 54th Street, cellar",
-      "neighborhood": "Theater District",
-      "what": "Reams pairs songs from Jerry Herman’s Broadway shows with stories from their collaboration, including his years in Hello, Dolly!",
-      "imageAlt": "Lee Roy Reams and Jerry Herman in formal evening wear.",
-      "image": "https://54below-media.nyc3.digitaloceanspaces.com/app/uploads/2025/12/Lee-Roy-Reams-Show-Image-1024x576.webp",
-      "checkedAt": "2026-12-27T10:43:18.328Z",
-      "imageCheckedAt": "2026-12-27T10:39:50.073Z",
-      "url": "https://54below.org/events/lee-roy-reams-my-best-of-times-with-jerry-herman/",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 180
-    },
-    {
       "id": "nyc:54below-broadway-hits-winter-2026",
       "recommendationKey": "54below-broadway-hits-winter-2026",
       "title": "Broadway’s Greatest Hits at 54 Below",
@@ -3033,6 +2972,210 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 680
+    },
+    {
+      "id": "nyc:nybg-winter-tree-tour-2026",
+      "recommendationKey": "nybg-winter-tree-tour-2026",
+      "title": "Winter Wonderland Tree Tour",
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "when": "Dec 29 at 1 p.m. Allow 45 minutes.",
+      "where": "Meet at the Reflecting Pool · 2900 Southern Boulevard",
+      "neighborhood": "Bronx Park, Bronx",
+      "what": "A guide leads a walk through the conifer collection and old-growth forest. Look for the different shapes of the evergreens against bare branches.",
+      "cost": "Included with the All-Garden Pass. Adults $35 weekdays or $39 weekends.",
+      "url": "https://www.nybg.org/event/winter-wonderland-tree-tour/",
+      "source": "New York Botanical Garden",
+      "image": "https://www.nybg.org/content/uploads/2017/10/MCO_0600-1.1-2-800x267.jpg",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 690,
+      "imageAlt": "Conifer branches and pine cones in the winter light at the New York Botanical Garden.",
+      "supportingURLs": [
+        "https://www.nybg.org/visit/admission/"
+      ],
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:nybg-evergreen-express-2026",
+      "recommendationKey": "nybg-evergreen-express-2026",
+      "title": "Evergreen Express in the Adventure Garden",
+      "startDate": "2026-11-14",
+      "endDate": "2027-01-10",
+      "when": "10 a.m.–5 p.m. Guided activities run 1:30–4:30 p.m. on weekdays and 11 a.m.–4:30 p.m. on weekends, school breaks and select Mondays.",
+      "where": "Everett Children’s Adventure Garden · 2900 Southern Boulevard",
+      "neighborhood": "Bronx Park, Bronx",
+      "what": "Follow the Snow Birds story trail, make an evergreen decoration and try the outdoor train toys. The treetop walk closes in bad weather.",
+      "cost": "Included with the All-Garden Pass. Adults $35 weekdays or $39 weekends.",
+      "url": "https://www.nybg.org/event/holiday-train-show-2026/evergreen-express/",
+      "source": "New York Botanical Garden",
+      "image": "https://www.nybg.org/content/uploads/2025/10/MCO-DSC06961-3.1-800x267.jpg",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 690,
+      "imageAlt": "Hands arranging colorful paper and greenery at the Adventure Garden.",
+      "supportingURLs": [
+        "https://www.nybg.org/visit/admission/"
+      ],
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:wave-hill-create-your-year-2027",
+      "recommendationKey": "wave-hill-create-your-year-2027",
+      "title": "Make a calendar at Wave Hill",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-03",
+      "when": "Jan 2 and 3, 10 a.m.–1 p.m. Storytime at 11:30 a.m.",
+      "where": "Wave Hill House · 4900 Independence Avenue",
+      "neighborhood": "Riverdale, Bronx",
+      "what": "Draw a favorite moment from each season to make a calendar for the new year. The family workshop welcomes all ages and requires no registration.",
+      "cost": "Included with grounds admission. Adults $10, students and seniors $6, children 6 and up $4.",
+      "url": "https://www.wavehill.org/calendar/family-art-project-create-your-year-3",
+      "source": "Wave Hill",
+      "image": "https://www.wavehill.org/uploads/programs/_1200x630_crop_center-center_none/wave-hill_FAP-Create-Your-Year-Hello-2024_credit-Karsten-Moran_md.jpg",
+      "category": "Seasonal",
+      "priority": 680,
+      "discovery": false,
+      "imageAlt": "A child and an adult making art together at Wave Hill. Photograph by Karsten Moran.",
+      "supportingURLs": [
+        "https://www.wavehill.org/visit"
+      ],
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:fab-faux-nye-2026",
+      "recommendationKey": "fab-faux-nye-2026",
+      "title": "The Fab Faux’s New Year’s Eve matinee",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "when": "Dec 31 at 3 p.m.",
+      "where": "Main Stage at City Winery · 25 Eleventh Avenue",
+      "neighborhood": "Chelsea",
+      "what": "An afternoon dance party with live Beatles arrangements. The band draws on later studio recordings that the Beatles never played on tour.",
+      "cost": "Ticket required. Check the seating chart for current prices and fees.",
+      "source": "City Winery",
+      "url": "https://tickets.citywinery.com/event/fab-faux-the-new-years-eve-rock-and-roll-dance-p-9imqjj",
+      "image": "https://s3.eu-central-1.amazonaws.com/yt-s3/5479ab81-483f-4d19-b9e3-538a47f58595.jpg",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 640,
+      "imageAlt": "The five musicians of the Fab Faux against a red background.",
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:oz-noy-trio-nye-2026",
+      "recommendationKey": "oz-noy-trio-nye-2026",
+      "title": "New Year’s Eve jazz with the Oz Noy Trio",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "when": "Dec 31 at 6 p.m.",
+      "where": "The Loft at City Winery · 25 Eleventh Avenue",
+      "neighborhood": "Chelsea",
+      "what": "Guitarist Oz Noy joins Brian Charette and Dennis Chambers for a set that mixes jazz with funk and blues in the smaller upstairs space.",
+      "cost": "Ticket required. Check the seating chart for current prices and fees.",
+      "source": "City Winery",
+      "url": "https://tickets.citywinery.com/event/oz-noy-trio-ft-brian-charette-dennis-chambers-ghenr3",
+      "image": "https://s3.eu-central-1.amazonaws.com/yt-s3/8533a1a8-3af7-4d79-8b4a-530e3199b266.jpg",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 640,
+      "imageAlt": "Portraits of the Oz Noy Trio with their instruments.",
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:sony-hall-nye-2026",
+      "recommendationKey": "sony-hall-nye-2026",
+      "title": "New Year’s Eve at Sony Hall",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-01",
+      "when": "Dec 31 at 9 p.m. through Jan 1 at 4 a.m.",
+      "where": "Sony Hall · 235 West 46th Street",
+      "neighborhood": "Theater District",
+      "what": "A DJ plays pop and hip-hop through the midnight countdown. The party is for ages 21 and over. General admission includes five hours of open bar service.",
+      "cost": "General admission $89.60 including fees. Early bird $78.40 if still available. Reserved tables cost extra.",
+      "url": "https://sonyhall.com/shows/?eid=TWL5875363",
+      "source": "Sony Hall",
+      "image": "https://sonyhall.com/wp-content/uploads/2026/12/sony-hall-no-text-image-2-1.jpg",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 600,
+      "imageAlt": "Blue stage lighting over the dance floor at Sony Hall.",
+      "supportingURLs": [
+        "https://joonbug.com/newyork/newyearseve/sony-hall-nightclub-new-years-eve-party-nyc?REFID=261231site"
+      ],
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:54below-scarlet-pimpernel-2027",
+      "recommendationKey": "54below-scarlet-pimpernel-2027",
+      "title": "The Scarlet Pimpernel in concert",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-03",
+      "when": "Jan 2 and 3 at 7 p.m. Doors at 5:30 p.m.",
+      "where": "54 Below · 254 West 54th Street, cellar",
+      "neighborhood": "Midtown",
+      "what": "Hear Frank Wildhorn and Nan Knighton’s score in a concert staging of the musical about a secret rescue mission during the French Revolution.",
+      "cost": "$30.50–$63.50. Add a $25 food and drink minimum, 10% order fee and $3 facility fee. Venue purchases cost $6 more.",
+      "url": "https://54below.org/events/the-scarlet-pimpernel-in-concert-2/",
+      "image": "https://54below-media.nyc3.digitaloceanspaces.com/app/uploads/2026/04/Background-imageFullRoom_MarcBryanBrown-scaled.webp",
+      "source": "54 Below",
+      "category": "Around town",
+      "discovery": true,
+      "priority": 640,
+      "imageAlt": "The red-lit cabaret room and stage at 54 Below. Photograph by Marc Bryan-Brown.",
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:54below-david-yazbek-dead-outlaw-2027",
+      "recommendationKey": "54below-david-yazbek-dead-outlaw-2027",
+      "title": "David Yazbek plays Dead Outlaw",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-04",
+      "when": "Jan 4 at 7 p.m. Doors at 5:30 p.m.",
+      "where": "54 Below · 254 West 54th Street, cellar",
+      "neighborhood": "Midtown",
+      "what": "The composer and co-writer Erik Della Penna perform the full cycle of songs from Dead Outlaw with a band and guests from the Broadway cast.",
+      "cost": "$36–$80. Limited subsidized seats $18. Add a $25 food and drink minimum, 10% order fee and $3 facility fee. Venue purchases cost $6 more.",
+      "url": "https://54below.org/events/david-yazbek-4/",
+      "image": "https://54below-media.nyc3.digitaloceanspaces.com/app/uploads/2026/08/David-Yazbek-Site-Image-1-1024x576.webp",
+      "source": "54 Below",
+      "category": "Around town",
+      "discovery": true,
+      "priority": 640,
+      "imageAlt": "David Yazbek in sunglasses in a black-and-white portrait.",
+      "checkedAt": "2026-12-29T10:42:54.141Z",
+      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
+    },
+    {
+      "id": "nyc:nybg-haupt-conservatory-dec-2026",
+      "recommendationKey": "nybg-haupt-conservatory-dec-2026",
+      "title": "A warm winter walk through the Haupt Conservatory",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-31",
+      "when": "Dec 29 at 11:30 a.m., Dec 30 at 2:30 p.m. and Dec 31 at 1 p.m.",
+      "where": "Meet at the Enid A. Haupt Conservatory entrance · 2900 Southern Boulevard",
+      "neighborhood": "Bronx Park, Bronx",
+      "what": "Step inside the glasshouse for a guided look at rainforest and desert plants. Look for the aquatic and carnivorous collections along the way.",
+      "cost": "Included with the All-Garden Pass. Adults $35 weekdays.",
+      "url": "https://www.nybg.org/event/conservatory-tour/",
+      "source": "New York Botanical Garden",
+      "image": "https://www.nybg.org/content/uploads/2017/03/14764_DSC03994-4500-3.1-800x267.jpg",
+      "category": "Seasonal",
+      "discovery": false,
+      "priority": 670,
+      "supportingURLs": [
+        "https://www.nybg.org/visit/admission/"
+      ],
+      "imageAlt": "Potted plants and hanging greenery line a sunlit path in the conservatory.",
+      "checkedAt": "2026-12-29T10:43:43.374Z",
+      "imageCheckedAt": "2026-12-29T10:43:43.374Z"
     }
   ]
 }
