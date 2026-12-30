@@ -426,11 +426,11 @@
       "what": "Gareth Cadwallader’s Goodnight Moon brings together intimate watercolors about family, nighttime and the passage of time. The small scale rewards a slow look rather than a quick pass.",
       "image": "https://www.arielolson.com/morning-newsletter/assets/photos/2026-11-12/events-02.webp",
       "imageAlt": "Installation view of Gareth Cadwallader’s Goodnight Moon at GRIMM.",
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "priority": 0,
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "priority": 25,
       "costSource": "https://arting.art/new-york/venue/grimm-ny/exhibition/grimm-ny-gareth-cadwallader-goodnight-moon",
       "imageSource": "https://static-assets.artlogic.net/w_600,c_limit,f_auto,fl_lossy,q_auto/ws-grimm/usr/exhibitions/images/exhibitions/383/installation-view_gareth-cadwallader_grimm-new-york-ny-us-2026_3.jpg",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:mendeswood-eunnam-hong-2026",
@@ -1726,19 +1726,19 @@
       "category": "Seasonal",
       "source": "The Seaport",
       "url": "https://theseaport.nyc/events/holiday-season/",
-      "where": "Balloon Museum, 23 Fulton Street",
+      "where": "Balloon Museum at the Tin Building, 96 South Street",
       "neighborhood": "Seaport",
-      "when": "Dec 19–Jan 3. See the museum for timed entry.",
+      "when": "Through January 3. Check the museum for timed entry.",
       "cost": "Paid museum admission. Check the ticket calendar for current prices.",
-      "what": "The museum dresses one of its installations for winter with snowflake balloons and special lighting.",
+      "what": "Press the button to light up the snowflake balloons in the museum’s winter installation.",
       "imageAlt": "Snowflake-patterned balloons in a holiday installation at the Balloon Museum",
       "discovery": false,
       "priority": 18,
       "kind": "event",
       "image": "https://theseaport.nyc/wp-content/uploads/2023/12/clean-picture-1024x683.jpeg",
       "imageSource": "https://theseaport.nyc/events/holiday-season/",
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:siena-frick-bronze-2026",
@@ -1751,7 +1751,7 @@
       "where": "The Frick Collection, 1 East 70th Street",
       "neighborhood": "Upper East Side",
       "when": "Through January 17. Closed Tuesdays, Christmas Day and New Year’s Day; December 24 and 31 close at 3 p.m.",
-      "cost": "$30 adult, $17 student with ID; Wednesday 1:30–5:30 p.m. pay what you wish. Advance timed tickets required except members.",
+      "cost": "$30 adult, $17 student with ID. Pay what you wish Wednesdays 1:30–5:30 p.m. Reserve a timed ticket in advance for the best chance of entry.",
       "what": "Study small medals, religious reliefs and statuary by Donatello, Vecchietta and other sculptors working in fifteenth-century Siena.",
       "imageAlt": "Detail of a relief on view in the Frick’s Siena exhibition",
       "discovery": true,
@@ -1759,8 +1759,8 @@
       "kind": "event",
       "image": "https://www.frick.org/sites/default/files/styles/social_media/public/images/2026/04/2026_siena_carmine_detail_woman_vertical_2000_1334_q30.jpg?itok=0c7PwV3T",
       "imageSource": "https://www.frick.org/exhibitions/siena",
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z",
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z",
       "supportingURLs": [
         "https://www.frick.org/tickets",
         "https://www.frick.org/visit/holidays"
@@ -1785,8 +1785,8 @@
       "kind": "event",
       "image": "https://bronxmuseum.org/wp-content/uploads/2026/08/2026_10_09_Argenis_Apolinario_BxMA_Installs_35776-1497x1080.jpg",
       "imageSource": "https://bronxmuseum.org/exhibition/woodswoman-method/",
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z",
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z",
       "supportingURLs": [
         "https://bronxmuseum.org/visit/"
       ]
@@ -1810,8 +1810,8 @@
       "kind": "event",
       "image": "https://www.mcny.org/sites/default/files/styles/1488x480/public/TheOccupiedCity-Banner-2.jpg?h=4b163266&itok=udAi2uAk",
       "imageSource": "https://www.mcny.org/exhibition/occupied-city",
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z",
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z",
       "supportingURLs": [
         "https://www.mcny.org/visit"
       ]
@@ -1835,8 +1835,8 @@
       "kind": "event",
       "image": "https://studiomuseum.imgix.net/images/20260311_KapwaniKiwanga-BLEED_KrisGraves_11-copy.jpg?auto=format%2Ccompress&fit=max&w=1200",
       "imageSource": "https://www.studiomuseum.org/exhibitions/kapwani-kiwanga-bleed",
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z",
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z",
       "supportingURLs": [
         "https://www.studiomuseum.org/visit"
       ]
@@ -2090,27 +2090,6 @@
       "imageCheckedAt": "2026-12-29T10:42:54.141Z"
     },
     {
-      "id": "nyc:times-square-wishing-wall-2026",
-      "recommendationKey": "times-square-wishing-wall-2026",
-      "title": "Write a New Year’s wish for the confetti",
-      "startDate": "2026-12-01",
-      "endDate": "2026-12-29",
-      "when": "December 1–29, 11 a.m.–8 p.m.; closed December 25.",
-      "where": "Times Square pedestrian plazas",
-      "neighborhood": "Midtown",
-      "cost": "Free participation.",
-      "what": "Write a wish on a slip of paper at the mobile Wishing Wall. The collected wishes become part of the confetti released at midnight on New Year's Eve.",
-      "source": "Times Square Alliance",
-      "url": "https://www.timessquarenyc.org/nye/wishing-wall",
-      "image": "https://cdn.prod.website-files.com/66026f9a23bc03c74d23035a/674f3d1af86df854f2d19d64_NYE%20Wishing%20Wall%201.avif",
-      "imageAlt": "The Times Square New Year's Eve Wishing Wall.",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 750,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
-    },
-    {
       "id": "nyc:times-square-ball-drop-2026",
       "recommendationKey": "times-square-ball-drop-2026",
       "title": "New Year’s Eve in Times Square",
@@ -2128,19 +2107,19 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 600,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:edge-holiday-light-show-2026",
       "recommendationKey": "edge-holiday-light-show-2026",
       "title": "Holiday lights above the city at Edge",
       "startDate": "2026-11-16",
-      "endDate": "2026-12-31",
-      "when": "November 16–December 31; four-minute show every 30 minutes. Check timed admission.",
+      "endDate": "2027-01-03",
+      "when": "November 16–January 3. Four-minute show every 30 minutes. December 31 hours are 7 a.m.–6 p.m.",
       "where": "Edge, 30 Hudson Yards",
       "neighborhood": "Hudson Yards",
-      "cost": "General admission from $44; show included. Prices vary by date.",
+      "cost": "Included with paid timed admission. Check the ticket calendar for current prices.",
       "what": "Edge's indoor Reflections and Infinite City installations feature a seasonal soundtrack and shimmering lights; the ticket also offers the observation deck, weather permitting.",
       "source": "Edge NYC",
       "url": "https://www.edgenyc.com/events/holiday-light-show-at-edge/",
@@ -2149,8 +2128,8 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 740,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:artechouse-holiday-special-2026",
@@ -2170,8 +2149,8 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 750,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z",
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z",
       "supportingURLs": [
         "https://www.artechouse.com/program/nyc-holiday-special/"
       ]
@@ -2181,8 +2160,8 @@
       "recommendationKey": "sheen-christmas-winter-watercolors-2026",
       "title": "Winter in New York through watercolors",
       "startDate": "2026-12-02",
-      "endDate": "2027-01-03",
-      "when": "December 2–January 3 per main exhibition listing; the details panel lists January 30. Confirm extension and holiday hours; Monday–Saturday 10 a.m.–5 p.m.",
+      "endDate": "2027-01-30",
+      "when": "December 2–January 30. Monday–Saturday 10 a.m.–5 p.m. Check holiday hours.",
       "where": "The Sheen Center, 18 Bleecker Street",
       "neighborhood": "NoHo",
       "cost": "Free.",
@@ -2194,29 +2173,8 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 770,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
-    },
-    {
-      "id": "nyc:forum-gallery-holiday-show-2026",
-      "recommendationKey": "forum-gallery-holiday-show-2026",
-      "title": "The Holiday Show at Forum Gallery",
-      "startDate": "2026-12-03",
-      "endDate": "2027-01-08",
-      "when": "December 3–January 8; check the gallery for holiday closures.",
-      "where": "Forum Gallery, 41 E 57th Street, Suite 704",
-      "neighborhood": "Midtown East",
-      "cost": "Free to view; artworks offered for purchase at $650–$25,000.",
-      "what": "Browse more than fifty drawings, paintings and prints by modern and contemporary artists in the gallery's new Fuller Building space. The holiday sale is optional.",
-      "source": "Forum Gallery",
-      "url": "https://www.forumgallery.com/exhibitions/the-holiday-show",
-      "image": "https://static-assets.artlogic.net/w_2020,h_1160,c_limit/exhibit-e/5c48b19da5aa2c830c8b4567/2a9103a108cd0a6657094c107ce43662.jpeg",
-      "imageAlt": "William H. Bailey's Still Life No. 4 lithograph from the exhibition.",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 740,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:genesis-first-snow-2026",
@@ -2236,8 +2194,8 @@
       "category": "Seasonal",
       "discovery": false,
       "priority": 800,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:industry-kitchen-alpine-luxe-2026",
@@ -2257,8 +2215,8 @@
       "category": "Pop-ups",
       "discovery": false,
       "priority": 745,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z",
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z",
       "imageSource": "https://img.bucketlisters.com/experience_media/5267/medium_rect-1764276765982.jpeg",
       "supportingURLs": [
         "https://bucketlisters.com/experience/alpine-luxe-the-ski-chalet-experience"
@@ -2282,8 +2240,8 @@
       "category": "Pop-ups",
       "discovery": false,
       "priority": 755,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:loreley-heated-winter-wonderland-2026",
@@ -2303,8 +2261,8 @@
       "category": "Pop-ups",
       "discovery": false,
       "priority": 730,
-      "checkedAt": "2026-12-22T10:45:00.058Z",
-      "imageCheckedAt": "2026-12-22T10:45:00.058Z"
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     },
     {
       "id": "nyc:mcny-elf-movie-night-2026",
@@ -2974,30 +2932,6 @@
       "priority": 680
     },
     {
-      "id": "nyc:nybg-winter-tree-tour-2026",
-      "recommendationKey": "nybg-winter-tree-tour-2026",
-      "title": "Winter Wonderland Tree Tour",
-      "startDate": "2026-12-29",
-      "endDate": "2026-12-29",
-      "when": "Dec 29 at 1 p.m. Allow 45 minutes.",
-      "where": "Meet at the Reflecting Pool · 2900 Southern Boulevard",
-      "neighborhood": "Bronx Park, Bronx",
-      "what": "A guide leads a walk through the conifer collection and old-growth forest. Look for the different shapes of the evergreens against bare branches.",
-      "cost": "Included with the All-Garden Pass. Adults $35 weekdays or $39 weekends.",
-      "url": "https://www.nybg.org/event/winter-wonderland-tree-tour/",
-      "source": "New York Botanical Garden",
-      "image": "https://www.nybg.org/content/uploads/2017/10/MCO_0600-1.1-2-800x267.jpg",
-      "category": "Seasonal",
-      "discovery": false,
-      "priority": 690,
-      "imageAlt": "Conifer branches and pine cones in the winter light at the New York Botanical Garden.",
-      "supportingURLs": [
-        "https://www.nybg.org/visit/admission/"
-      ],
-      "checkedAt": "2026-12-29T10:42:54.141Z",
-      "imageCheckedAt": "2026-12-29T10:42:54.141Z"
-    },
-    {
       "id": "nyc:nybg-evergreen-express-2026",
       "recommendationKey": "nybg-evergreen-express-2026",
       "title": "Evergreen Express in the Adventure Garden",
@@ -3176,6 +3110,132 @@
       "imageAlt": "Potted plants and hanging greenery line a sunlit path in the conservatory.",
       "checkedAt": "2026-12-29T10:43:43.374Z",
       "imageCheckedAt": "2026-12-29T10:43:43.374Z"
+    },
+    {
+      "id": "nyc:wave-hill-winter-birding-2027",
+      "recommendationKey": "wave-hill-winter-birding-2027",
+      "title": "Winter birding and a sketchbook at Wave Hill",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "when": "January 10, 9:30–11:30 a.m. Register in advance.",
+      "where": "Wave Hill, 4900 Independence Avenue",
+      "neighborhood": "Riverdale",
+      "cost": "$25, members save 10%. Materials included.",
+      "what": "Follow naturalist Ryan Mandelbaum through the gardens to look for winter birds. Back from the walk, sketch or write about what you saw. Beginners are welcome.",
+      "source": "Wave Hill",
+      "url": "https://www.wavehill.org/calendar/winter-birding-and-nature-journaling",
+      "image": "https://www.wavehill.org/uploads/programs/_1200x630_crop_center-center_none/winter2020_Winter-Birding_Wave-Hill.jpg",
+      "imageAlt": "A small bird perches among bare branches and red berries.",
+      "discovery": false,
+      "category": "Seasonal",
+      "priority": 700,
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
+    },
+    {
+      "id": "nyc:wave-hill-sweater-mending-2027",
+      "recommendationKey": "wave-hill-sweater-mending-2027",
+      "title": "Give a sweater a second life with needle felting",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-09",
+      "when": "January 9, 2–4 p.m. Advance registration recommended.",
+      "where": "Mark Twain Room, Wave Hill House, 4900 Independence Avenue",
+      "neighborhood": "Riverdale",
+      "cost": "$40, members save 10%.",
+      "what": "Bring a wool or knitted sweater to repair with a colorful felt patch. Fiber artist J Hann demonstrates how to shape an appliqué. Synthetic fibers are trickier to mend.",
+      "source": "Wave Hill",
+      "url": "https://www.wavehill.org/calendar/sweater-mending-with-needle-felting",
+      "image": "https://www.wavehill.org/uploads/general/_1200x630_crop_center-center_none/SweaterMending.jpg",
+      "imageAlt": "Bright felt flowers and a little bee on a knit sweater.",
+      "discovery": false,
+      "category": "Seasonal",
+      "priority": 700,
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
+    },
+    {
+      "id": "nyc:nyphil-joshua-bell-four-seasons-2027",
+      "recommendationKey": "nyphil-joshua-bell-four-seasons-2027",
+      "title": "Joshua Bell plays Vivaldi’s Four Seasons",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-03",
+      "when": "January 2 at 7:30 p.m. and January 3 at 5 p.m. About 75 minutes without intermission.",
+      "where": "Wu Tsai Theater, David Geffen Hall, Lincoln Center",
+      "neighborhood": "Upper West Side",
+      "cost": "Paid concert seats, prices vary. Free simulcast on the hall’s Hauser Digital Wall.",
+      "what": "Bell leads the New York Philharmonic in Vivaldi’s four violin concertos and Mendelssohn’s Italian Symphony. Check ticket availability before going.",
+      "source": "New York Philharmonic",
+      "url": "https://www.nyphil.org/concerts-tickets/2627/joshua-bell",
+      "image": "https://res.cloudinary.com/nyphil/image/upload/c_fill%2Cg_auto%2Ch_540%2Cw_600/f_auto/q_auto/v1771007417/images/concerts-tickets/calendar/2627/Jan/A1A02178_1?_a=BAAAV6GY",
+      "imageAlt": "Joshua Bell plays violin with the orchestra.",
+      "discovery": true,
+      "category": "Around town",
+      "priority": 95,
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
+    },
+    {
+      "id": "nyc:transit-museum-movers-makers-jan-2027",
+      "recommendationKey": "transit-museum-movers-makers-jan-2027",
+      "title": "A family tour of the New York Transit Museum",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "when": "January 10, 2–3:30 p.m. Register ahead.",
+      "where": "New York Transit Museum, Education Center, 99 Schermerhorn Street",
+      "neighborhood": "Downtown Brooklyn",
+      "cost": "$20 per adult and $10 per child, including museum admission.",
+      "what": "The monthly Movers and Makers tour pairs a museum visit with a hands-on workshop for children ages 5–14. Each child needs an accompanying adult.",
+      "source": "New York Transit Museum",
+      "url": "https://www.nytransitmuseum.org/program/movers-and-makers-family-tour-and-workshop-jan10/",
+      "image": "https://www.nytransitmuseum.org/wp-content/uploads/2025/07/Party-on-Wheels-for-Movers-and-Makers.jpg",
+      "imageAlt": "Families walk down the steps into the transit museum.",
+      "discovery": true,
+      "category": "Around town",
+      "priority": 95,
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
+    },
+    {
+      "id": "nyc:moic-pinkmas-cocoa-2026",
+      "recommendationKey": "moic-pinkmas-cocoa-2026",
+      "title": "Pink hot cocoa at the Museum of Ice Cream",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-18",
+      "when": "Available through January 18. Check timed entry and holiday hours before booking.",
+      "where": "Museum of Ice Cream, 558 Broadway",
+      "neighborhood": "SoHo",
+      "cost": "Museum tickets from $39. The cocoa price is unconfirmed.",
+      "what": "The seasonal bar serves pink cocoa with whipped cream and peppermint sticks. Ask about ingredients and cross-contact before ordering.",
+      "source": "Museum of Ice Cream",
+      "url": "https://www.museumoficecream.com/new-york-city/",
+      "image": "https://www.museumoficecream.com/wp-content/uploads/2026/05/sprinklepool-scaled.jpg",
+      "imageAlt": "Visitors play in the museum’s pink sprinkle pool.",
+      "discovery": false,
+      "category": "Seasonal",
+      "priority": 700,
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
+    },
+    {
+      "id": "nyc:bryant-park-rink-2026",
+      "recommendationKey": "bryant-park-rink-2026",
+      "title": "Skate under the lights at Bryant Park",
+      "startDate": "2026-10-28",
+      "endDate": "2027-02-28",
+      "when": "October 28–February 28. Daily 8 a.m.–10 p.m., extended to midnight through January 3. Check weather and reserve a slot.",
+      "where": "The Rink at Bryant Park, Sixth Avenue and 42nd Street",
+      "neighborhood": "Midtown",
+      "cost": "Free admission with your own skates. Rentals $18.72–$64.48 including fees.",
+      "what": "Try an evening lap on the open-air rink while the holiday hours last. Admission and rentals are separate, and peak slots cost more.",
+      "source": "Bryant Park",
+      "url": "https://www.bryantpark.org/activities/bank-of-america-winter-village-at-bryant-park",
+      "image": "https://bryantpark.org/assets/uploads/images/general/_resize/The-Rink_Bryant-Park_2024-01-26_Kevin-Ornelas_%2825%29_resize_a140c3668e7954eb0b94c32411a45bf9.JPG",
+      "imageAlt": "Skaters circle the rink beside the Lodge at Bryant Park.",
+      "discovery": false,
+      "category": "Seasonal",
+      "priority": 700,
+      "checkedAt": "2026-12-30T10:39:38.278Z",
+      "imageCheckedAt": "2026-12-30T10:39:38.278Z"
     }
   ]
 }

@@ -536,6 +536,18 @@
       "width": 2048,
       "height": 1365,
       "checkedAt": "2026-12-29T10:39:07.954Z"
+    },
+    {
+      "day": "2026-12-30",
+      "availableThrough": "2027-02-28",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/New_York_City_Snow_Day_%283126765394%29.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_City_Snow_Day_(3126765394).jpg",
+      "alt": "Snow rests on parked cars and bare branches along a quiet New York street lined with brick buildings.",
+      "source": "Jazz Guy (Flickr4Jazz), Wikimedia Commons, December 20, 2008. CC BY 2.0, unmodified original photograph.",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1700,
+      "height": 1131,
+      "checkedAt": "2026-12-30T10:39:38.278Z"
     }
   ]
 }
