@@ -561,6 +561,19 @@
       "height": 2000,
       "checkedAt": "2026-12-31T10:36:13.829Z",
       "originalSource": "https://upload.wikimedia.org/wikipedia/commons/2/22/The_Central_Park_Mall_in_the_snow.jpg"
+    },
+    {
+      "day": "2027-01-01",
+      "availableThrough": "2027-02-28",
+      "src": "https://www.arielolson.com/morning-newsletter/assets/photography/2027-01-01-bow-bridge-winter.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winter_view_of_the_Bow_Bridge_in_Central_Park.jpg",
+      "alt": "Winter sunlight catches Bow Bridge above the icy lake in Central Park, with bare trees and apartment buildings beyond.",
+      "source": "Ed Yourdon, January 4, 2010, Wikimedia Commons. CC BY-SA 2.0, original unmodified photograph.",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 4182,
+      "height": 2772,
+      "checkedAt": "2027-01-01T10:35:51.873Z",
+      "originalSource": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Winter_view_of_the_Bow_Bridge_in_Central_Park.jpg"
     }
   ]
 }
